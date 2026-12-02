@@ -123,6 +123,7 @@ def recipe_ld(recipe):
         "author": {"@type": "Organization", "name": "SaverBites", "url": SITE},
         "publisher": {"@type": "Organization", "name": "SaverBites", "url": SITE},
         "datePublished": PUBLISH,
+        "dateModified": PUBLISH,
         "prepTime": iso_minutes(recipe["prep"]),
         "cookTime": iso_minutes(recipe["cook"]),
         "totalTime": iso_minutes(recipe["total"]),

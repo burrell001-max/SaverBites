@@ -179,6 +179,7 @@ def main():
     legacy_query_links = []
     duplicate_links = []
     missing_recipe_schema = []
+    missing_recipe_dates = []
     checked_links = 0
 
     for path in files:
@@ -233,9 +234,13 @@ def main():
 
         for block in checker.ld:
             try:
-                json.loads(block)
+                data = json.loads(block)
             except ValueError as error:
                 ld_failures.append((rel, str(error)))
+                continue
+            if isinstance(data, dict) and data.get("@type") == "Recipe":
+                if not data.get("datePublished") or not data.get("dateModified"):
+                    missing_recipe_dates.append(rel)
 
         for link in checker.links:
             if "?lang=" in link or "&lang=" in link:
@@ -301,13 +306,18 @@ def main():
     for item in missing_recipe_schema[:20]:
         print("  " + item)
 
+    print("\nRecipe JSON-LD without publish/update dates: %d" % len(missing_recipe_dates))
+    for item in missing_recipe_dates[:20]:
+        print("  " + item)
+
     print("\nPages missing footer social row: %s" % (", ".join(missing_social) or "none"))
     print("Pages missing i18n script: %s" % (", ".join(missing_i18n) or "none"))
 
     failed = (link_failures or ld_failures or missing_social or missing_i18n
               or lang_failures or canonical_failures or alternate_failures
               or og_url_failures or legacy_query_links or html_failures
-              or duplicate_links or sitemap_problems or missing_recipe_schema)
+              or duplicate_links or sitemap_problems or missing_recipe_schema
+              or missing_recipe_dates)
     return 1 if failed else 0
 
 
