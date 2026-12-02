@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De vervangingsmatrix: ingrediënten ruilen zonder het budget te breken - SaverBites</title>
+    <meta name="description" content="De helft van de kosten van een recept zit verborgen in twee of drie ingrediënten. Een substitutiematrix vertelt je welke vervangingen renderen en welke het gerecht ongemerkt bederven.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SaverBites">
+    <meta property="og:title" content="De vervangingsmatrix: ingrediënten ruilen zonder het budget te breken - SaverBites">
+    <meta property="og:description" content="De helft van de kosten van een recept zit verborgen in twee of drie ingrediënten. Een substitutiematrix vertelt je welke vervangingen renderen en welke het gerecht ongemerkt bederven.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80">
+    <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/nl/substitution-matrix.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="De vervangingsmatrix: ingrediënten ruilen zonder het budget te breken - SaverBites">
+    <meta name="twitter:description" content="De helft van de kosten van een recept zit verborgen in twee of drie ingrediënten. Een substitutiematrix vertelt je welke vervangingen renderen en welke het gerecht ongemerkt bederven.">
+    <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/nl/substitution-matrix.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root { --accent-color: #00CC44; --text-dark: #141312; --site-bg: #FFFFFF; }
+        body, main, .section { background-color: var(--site-bg) !important; color: var(--text-dark) !important; }
+        .site-header { background-color: #FFFFFF !important; border-bottom: 1px solid #E0E0E0 !important; }
+        .logo { color: var(--text-dark) !important; }
+        .nav-link { color: #4A4A4A !important; }
+
+        .post-wrap { max-width: 740px; margin: 0 auto; padding: 50px 20px 80px; }
+        .post-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-color); font-weight: 700; }
+        .post-wrap h1 { font-family: 'Fraunces', serif; font-size: 2.3rem; margin: 8px 0 6px; }
+        .post-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: #6b6b6b; margin-bottom: 26px; }
+        .post-hero { width: 100%; border-radius: 4px; margin-bottom: 30px; }
+        .post-wrap p { line-height: 1.75; font-size: 1.02rem; color: #262626; margin-bottom: 18px; }
+        .post-wrap h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-top: 34px; margin-bottom: 12px; }
+        .post-wrap ul { padding-left: 20px; margin-bottom: 18px; }
+        .post-wrap li { line-height: 1.7; margin-bottom: 8px; }
+        .post-wrap strong { color: var(--text-dark); }
+        .post-links { background: #F5F4F0; border-left: 4px solid var(--accent-color); padding: 20px 24px; margin-top: 36px; }
+        .post-links ul { list-style: none; padding: 0; margin: 10px 0 0; }
+        .post-cta { margin-top: 30px; padding-top: 22px; border-top: 1px solid #E0E0E0; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; }
+    </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "De Substitutiematrix: Ingrediënten verwisselen zonder het budget te overschrijden",
+    "description": "De helft van de kosten van een recept zit verborgen in twee of drie ingrediënten. Een substitutiematrix vertelt je welke vervangingen renderen en welke het gerecht ongemerkt bederven.",
+    "image": [
+        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80"
+    ],
+    "author": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/nl/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/nl/"
+    },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://burrell001-max.github.io/SaverBites/nl/substitution-matrix.html"
+    },
+    "inLanguage": "nl"
+}</script>
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/substitution-matrix.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/substitution-matrix.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/SaverBites/de/substitution-matrix.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/SaverBites/pt/substitution-matrix.html">
+    <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/SaverBites/it/substitution-matrix.html">
+    <link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/SaverBites/nl/substitution-matrix.html">
+    <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/SaverBites/ja/substitution-matrix.html">
+    <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/SaverBites/ko/substitution-matrix.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/SaverBites/ar/substitution-matrix.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="pasta.html" class="nav-link">Pastagerechten</a>
+                <a href="onepot.html" class="nav-link">Eenpansgerechten</a>
+                <a href="vegetarian.html" class="nav-link">Vegetarisch</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="post-wrap">
+            <span class="post-tag">Techniek / Waarde</span>
+            <h1>De Substitutiematrix: Ingrediënten verwisselen zonder het budget te overschrijden</h1>
+            <div class="post-meta">SAVERBITES · 8 MIN LEZEN</div>
+
+            <img class="post-hero" src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80" alt="Specerijenglaasjes en ingrediënten uit de voorraadkast op een aanrecht gerangschikt">
+
+            <p>Het vervangen van een ingrediënt is eenvoudig. Het vervangen ervan zonder het gerecht te veranderen is het moeilijkste deel, en dat is waar het meeste budgetkoken misgaat: iemand ruilt een dure kaas voor de goedkoopste op de plank en eindigt met een bord gezouten rubber. Het verschil tussen een goede en een slechte ruil is bijna nooit de prijs; het is de taak die het ingrediënt doet.</p>
+
+            <h2>Vraag waar het ingrediënt eigenlijk voor is</h2>
+            <p>Geef de taak een naam voordat u gaat wisselen. Is het vet, zout, zuur, volume, structuur of aroma? Een vervanging werkt alleen als de vervanger hetzelfde werk doet met een vergelijkbare intensiteit.</p>
+            <p>Pijnboompitten in pesto zijn vet en textuur. Zonnebloempitten zijn vet en textuur. Die ruil werkt, en het is het verschil tussen een pot pesto van $ 9 en een pot van $ 3. Parmezaanse kaas in roomsaus is zout en umami, dus een harde oude kaas werkt; een zachte mozzarella niet, hoe lekker je hem ook vindt.</p>
+            <h2>De swaps die bijna altijd vruchten afwerpen</h2>
+            <p>Guanciale tot spek of pancetta. Je verliest een beetje van de gezouten funk, je behoudt het vet en het zout, en je bespaart een paar dollar per pond.</p>
+            <p>Verse kruiden om te drogen, op een derde van het volume, eerder toegevoegd zodat ze tijd hebben om te rehydrateren. Gedroogde oregano is na lang sudderen niet van vers te onderscheiden; gedroogde basilicum bovenop een afgewerkt bord is dat niet.</p>
+            <p>Van ricotta tot kwark, uitgelekt en gemengd. Hetzelfde eiwit, dezelfde romigheid in een gebakken pasta, ongeveer de helft van de prijs.</p>
+            <p>Pijnboompitten tot zonnebloempitten, geroosterd. Waar de noten gemalen of gehakt worden, merkt niemand het.</p>
+            <p>Wijn voor de bouillon plus een scheutje azijn. Je verliest de complexiteit, je behoudt het zuur dat het gerecht nodig heeft en je koopt geen fles meer voor één pansaus.</p>
+            <h2>De swaps die het diner stilletjes verpesten</h2>
+            <p>Room tot melk in een saus die moet inkoken. Melk splijt onder hitte. Als je de zuivelkosten in een saus wilt verlagen, gebruik dan minder room en voeg bonenpuree of een lepel pastawater toe voor de body.</p>
+            <p>Verse knoflook tot knoflookpoeder in een koude emulsie. Poeder is prima in een lange stooftijd en verkeerd in een vinaigrette, waar de stoffige textuur nooit volledig hydrateert.</p>
+            <p>Boter tot margarine in een bruine boterbereiding. Bruine boter is een smaakreactie die specifiek is voor vaste melkbestanddelen; een smeersel dat er geen heeft, kan niet bruin worden, dus de techniek verdwijnt, zelfs als het vet achterblijft.</p>
+            <h2>Bouw uw eigen matrix op één pagina</h2>
+            <p>Maak drie kolommen: ingrediënt, klus, goedkopere invaller met dezelfde klus. Vul het in met de vijftien ingrediënten die je het meest koopt. Die pagina is meer waard dan welke kortingsbon-app dan ook, omdat hij voor altijd op elk recept werkt in plaats van één keer.</p>
+            <p>Update het wanneer u een swap vindt die mislukt. De mislukkingen zijn nuttiger dan de successen: ze voorkomen dat je een dure fout herhaalt.</p>
+            <h2>Test de ruil eerst op een goedkoop gerecht</h2>
+            <p>Probeer nooit een vervanging uit voor de maaltijd die u gasten serveert. Voer het uit op de goedkoopste versie van de techniek die je hebt: een gewone tomatensaus, een basispasta, een pot bonen. Als de swap daar geldt, geldt deze ook voor de duurdere versie.</p>
+            <p>En als dat niet het geval is, bent u ongeveer een dollar kwijt in plaats van een heel diner.</p>
+            <div class="post-links">
+                <strong>Recepten opgebouwd rond een vervanging</strong>
+                <ul>
+                <li style="margin-bottom: 8px;"><a href="recipes/zero-waste-pesto.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">De Zero-Waste Pesto: zonnebloempitten in plaats van pijnboompitten</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/baked-ziti-efficiency.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Gebakken Ziti-efficiëntie: goedkopere ricottavervangers</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/carbonara-hard-cheese-guanciale.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">De Carbonara van $ 0,62: harde kaas versus Guanciale</a></li>
+                <li style="margin-bottom: 8px;"><a href="cheap-umami.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Goedkope Umami: goedkope maaltijden maken smaakcomplex</a></li>
+                </ul>
+            </div>
+
+            <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">Kies één swap van deze pagina en test deze deze week. Eén wisselgeld, één diner, één nummer op de kassabon. →</a></p>
+        </div>
+    </main>
+
+    <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
+        <p>© 2026 SaverBites. Alle rechten voorbehouden.</p>
+        <div style="margin-top: 15px; font-size: 0.9rem;">
+            <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Over ons</a> |
+            <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
+            <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Privacybeleid</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Gebruiksvoorwaarden</a>
+        </div>
+        <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
+            <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="Volg SaverBites op Facebook" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
+            <a class="footer-social-link" href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="Volg SaverBites op Pinterest" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-4.9s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .8.3 1.7.7 2.2 0 .2 0 .3-.1.5l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C5.7 7 8.1 4 12.3 4c3.4 0 5.9 2.4 5.9 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.9-.8 1.9-1.2 2.6A9 9 0 1 0 12 3z"/></svg><span>Pinterest</span></a>
+            <a class="footer-social-link" href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="Volg SaverBites op Instagram" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><span>Instagram</span></a>
+        </div>
+    </footer>
+
+    <script src="../js/saverbites-i18n.js" defer></script>
+</body>
+</html>

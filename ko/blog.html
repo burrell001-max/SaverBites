@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>블로그 - 세이버바이츠</title>
+    <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/ko/blog.html">
+    <meta name="description" content="대부분의 사람들은 집에서 요리한 음식의 비용을 요리 후에야 알게 되거나, 아예 알지 못합니다. 20분간의 식료품 점검은 요리를 시작하기 전에 각 요리의 실제 비용을 계산하게 해주며, 저렴한 레시피를 명확하게 보여줍니다.">
+    <meta property="og:title" content="블로그 - 세이버바이츠">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SaverBites">
+    <meta property="og:description" content="대부분의 사람들은 집에서 요리한 음식의 비용을 요리 후에야 알게 되거나, 아예 알지 못합니다. 20분간의 식료품 점검은 요리를 시작하기 전에 각 요리의 실제 비용을 계산하게 해주며, 저렴한 레시피를 명확하게 보여줍니다.">
+    <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/ko/blog.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="블로그 - 세이버바이츠">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .blog-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .blog-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .blog-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+        }
+        .blog-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .blog-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+        .blog-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #757575;
+            font-weight: bold;
+        }
+        .blog-title {
+            font-size: 1.25rem;
+            margin: 0;
+            line-height: 1.4;
+            color: #141312;
+        }
+        .blog-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #555;
+            margin: 0;
+        }
+    </style>
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/blog.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/blog.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/blog.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/SaverBites/de/blog.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/SaverBites/pt/blog.html">
+    <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/SaverBites/it/blog.html">
+    <link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/SaverBites/nl/blog.html">
+    <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/SaverBites/ja/blog.html">
+    <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/SaverBites/ko/blog.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/SaverBites/ar/blog.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/SaverBites/blog.html">
+</head>
+<body>
+    <!-- 1. HEADER & NAVIGATION -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent">BITES</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">홈</a>
+                <a href="pasta.html" class="nav-link">파스타 요리</a>
+                <a href="onepot.html" class="nav-link">원팟 요리</a>
+                <a href="vegetarian.html" class="nav-link">채식</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. MAIN CONTENT AREA -->
+    <main class="blog-wrapper">
+        <h1 style="font-size: 2.5rem; color: #141312; margin-top: 20px;">예산 주방 전략</h1>
+        
+        <div class="blog-grid">
+
+            <!-- Article 1 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600" alt="장보기 카트">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">전략 / 절약</span>
+                    <h3 class="blog-title"><a href="5-core-shopping-rules.html" style="color: inherit; text-decoration: none;">식료품 비용을 절반으로 줄이는 5가지 핵심 쇼핑 규칙</a></h3>
+                    <p class="blog-desc">
+                        장보기 요금을 마스터하는 것은 계산대에 도착하기 훨씬 이전부터 시작됩니다. 지역 슈퍼마켓 전단지를 교차 검토하고, 계절별 순환에 맞춰 식사를 계획하며, 슈퍼마켓이 눈높이 제품 배치로 당신의 뇌를 속이는 방식을 이해함으로써 막대한 숨겨진 절약을 발견할 수 있습니다. 이 깊이 있는 분석에서는 쇼핑 습관 패턴을 재작성하고, 충동 구매를 예방하며, 힘들게 번 가계 자금을 보호하기 위한 다섯 가지 실천 가능한 심리적 규칙을 설명합니다.
+                    </p>
+                    <a href="5-core-shopping-rules.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=600" alt="병에 담긴 향신료">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">식료품 저장실 / 가이드</span>
+                    <h3 class="blog-title"><a href="minimalist-budget-pantry-blueprint.html" style="color: inherit; text-decoration: none;">최소주의자 예산 식료품 저장실 설계 도안</a></h3>
+                    <p class="blog-desc">
+                        매우 효율적인 예산 친화적 주방은 다재다능한 기본 재료의 제한적이고 전략적인 비축에 의존합니다. 캐비닛 뒤쪽에서 썩는 전문적이고 한 번만 쓰이는 재료로 캐비닛을 가득 채우는 대신, 저예산으로도 풍부한 맛을 낼 수 있는 필수 코어 향신료, 전곡류, 식초, 조리용 기름을 정확히 설명합니다. 수백 가지 다양한 예산 레시피 구조를 지원할 수 있는 튼튼한 요리 기초를 구축하도록 재료를 구매하는 방법을 배우세요.
+                    </p>
+                    <a href="minimalist-budget-pantry-blueprint.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 3 (Meal Prep Matrix Target) -->
+            <article class="blog-card" id="meal-prep-matrix">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600" alt="밀 프렙 용기">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">식사 준비 / 효율성</span>
+                    <h3 class="blog-title"><a href="art-of-the-micro-prep.html" style="color: inherit; text-decoration: none;">마이크로 프렙의 기술: 4일 동안 한 번만 요리하기</a></h3>
+                    <p class="blog-desc">
+                        뜨거운 주방 안에 하루 종일 갇혀서 지치도록 식사 준비를 하는 것은 빠른 번아웃을 초래할 수 있습니다. 대신 우리의 마이크로 준비 매트릭스는 모듈식 구성 요소에 초점을 맞춥니다: 두 가지 다용도 단백질을 대량으로 요리하고, 중립적인 곡물 베이스를 확대하며, 채소는 기본적인 로스팅 기법으로 처리합니다. 우리는 소중한 전기를 절약하고, 설거지 부담을 줄이며, 음식을 완전히 신선하게 유지하면서 주중 다양한 식사 스타일을 빠르게 조립하는 방법을 보여줍니다.
+                    </p>
+                    <a href="art-of-the-micro-prep.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?w=600" alt="신선한 채소">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">낭비 / 최적화</span>
+                    <h3 class="blog-title"><a href="zero-waste-hacks.html" style="color: inherit; text-decoration: none;">제로 웨이스트 해킹: 주방 찌꺼기를 현금 흐름으로 전환</a></h3>
+                    <p class="blog-desc">
+                        쓰레기통에 버려지는 모든 채소 껍질, 닭뼈, 양파 뿌리, 시든 허브 줄기 하나하나가 지갑에서 새어나가는 재정적 여유를 의미합니다. 전용 냉동실 수집 시스템을 만들어 이러한 깨끗한 영양 찌꺼기를 지속적으로 저장할 수 있습니다. 우리는 기본 남은 음식들을 풍부하고 벨벳처럼 부드러우며 깊이 있는 복합적인 육수로 바꾸는 느린 끓이기 기법을 단계별로 안내합니다. 이러한 육수는 나트륨이 많이 들어 있는 상업용 식재료 박스를 능가합니다.
+                    </p>
+                    <a href="zero-waste-hacks.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 5 (Recipes Under $10 Target) -->
+            <article class="blog-card" id="recipes-under-10">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600" alt="고단백 건강식 접시">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">단백질 / 경제학</span>
+                    <h3 class="blog-title"><a href="cheapest-protein-metrics-ranked.html" style="color: inherit; text-decoration: none;">접시 재고찰: 가장 저렴한 단백질 지표 순위</a></h3>
+                    <p class="blog-desc">
+                        엄격한 예산 한도 내에서 식료품을 쇼핑할 때, 단백질은 빠르게 가장 큰 지출 장애물이 됩니다. 이 원시적이고 데이터 기반의 분석은 현대 시장 가격을 평가하여 일반 품목을 단백질 제공량당 실제 비용으로 수학적으로 순위를 매깁니다. 우리는 건조 렌즈콩, 전란 달걀, 단단한 두부, 일반 피넛버터, 통조림 참치, 뼈 없는 닭 허벅지살을 엄격한 공식 테스트에 통과시켜, 은행 잔고를 크게 넘기지 않고 일일 다량영양소 기준을 달성하는 방법을 정확히 보여줍니다.
+                    </p>
+                    <a href="cheapest-protein-metrics-ranked.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600" alt="조리용 팬 클로즈업">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">조리 도구 / 가치</span>
+                    <h3 class="blog-title"><a href="3-kitchen-tools-worth-your-money.html" style="color: inherit; text-decoration: none;">실제로 돈을 들일 가치가 있는 3가지 주방 도구</a></h3>
+                    <p class="blog-desc">
+                        가정용 주방 가전 시장은 단일 특정 작업만 수행하도록 설계된 값비싸고 화려한 기기로 가득 차 있습니다. 마케팅 함정을 피하고 작업 공간을 보호하세요. 95% 이상의 절약형 요리 작업을 처리하는 세 가지 불멸의 만능 도구를 점검합니다: 날카롭고 균형 잡힌 셰프 나이프, 두꺼운 주철 프라이팬, 튼튼하고 큰 더치 오븐. 이 세 가지 도구를 구입함으로써 장기적인 비용을 절약하고 요리 효율을 향상시키는 방법을 배워보세요.
+                    </p>
+                    <a href="3-kitchen-tools-worth-your-money.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 7 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=600" alt="건강한 곡물 오트밀">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">대량 구매 / 필수품</span>
+                    <h3 class="blog-title"><a href="when-buying-bulk-saves-money.html" style="color: inherit; text-decoration: none;">대량 구매가 돈을 절약할 때 (그리고 절약하지 못할 때)</a></h3>
+                    <p class="blog-desc">
+                        대형 도매 클럽 매장을 걷다 보면, 대량 구매로 절약한다는 잘못된 인식으로 인해 과소비를 유발하는 심리적 함정에 빠질 수 있습니다. 백미, 통귀리, 건조 콩과 같은 품목은 시간이 지남에 따라 절약을 크게 늘려주지만, 쉽게 상하는 향신료, 밀가루, 조미료 등을 대량 구매하면 부패와 낭비로 이어질 수 있습니다. 이 가이드는 현명한 저장 공간 투자를 위해 실제 온스당 비용 비율을 계산하는 방법을 알려줍니다.
+                    </p>
+                    <a href="when-buying-bulk-saves-money.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 8 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=600" alt="냉동 건강식 재료">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">영양 / 얼음</span>
+                    <h3 class="blog-title"><a href="frozen-vs-fresh.html" style="color: inherit; text-decoration: none;">냉동 vs. 신선: 실제 비용과 영양소 분석</a></h3>
+                    <p class="blog-desc">
+                        냉동 농산물이 채소 코너의 신선한 상품보다 본질적으로 품질이 낮다는 잘못된 이야기가 계속되고 있습니다. 우리는 농업 공급망 패턴을 살펴보면서 플래시 냉동 과일과 채소가 왜 운송 트럭에서 몇 주 동안 머무르는 신선한 제품보다 영양 밀도를 더 잘 유지하는 경우가 많은지 밝혀봅니다. 유통기한 지표를 비교하고, 가공 비용 마진을 평가하며, 냉동 제품을 사용함으로써 상한 농산물의 낭비를 완전히 막는 방법을 알아봅니다.
+                    </p>
+                    <a href="frozen-vs-fresh.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 9 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="채소 샐러드 볼">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">식물 / 비건</span>
+                    <h3 class="blog-title"><a href="plant-based-on-a-dime.html" style="color: inherit; text-decoration: none;">가성비 식물 기반: 미트리스 먼데이 감사</a></h3>
+                    <p class="blog-desc">
+                        식물 중심 식단의 누적 재정적 혜택을 누리기 위해 반드시 영구적인 생활 방식 변화를 시작할 필요는 없습니다. 매주 단 한 번만이라도 저녁 식사에서 고기를 제외하는 것으로 가정의 식사 패턴을 전환하면 매달 식비 예산에 중요한 자본을 다시 확보할 수 있습니다. 우리는 저렴하고 영양이 풍부한 콩류, 병아리콩, 식감 있는 단백질을 활용하여 절약한 돈을 고급 조미료와 더 좋은 통식 재료를 구매하는 데 재투자하는 방법을 보여줍니다.
+                    </p>
+                    <a href="plant-based-on-a-dime.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <!-- Article 10 -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600" alt="집에서 만든 수프 그릇">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">요리 / 맛</span>
+                    <h3 class="blog-title"><a href="cheap-umami.html" style="color: inherit; text-decoration: none;">저렴한 우마미: 저비용 식사를 복합적인 맛으로 만드는 방법</a></h3>
+                    <p class="blog-desc">
+                        저렴한 집밥이 맛이 없거나 반복적이거나 영감을 주지 못할 필요는 없습니다. 간단한 기본 요리를 더 맛있게 만드는 것은 저렴한 우마미 성분을 사용한 기본 화학 반응을 이해하는 것에 전적으로 달려 있습니다. 우리는 간장, 사과식초, 토마토 페이스트, 구운 참기름, 영양 효모를 소량 첨가하여 음식의 맛을 깊게 만드는 방법을 가르칩니다. 이러한 간단한 기술을 익히면 저렴한 재료로도 복잡한 레스토랑 요리처럼 맛있는 음식을 만들 수 있으며, 1인분당 단 몇 센트만 지출하면 됩니다.
+                    </p>
+                    <a href="cheap-umami.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+                <!-- sb-new-batch: new recipes and posts -->
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="주방 조리대 위에 노트북, 저울, 식료품 보관용 병">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">전략 / 방법</span>
+                    <h3 class="blog-title"><a href="pantry-cost-audit.html" style="color: inherit; text-decoration: none;">20분 식료품 점검: 요리하기 전에 자신의 레시피 가격을 매기기</a></h3>
+                    <p class="blog-desc">
+                        대부분의 사람들은 집에서 요리한 음식의 비용을 요리 후에야 알게 되거나, 아예 알지 못합니다. 20분간의 식료품 점검은 요리를 시작하기 전에 각 요리의 실제 비용을 계산하게 해주며, 저렴한 레시피를 명확하게 보여줍니다.
+                    </p>
+                    <a href="pantry-cost-audit.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=600&q=80" alt="조리대 위에 놓인 향신료 병과 식료품 재료">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">기술 / 가치</span>
+                    <h3 class="blog-title"><a href="substitution-matrix.html" style="color: inherit; text-decoration: none;">대체 행렬: 예산을 깨뜨리지 않고 재료 교환하기</a></h3>
+                    <p class="blog-desc">
+                        레시피 비용의 절반은 두세 가지 재료에 숨겨져 있습니다. 대체 행렬은 어떤 교환이 효과적이고 어떤 교환이 조용히 요리를 망치는지 알려줍니다.
+                    </p>
+                    <a href="substitution-matrix.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80" alt="주방 조리대에 줄지어 놓인 준비된 점심용 그릇">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">식사 준비 / 수학</span>
+                    <h3 class="blog-title"><a href="leftover-yield-log.html" style="color: inherit; text-decoration: none;">남은 음식 수익 기록: 한 냄비를 평일 점심 4끼로 바꾸기</a></h3>
+                    <p class="blog-desc">
+                        오늘 저녁에 네 사람을 먹일 냄비와 네 번 먹을 수 있는 냄비는 다릅니다. 남은 음식 수익 기록은 접시가 치워진 후 요리가 실제로 얼마나 나오는지를 기록하며, 이 사이트에서 가장 저렴한 습관입니다.
+                    </p>
+                    <a href="leftover-yield-log.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-img-container">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80" alt="용기에 쌓인 냉동 수프 분량">
+                </div>
+                <div class="blog-body">
+                    <span class="blog-category">전략 / 저장</span>
+                    <h3 class="blog-title"><a href="freezer-inventory-card.html" style="color: inherit; text-decoration: none;">냉동실 재고 카드: 이미 가진 것을 사지 마세요</a></h3>
+                    <p class="blog-desc">
+                        대부분의 냉동고에는 아무도 확인할 수 없는 몇십 달러어치 음식이 들어 있습니다. 문에 붙인 한 장짜리 재고 카드는 그 얼린 고고학을 다시 저녁 식사로 바꾸고 중복 쇼핑을 막습니다.
+                    </p>
+                    <a href="freezer-inventory-card.html" style="color: var(--accent-color, #00CC44); font-weight: bold; text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em;">전체 가이드 읽기 →</a>
+                </div>
+            </article>
+
+        </div> <!-- Closes .blog-grid -->
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center; margin-top: 60px;">
+        <p>© 2026 SaverBites. 모든 권리 보유.</p>
+        <div style="margin-top: 15px; font-size: 0.9rem;">
+            <a href="about.html" style="color: #FFC820; margin: 0 10px; text-decoration: none;">소개</a> |
+            <a href="blog.html" style="color: #FFC820; margin: 0 10px; text-decoration: none;">블로그</a> |
+            <a href="contact.html" style="color: #FFC820; margin: 0 10px; text-decoration: none;">문의하기</a> |
+            <a href="privacy.html" style="color: #FFC820; margin: 0 10px; text-decoration: none;">개인정보 처리방침</a> | 
+            <a href="terms.html" style="color: #FFC820; margin: 0 10px; text-decoration: none;">이용약관</a>
+        </div>
+            <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
+            <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="세이버바이츠를 페이스북에서 팔로우하기" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>페이스북</span></a>
+            <a class="footer-social-link" href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="세이버바이츠를 핀터레스트에서 팔로우하기" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-4.9s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .8.3 1.7.7 2.2 0 .2 0 .3-.1.5l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C5.7 7 8.1 4 12.3 4c3.4 0 5.9 2.4 5.9 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.9-.8 1.9-1.2 2.6A9 9 0 1 0 12 3z"/></svg><span>핀터레스트</span></a>
+            <a class="footer-social-link" href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="세이버바이츠를 인스타그램에서 팔로우하기" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><span>인스타그램</span></a>
+        </div>
+    </footer>
+    <script src="../js/saverbites-i18n.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A matriz de substituição: trocando ingredientes sem quebrar o orçamento - SaverBites</title>
+    <meta name="description" content="Metade do custo de uma receita está escondida em dois ou três ingredientes. Uma matriz de substituição mostra quais trocas valem a pena e quais silenciosamente estragam o prato.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SaverBites">
+    <meta property="og:title" content="A matriz de substituição: trocando ingredientes sem quebrar o orçamento - SaverBites">
+    <meta property="og:description" content="Metade do custo de uma receita está escondida em dois ou três ingredientes. Uma matriz de substituição mostra quais trocas valem a pena e quais silenciosamente estragam o prato.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80">
+    <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/pt/substitution-matrix.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A matriz de substituição: trocando ingredientes sem quebrar o orçamento - SaverBites">
+    <meta name="twitter:description" content="Metade do custo de uma receita está escondida em dois ou três ingredientes. Uma matriz de substituição mostra quais trocas valem a pena e quais silenciosamente estragam o prato.">
+    <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/pt/substitution-matrix.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root { --accent-color: #00CC44; --text-dark: #141312; --site-bg: #FFFFFF; }
+        body, main, .section { background-color: var(--site-bg) !important; color: var(--text-dark) !important; }
+        .site-header { background-color: #FFFFFF !important; border-bottom: 1px solid #E0E0E0 !important; }
+        .logo { color: var(--text-dark) !important; }
+        .nav-link { color: #4A4A4A !important; }
+
+        .post-wrap { max-width: 740px; margin: 0 auto; padding: 50px 20px 80px; }
+        .post-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-color); font-weight: 700; }
+        .post-wrap h1 { font-family: 'Fraunces', serif; font-size: 2.3rem; margin: 8px 0 6px; }
+        .post-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: #6b6b6b; margin-bottom: 26px; }
+        .post-hero { width: 100%; border-radius: 4px; margin-bottom: 30px; }
+        .post-wrap p { line-height: 1.75; font-size: 1.02rem; color: #262626; margin-bottom: 18px; }
+        .post-wrap h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-top: 34px; margin-bottom: 12px; }
+        .post-wrap ul { padding-left: 20px; margin-bottom: 18px; }
+        .post-wrap li { line-height: 1.7; margin-bottom: 8px; }
+        .post-wrap strong { color: var(--text-dark); }
+        .post-links { background: #F5F4F0; border-left: 4px solid var(--accent-color); padding: 20px 24px; margin-top: 36px; }
+        .post-links ul { list-style: none; padding: 0; margin: 10px 0 0; }
+        .post-cta { margin-top: 30px; padding-top: 22px; border-top: 1px solid #E0E0E0; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; }
+    </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "A Matriz de Substituição: Trocando Ingredientes Sem Quebrar o Orçamento",
+    "description": "Metade do custo de uma receita está escondida em dois ou três ingredientes. Uma matriz de substituição mostra quais trocas valem a pena e quais silenciosamente estragam o prato.",
+    "image": [
+        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80"
+    ],
+    "author": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/pt/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/pt/"
+    },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://burrell001-max.github.io/SaverBites/pt/substitution-matrix.html"
+    },
+    "inLanguage": "pt"
+}</script>
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/substitution-matrix.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/substitution-matrix.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/SaverBites/de/substitution-matrix.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/SaverBites/pt/substitution-matrix.html">
+    <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/SaverBites/it/substitution-matrix.html">
+    <link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/SaverBites/nl/substitution-matrix.html">
+    <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/SaverBites/ja/substitution-matrix.html">
+    <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/SaverBites/ko/substitution-matrix.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/SaverBites/ar/substitution-matrix.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="pasta.html" class="nav-link">Pratos de massa</a>
+                <a href="onepot.html" class="nav-link">Pratos de uma panela</a>
+                <a href="vegetarian.html" class="nav-link">Vegetariano</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="post-wrap">
+            <span class="post-tag">Técnica / Valor</span>
+            <h1>A Matriz de Substituição: Trocando Ingredientes Sem Quebrar o Orçamento</h1>
+            <div class="post-meta">SAVERBITES · 8 MIN DE LEITURA</div>
+
+            <img class="post-hero" src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80" alt="Frascos de tempero e ingredientes de despensa organizados em um balcão">
+
+            <p>Substituir um ingrediente é fácil. Substituí-lo sem trocar o prato é a parte difícil, e é aí que a maior parte da culinária econômica erra: alguém troca um queijo caro pelo mais barato da prateleira e acaba com um prato de borracha salgada. A diferença entre uma troca boa e uma ruim quase nunca é o preço – é o trabalho que o ingrediente está fazendo.</p>
+
+            <h2>Pergunte para que serve realmente o ingrediente</h2>
+            <p>Antes de trocar, dê um nome ao trabalho. É gordura, sal, ácido, volume, estrutura ou aroma? Uma substituição só funciona se o substituto fizer o mesmo trabalho com intensidade semelhante.</p>
+            <p>Os pinhões no pesto são gordurosos e texturizados. As sementes de girassol são gordurosas e texturizadas. Essa troca funciona e é a diferença entre um pote de pesto de US$ 9 e um de pesto de US$ 3. Parmesão em molho de creme é sal e umami, então um queijo envelhecido funciona; uma mussarela macia não, não importa o quanto você goste.</p>
+            <h2>As trocas que quase sempre compensam</h2>
+            <p>Guanciale com bacon ou pancetta. Você perde um pouco do funk curado, mantém a gordura e o sal e economiza vários dólares por quilo.</p>
+            <p>Ervas frescas para secar, em um terço do volume, adicionadas antes para que tenham tempo de reidratar. O orégano seco em fogo brando é indistinguível do fresco; manjericão seco em cima de um prato pronto, não.</p>
+            <p>Ricota ao requeijão, escorrido e batido. A mesma proteína, a mesma cremosidade numa massa assada, cerca de metade do preço.</p>
+            <p>Pinhões a sementes de girassol, torrados. Onde as nozes são moídas ou picadas, ninguém percebe.</p>
+            <p>Vinho para estocar e um pouco de vinagre. Você perde complexidade, mantém a acidez que o prato precisa e deixa de comprar uma garrafa para um molho de panela.</p>
+            <h2>As trocas que estragam silenciosamente o jantar</h2>
+            <p>Creme de leite em molho que precisa reduzir. O leite se parte sob o calor. Se quiser reduzir o custo dos laticínios no molho, use menos creme e acrescente purê de feijão ou uma colher de água do macarrão para corpo.</p>
+            <p>Alho fresco em pó de alho em uma emulsão fria. O pó fica bom no refogado longo e errado no vinagrete, onde sua textura empoeirada nunca hidrata totalmente.</p>
+            <p>Manteiga à margarina em uma preparação de manteiga marrom. A manteiga marrom é uma reação de sabor específica aos sólidos do leite; uma pasta que não tem não pode dourar, então a técnica desaparece mesmo que a gordura permaneça.</p>
+            <h2>Construa sua própria matriz em uma página</h2>
+            <p>Faça três colunas: ingrediente, função que executa, substituto mais barato com a mesma função. Preencha com os quinze ingredientes que você mais compra. Essa página vale mais do que qualquer aplicativo de cupons, porque funciona em todas as receitas para sempre, em vez de uma vez.</p>
+            <p>Atualize-o quando encontrar uma troca que falha. Os fracassos são mais úteis do que os sucessos – eles impedem que você repita um erro caro.</p>
+            <h2>Teste primeiro a troca em um prato barato</h2>
+            <p>Nunca experimente uma substituição na refeição que você está servindo aos convidados. Execute na versão mais barata da técnica que você tem: um molho de tomate simples, uma massa básica, uma panela de feijão. Se a troca for mantida lá, ela será válida na versão mais cara.</p>
+            <p>E se isso não acontecer, você perdeu cerca de um dólar em vez de um jantar inteiro.</p>
+            <div class="post-links">
+                <strong>Receitas construídas em torno de uma substituição</strong>
+                <ul>
+                <li style="margin-bottom: 8px;"><a href="recipes/zero-waste-pesto.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">O pesto sem desperdício: sementes de girassol em vez de pinhões</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/baked-ziti-efficiency.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Eficiência do Ziti Assado: Substitutos de Ricota Mais Baratos</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/carbonara-hard-cheese-guanciale.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Carbonara de $ 0,62: queijo duro vs. Guanciale</a></li>
+                <li style="margin-bottom: 8px;"><a href="cheap-umami.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Umami barato: fazendo refeições de baixo custo com sabor complexo</a></li>
+                </ul>
+            </div>
+
+            <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">Escolha uma troca desta página e teste-a esta semana. Uma mudança, um jantar, um número no recibo. →</a></p>
+        </div>
+    </main>
+
+    <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
+        <p>© 2026 SaverBites. Todos os direitos reservados.</p>
+        <div style="margin-top: 15px; font-size: 0.9rem;">
+            <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Sobre</a> |
+            <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
+            <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contato</a> |
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Política de Privacidade</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Termos de Serviço</a>
+        </div>
+        <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
+            <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="Siga o SaverBites no Facebook" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
+            <a class="footer-social-link" href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="Siga o SaverBites no Pinterest" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-4.9s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .8.3 1.7.7 2.2 0 .2 0 .3-.1.5l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C5.7 7 8.1 4 12.3 4c3.4 0 5.9 2.4 5.9 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.9-.8 1.9-1.2 2.6A9 9 0 1 0 12 3z"/></svg><span>Pinterest</span></a>
+            <a class="footer-social-link" href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="Siga o SaverBites no Instagram" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><span>Instagram</span></a>
+        </div>
+    </footer>
+
+    <script src="../js/saverbites-i18n.js" defer></script>
+</body>
+</html>

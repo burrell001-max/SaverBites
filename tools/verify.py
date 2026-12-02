@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Validates the built site: HTML nesting, JSON-LD, internal links, i18n wiring."""
+"""Validates the built site: HTML nesting, JSON-LD, internal links, i18n wiring,
+per-language canonicals, hreflang alternates and <html lang/dir>."""
 
 import json
 import os
@@ -9,9 +10,15 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE_URL = "https://burrell001-max.github.io/SaverBites/"
+LANGS = ["en", "es", "fr", "de", "pt", "it", "nl", "ja", "ko", "ar"]
 SKIP_DIRS = {".git", "tools", "i18n", "js", "css", "images", "fonts", "ai"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
+ALT_RE = re.compile(
+    r'<link\b[^>]*\brel="alternate"[^>]*\bhreflang="([^"]+)"[^>]*\bhref="([^"]+)"',
+    re.I,
+)
 
 
 class Checker(HTMLParser):
@@ -71,7 +78,12 @@ def html_files():
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         depth = os.path.relpath(base, ROOT).replace("\\", "/")
-        if depth.count("/") >= 1:
+        if depth == ".":
+            depth = ""
+        parts = [part for part in depth.split("/") if part]
+        if len(parts) > 1:
+            continue
+        if len(parts) == 1 and parts[0] not in LANGS:
             continue
         for name in files:
             if name.lower().endswith(".html"):
@@ -91,6 +103,31 @@ def resolve(target, page_path):
     return candidate
 
 
+def page_lang(rel):
+    head = rel.split("/")[0] if "/" in rel else ""
+    return head if head in LANGS else "en"
+
+
+def base_rel(rel):
+    lang = page_lang(rel)
+    if lang == "en":
+        return rel
+    return rel[len(lang) + 1:]
+
+
+def expected_url(rel, lang):
+    """URL of the same page in `lang`; rel may already carry a language prefix."""
+    prefix = "" if lang == "en" else lang + "/"
+    return SITE_URL + prefix + base_rel(rel)
+
+
+def url_to_path(url):
+    if not url.startswith(SITE_URL):
+        return None
+    path = url[len(SITE_URL):].split("#")[0].split("?")[0]
+    return path or "index.html"
+
+
 def main():
     files = html_files()
     link_failures = []
@@ -98,10 +135,16 @@ def main():
     ld_failures = []
     missing_social = []
     missing_i18n = []
+    lang_failures = []
+    canonical_failures = []
+    alternate_failures = []
+    og_url_failures = []
+    legacy_query_links = []
     checked_links = 0
 
     for path in files:
         rel = os.path.relpath(path, ROOT).replace("\\", "/")
+        lang = page_lang(rel)
         with open(path, "r", encoding="utf-8", newline="") as handle:
             text = handle.read()
 
@@ -119,6 +162,33 @@ def main():
         if "saverbites-i18n.js" not in text:
             missing_i18n.append(rel)
 
+        found_lang = (checker.html_attrs.get("lang") or "").lower()
+        if found_lang != lang:
+            lang_failures.append("%s: lang=%r expected %r" % (rel, found_lang, lang))
+        found_dir = (checker.html_attrs.get("dir") or "").lower()
+        if (lang == "ar" and found_dir != "rtl") or (lang != "ar" and found_dir):
+            lang_failures.append("%s: dir=%r" % (rel, found_dir))
+
+        expected = expected_url(rel, lang)
+        canonical = re.search(r'<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"', text, re.I)
+        if not canonical or canonical.group(1) != expected:
+            canonical_failures.append("%s: %s" % (rel, canonical.group(1) if canonical else "missing"))
+
+        og_url = re.search(r'<meta\b[^>]*\bproperty="og:url"[^>]*\bcontent="([^"]+)"', text, re.I)
+        if not og_url or og_url.group(1) != expected:
+            og_url_failures.append("%s: %s" % (rel, og_url.group(1) if og_url else "missing"))
+
+        alternates = dict(ALT_RE.findall(text))
+        wanted = set(LANGS) | {"x-default"}
+        if set(alternates) != wanted:
+            alternate_failures.append("%s: alternates %s" % (rel, sorted(alternates)))
+        for code in LANGS:
+            want = expected_url(rel, code)
+            if alternates.get(code) != want:
+                alternate_failures.append("%s: hreflang %s -> %r" % (rel, code, alternates.get(code)))
+        if alternates.get("x-default") != expected_url(rel, "en"):
+            alternate_failures.append("%s: x-default -> %r" % (rel, alternates.get("x-default")))
+
         for block in checker.ld:
             try:
                 json.loads(block)
@@ -126,6 +196,8 @@ def main():
                 ld_failures.append((rel, str(error)))
 
         for link in checker.links:
+            if "?lang=" in link or "&lang=" in link:
+                legacy_query_links.append("%s -> %s" % (rel, link))
             target = resolve(link, path)
             if target == "external":
                 continue
@@ -150,10 +222,33 @@ def main():
     for rel, link, target in link_failures[:40]:
         print("  %s -> %s" % (rel, link))
 
-    print("\nPages missing footer social row: %s" % (", ".join(missing_social) or "none"))
-    print("Pages missing i18n runtime: %s" % (", ".join(missing_i18n) or "none"))
+    print("\n<html lang/dir> mismatches: %d" % len(lang_failures))
+    for item in lang_failures[:20]:
+        print("  " + item)
 
-    return 1 if (link_failures or ld_failures or missing_social or missing_i18n) else 0
+    print("\nCanonical mismatches: %d" % len(canonical_failures))
+    for item in canonical_failures[:20]:
+        print("  " + item)
+
+    print("\nog:url mismatches: %d" % len(og_url_failures))
+    for item in og_url_failures[:20]:
+        print("  " + item)
+
+    print("\nHreflang alternate mismatches: %d" % len(alternate_failures))
+    for item in alternate_failures[:20]:
+        print("  " + item)
+
+    print("\nLinks still using ?lang=: %d" % len(legacy_query_links))
+    for item in legacy_query_links[:10]:
+        print("  " + item)
+
+    print("\nPages missing footer social row: %s" % (", ".join(missing_social) or "none"))
+    print("Pages missing i18n script: %s" % (", ".join(missing_i18n) or "none"))
+
+    failed = (link_failures or ld_failures or missing_social or missing_i18n
+              or lang_failures or canonical_failures or alternate_failures
+              or og_url_failures or legacy_query_links or html_failures)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

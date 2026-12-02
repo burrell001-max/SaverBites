@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サブスティテューションマトリックス：予算を壊さずに材料を入れ替える方法 — SaverBites</title>
+    <meta name="description" content="レシピのコストの半分は、2〜3種類の食材に隠れています。代替マトリックスは、どの入れ替えが効果的で、どれが静かに料理を台無しにするかを教えてくれます。">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SaverBites">
+    <meta property="og:title" content="サブスティテューションマトリックス：予算を壊さずに材料を入れ替える方法 — SaverBites">
+    <meta property="og:description" content="レシピのコストの半分は、2〜3種類の食材に隠れています。代替マトリックスは、どの入れ替えが効果的で、どれが静かに料理を台無しにするかを教えてくれます。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80">
+    <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/ja/substitution-matrix.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="サブスティテューションマトリックス：予算を壊さずに材料を入れ替える方法 — SaverBites">
+    <meta name="twitter:description" content="レシピのコストの半分は、2〜3種類の食材に隠れています。代替マトリックスは、どの入れ替えが効果的で、どれが静かに料理を台無しにするかを教えてくれます。">
+    <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/ja/substitution-matrix.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        :root { --accent-color: #00CC44; --text-dark: #141312; --site-bg: #FFFFFF; }
+        body, main, .section { background-color: var(--site-bg) !important; color: var(--text-dark) !important; }
+        .site-header { background-color: #FFFFFF !important; border-bottom: 1px solid #E0E0E0 !important; }
+        .logo { color: var(--text-dark) !important; }
+        .nav-link { color: #4A4A4A !important; }
+
+        .post-wrap { max-width: 740px; margin: 0 auto; padding: 50px 20px 80px; }
+        .post-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-color); font-weight: 700; }
+        .post-wrap h1 { font-family: 'Fraunces', serif; font-size: 2.3rem; margin: 8px 0 6px; }
+        .post-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: #6b6b6b; margin-bottom: 26px; }
+        .post-hero { width: 100%; border-radius: 4px; margin-bottom: 30px; }
+        .post-wrap p { line-height: 1.75; font-size: 1.02rem; color: #262626; margin-bottom: 18px; }
+        .post-wrap h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-top: 34px; margin-bottom: 12px; }
+        .post-wrap ul { padding-left: 20px; margin-bottom: 18px; }
+        .post-wrap li { line-height: 1.7; margin-bottom: 8px; }
+        .post-wrap strong { color: var(--text-dark); }
+        .post-links { background: #F5F4F0; border-left: 4px solid var(--accent-color); padding: 20px 24px; margin-top: 36px; }
+        .post-links ul { list-style: none; padding: 0; margin: 10px 0 0; }
+        .post-cta { margin-top: 30px; padding-top: 22px; border-top: 1px solid #E0E0E0; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; }
+    </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "代替マトリックス：予算を壊さずに食材を入れ替える",
+    "description": "レシピのコストの半分は、2〜3種類の食材に隠れています。代替マトリックスは、どの入れ替えが効果的で、どれが静かに料理を台無しにするかを教えてくれます。",
+    "image": [
+        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80"
+    ],
+    "author": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/ja/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/ja/"
+    },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://burrell001-max.github.io/SaverBites/ja/substitution-matrix.html"
+    },
+    "inLanguage": "ja"
+}</script>
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/substitution-matrix.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/substitution-matrix.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/SaverBites/de/substitution-matrix.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/SaverBites/pt/substitution-matrix.html">
+    <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/SaverBites/it/substitution-matrix.html">
+    <link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/SaverBites/nl/substitution-matrix.html">
+    <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/SaverBites/ja/substitution-matrix.html">
+    <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/SaverBites/ko/substitution-matrix.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/SaverBites/ar/substitution-matrix.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="pasta.html" class="nav-link">パスタ料理</a>
+                <a href="onepot.html" class="nav-link">ワンポット料理</a>
+                <a href="vegetarian.html" class="nav-link">ベジタリアン</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="post-wrap">
+            <span class="post-tag">技術 / 価値</span>
+            <h1>代替マトリックス：予算を壊さずに食材を入れ替える</h1>
+            <div class="post-meta">SAVERBITES · 読了時間 8 分</div>
+
+            <img class="post-hero" src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80" alt="スパイスジャーとパントリーの食材がカウンターに並べられている">
+
+            <p>材料を置き換えるのは簡単です。料理を変えずに置き換えるのが難しいところであり、予算料理がほとんど失敗するのはそこです。誰かが高価なチーズを棚にある最も安いものと交換して、塩辛くゴムのような皿を作ってしまうことがあります。良い置き換えと悪い置き換えの違いは、ほとんどの場合、価格ではなく、材料が果たしている役割です。</p>
+
+            <h2>その成分が実際に何のためにあるのか尋ねる</h2>
+            <p>入れ替える前に、その役割を名付けてください。それは脂肪、塩、酸、かさ、構造、または香りのどれですか？代替品は、置き換えが同じ強さで同じ役割を果たす場合にのみ機能します。</p>
+            <p>ペストに入っている松の実は脂肪分と食感です。ひまわりの種も脂肪分と食感です。その置き換えはうまくいき、これはペスト1瓶9ドルと3ドルの違いになります。クリームソースに入れるパルメザンは塩味と旨味なので、硬く熟成したチーズが合います。柔らかいモッツァレラは、どれだけ好きでも合いません。</p>
+            <h2>ほとんどいつも効果のある置き換え</h2>
+            <p>グアンチャーレをベーコンやパンチェッタに。熟成された独特の風味は少し失われますが、脂肪分と塩分は保たれ、1ポンドあたり数ドル節約できます。</p>
+            <p>フレッシュハーブを乾燥ハーブにするときは、量を三分の一にし、早めに加えて水分を吸わせます。長時間煮込む場合、乾燥オレガノはフレッシュと区別がつきません；完成後に皿にのせる場合の乾燥バジルは区別がつきます。</p>
+            <p>リコッタチーズをカッテージチーズに置き換え、よく水気を切って混ぜます。同じタンパク質、同じクリーミーさで、焼きパスタでは価格はおよそ半分です。</p>
+            <p>松の実をひまわりの種に置き換え、ローストします。ナッツが刻まれたり挽かれたりする場合、ほとんど気付かれません。</p>
+            <p>ワインをストックと少量の酢に置き換えます。複雑さは失われますが、料理に必要な酸味は保たれ、一品のソースのためだけにボトルを買わずに済みます。</p>
+            <h2>静かにディナーを台無しにする置き換え</h2>
+            <p>ソースで減らす必要がある場合のクリームを牛乳に替える。牛乳は加熱すると分離する。ソースで乳製品コストを抑えたい場合は、クリームを減らし、豆のピューレやひとさじのパスタのゆで汁を加えてとろみを出す。</p>
+            <p>冷たい乳化液では、生のニンニクをニンニクパウダーに替える。長時間煮込む場合はパウダーでも問題ないが、ビネグレットでは粉っぽい食感が完全に水分を吸わないので向かない。</p>
+            <p>茶色いバターの調理法では、バターをマーガリンに替えない。茶色いバターは乳固形分による風味反応であり、乳固形分を含まないスプレッドでは茶色くならないため、脂肪分が残っていても技法自体が失われる。</p>
+            <h2>自分のマトリックスを1ページに作る</h2>
+            <p>3列作る：材料、役割、同じ役割で安価な代替品。よく使う15の材料で埋める。そのページは、クーポンアプリより価値がある。すべてのレシピに永遠に使えるから、一度きりではない。</p>
+            <p>交換が失敗した場合はそれを更新してください。失敗は成功よりも役に立ちます — 高価な間違いを繰り返すのを止めてくれるからです。</p>
+            <h2>まず安価な料理で交換を試す</h2>
+            <p>ゲストに出す食事で代用を試してはいけません。持っている技術で最も安価なバージョンで試してください：プレーンなトマトソース、基本的なパスタ、一鍋の豆などです。もしそこで交換がうまくいけば、より高価なバージョンでもうまくいくでしょう。</p>
+            <p>もしうまくいかなくても、ディナー全体を失う代わりに約1ドルを失うだけです。</p>
+            <div class="post-links">
+                <strong>代用を中心にしたレシピ</strong>
+                <ul>
+                <li style="margin-bottom: 8px;"><a href="recipes/zero-waste-pesto.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">ゼロ・ウェイスト・ペスト：松の実の代わりにひまわりの種</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/baked-ziti-efficiency.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">ベイクド・ジティ効率化：安価なリコッタの代用品</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/carbonara-hard-cheese-guanciale.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">0.62ドルのカルボナーラ：ハードチーズとグアンチャーレ</a></li>
+                <li style="margin-bottom: 8px;"><a href="cheap-umami.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">安価な旨味：低コストの食事を複雑な味にする</a></li>
+                </ul>
+            </div>
+
+            <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">このページから一つの交換を選び、今週それを試してみてください。一つの変更、一つのディナー、レシートに一つの数字。 →</a></p>
+        </div>
+    </main>
+
+    <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
+        <p>© 2026 SaverBites. 無断転載を禁じます。</p>
+        <div style="margin-top: 15px; font-size: 0.9rem;">
+            <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">私たちについて</a> |
+            <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">ブログ</a> |
+            <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">お問い合わせ</a> |
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">プライバシーポリシー</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">利用規約</a>
+        </div>
+        <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
+            <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="FacebookでSaverBitesをフォロー" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
+            <a class="footer-social-link" href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="PinterestでSaverBitesをフォロー" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-4.9s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .8.3 1.7.7 2.2 0 .2 0 .3-.1.5l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C5.7 7 8.1 4 12.3 4c3.4 0 5.9 2.4 5.9 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.9-.8 1.9-1.2 2.6A9 9 0 1 0 12 3z"/></svg><span>Pinterest</span></a>
+            <a class="footer-social-link" href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="InstagramでSaverBitesをフォロー" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><span>Instagram</span></a>
+        </div>
+    </footer>
+
+    <script src="../js/saverbites-i18n.js" defer></script>
+</body>
+</html>
