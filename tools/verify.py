@@ -81,9 +81,10 @@ def html_files():
         if depth == ".":
             depth = ""
         parts = [part for part in depth.split("/") if part]
-        if len(parts) > 1:
+        # only the root, recipes/, <lang>/ and <lang>/recipes/ folders
+        if len(parts) > 1 and not (len(parts) == 2 and parts[0] in LANGS and parts[1] == "recipes"):
             continue
-        if len(parts) == 1 and parts[0] not in LANGS:
+        if len(parts) == 1 and parts[0] != "recipes" and parts[0] not in LANGS:
             continue
         for name in files:
             if name.lower().endswith(".html"):
