@@ -131,6 +131,16 @@ def url_to_path(url):
     return path or "index.html"
 
 
+def is_recipe_page(rel):
+    """Canonical recipe pages: the root winners and recipes/ pages without a copy."""
+    base = base_rel(rel)
+    if os.path.basename(base).startswith("recipes "):
+        return False
+    if base in DUPLICATE_RECIPES:
+        return False
+    return base in DUPLICATE_RECIPES.values() or base.startswith("recipes/")
+
+
 def check_sitemap():
     """The sitemap must list canonical URLs only, once each, all present on disk."""
     path = os.path.join(ROOT, "sitemap.xml")
@@ -168,6 +178,7 @@ def main():
     og_url_failures = []
     legacy_query_links = []
     duplicate_links = []
+    missing_recipe_schema = []
     checked_links = 0
 
     for path in files:
@@ -216,6 +227,9 @@ def main():
                 alternate_failures.append("%s: hreflang %s -> %r" % (rel, code, alternates.get(code)))
         if alternates.get("x-default") != expected_url(rel, "en"):
             alternate_failures.append("%s: x-default -> %r" % (rel, alternates.get("x-default")))
+
+        if is_recipe_page(rel) and not any('"@type": "Recipe"' in block for block in checker.ld):
+            missing_recipe_schema.append(rel)
 
         for block in checker.ld:
             try:
@@ -283,13 +297,17 @@ def main():
     for item in sitemap_problems[:20]:
         print("  " + item)
 
+    print("\nCanonical recipe pages without Recipe JSON-LD: %d" % len(missing_recipe_schema))
+    for item in missing_recipe_schema[:20]:
+        print("  " + item)
+
     print("\nPages missing footer social row: %s" % (", ".join(missing_social) or "none"))
     print("Pages missing i18n script: %s" % (", ".join(missing_i18n) or "none"))
 
     failed = (link_failures or ld_failures or missing_social or missing_i18n
               or lang_failures or canonical_failures or alternate_failures
               or og_url_failures or legacy_query_links or html_failures
-              or duplicate_links or sitemap_problems)
+              or duplicate_links or sitemap_problems or missing_recipe_schema)
     return 1 if failed else 0
 
 

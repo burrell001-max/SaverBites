@@ -139,7 +139,7 @@ TITLE_FIXES = {
 }
 
 
-def translate(dicts, lang, raw):
+def translate(dicts, lang, raw, split_pairs=False):
     if raw is None:
         return None
     key = normalize(raw)
@@ -152,12 +152,31 @@ def translate(dicts, lang, raw):
     fix = TITLE_FIXES.get(key, {}).get(lang)
     if fix:
         return fix
+    # step headings are stored with their colon ("Bloom the Pepper:") while
+    # structured data carries the name without it
+    value = data.get(key + ":")
+    if isinstance(value, str) and value:
+        return value.rstrip(":").strip()
     decoded = html_lib.unescape(key)
     if decoded != key:
         value = data.get(decoded)
         if isinstance(value, str) and value:
             return value
         key = decoded
+
+    # structured data builds composite strings ("Basil: 20 g") that are not
+    # dictionary keys: translate the name part and keep the rest as written
+    if split_pairs:
+        for sep in (": ", " - "):
+            if sep not in key:
+                continue
+            head, tail = key.split(sep, 1)
+            head_value = data.get(head)
+            if isinstance(head_value, str) and head_value:
+                tail_value = data.get(tail)
+                if not (isinstance(tail_value, str) and tail_value):
+                    tail_value = tail
+                return head_value + sep + tail_value
 
     # "Blog - SaverBites" and similar mixed strings
     for sep in (" — ", " - ", " | "):
@@ -280,7 +299,7 @@ def translate_ld(dicts, lang, data):
                     node[key] = lang
                 elif isinstance(value, str):
                     if key in LD_TEXT_KEYS:
-                        replacement = translate(dicts, lang, value)
+                        replacement = translate(dicts, lang, value, split_pairs=True)
                         if replacement is not None:
                             node[key] = replacement
                     if key in LD_URL_KEYS:
@@ -291,7 +310,7 @@ def translate_ld(dicts, lang, data):
             for index, value in enumerate(node):
                 if isinstance(value, str):
                     if parent_key in LD_TEXT_KEYS:
-                        replacement = translate(dicts, lang, value)
+                        replacement = translate(dicts, lang, value, split_pairs=True)
                         if replacement is not None:
                             node[index] = replacement
                 else:
