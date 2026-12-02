@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Substitution Matrix: Swapping Ingredients Without Breaking the Budget — SaverBites</title>
+    <meta name="description" content="Half the cost of a recipe hides in two or three ingredients. A substitution matrix tells you which swaps pay off and which ones quietly ruin the dish.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SaverBites">
+    <meta property="og:title" content="The Substitution Matrix: Swapping Ingredients Without Breaking the Budget — SaverBites">
+    <meta property="og:description" content="Half the cost of a recipe hides in two or three ingredients. A substitution matrix tells you which swaps pay off and which ones quietly ruin the dish.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80">
+    <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Substitution Matrix: Swapping Ingredients Without Breaking the Budget — SaverBites">
+    <meta name="twitter:description" content="Half the cost of a recipe hides in two or three ingredients. A substitution matrix tells you which swaps pay off and which ones quietly ruin the dish.">
+    <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/substitution-matrix.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root { --accent-color: #00CC44; --text-dark: #141312; --site-bg: #FFFFFF; }
+        body, main, .section { background-color: var(--site-bg) !important; color: var(--text-dark) !important; }
+        .site-header { background-color: #FFFFFF !important; border-bottom: 1px solid #E0E0E0 !important; }
+        .logo { color: var(--text-dark) !important; }
+        .nav-link { color: #4A4A4A !important; }
+
+        .post-wrap { max-width: 740px; margin: 0 auto; padding: 50px 20px 80px; }
+        .post-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-color); font-weight: 700; }
+        .post-wrap h1 { font-family: 'Fraunces', serif; font-size: 2.3rem; margin: 8px 0 6px; }
+        .post-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: #6b6b6b; margin-bottom: 26px; }
+        .post-hero { width: 100%; border-radius: 4px; margin-bottom: 30px; }
+        .post-wrap p { line-height: 1.75; font-size: 1.02rem; color: #262626; margin-bottom: 18px; }
+        .post-wrap h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-top: 34px; margin-bottom: 12px; }
+        .post-wrap ul { padding-left: 20px; margin-bottom: 18px; }
+        .post-wrap li { line-height: 1.7; margin-bottom: 8px; }
+        .post-wrap strong { color: var(--text-dark); }
+        .post-links { background: #F5F4F0; border-left: 4px solid var(--accent-color); padding: 20px 24px; margin-top: 36px; }
+        .post-links ul { list-style: none; padding: 0; margin: 10px 0 0; }
+        .post-cta { margin-top: 30px; padding-top: 22px; border-top: 1px solid #E0E0E0; font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "The Substitution Matrix: Swapping Ingredients Without Breaking the Budget",
+    "description": "Half the cost of a recipe hides in two or three ingredients. A substitution matrix tells you which swaps pay off and which ones quietly ruin the dish.",
+    "image": [
+        "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80"
+    ],
+    "author": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "SaverBites",
+        "url": "https://burrell001-max.github.io/SaverBites/"
+    },
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://burrell001-max.github.io/SaverBites/substitution-matrix.html"
+    },
+    "inLanguage": "en"
+}
+    </script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="pasta.html" class="nav-link">Pasta Dishes</a>
+                <a href="onepot.html" class="nav-link">One Pot Meals</a>
+                <a href="vegetarian.html" class="nav-link">Vegetarian</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="post-wrap">
+            <span class="post-tag">Technique / Value</span>
+            <h1>The Substitution Matrix: Swapping Ingredients Without Breaking the Budget</h1>
+            <div class="post-meta">SAVERBITES &middot; 8 MIN READ</div>
+
+            <img class="post-hero" src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80" alt="Spice jars and pantry ingredients arranged on a counter">
+
+            <p>Substituting an ingredient is easy. Substituting it without changing the dish is the hard part, and it is where most budget cooking goes wrong: someone swaps an expensive cheese for the cheapest one on the shelf and ends up with a plate of salty rubber. The difference between a good swap and a bad one is almost never price — it is what job the ingredient is doing.</p>
+
+            <h2>Ask what the ingredient is actually for</h2>
+            <p>Before swapping, name the job. Is it fat, salt, acid, bulk, structure, or aroma? A substitution only works if the replacement does the same job at a similar intensity.</p>
+            <p>Pine nuts in pesto are fat and texture. Sunflower seeds are fat and texture. That swap works, and it is the difference between a $9 jar of pesto and a $3 one. Parmesan in a cream sauce is salt and umami, so a hard aged cheese works; a soft mozzarella does not, no matter how much you like it.</p>
+            <h2>The swaps that almost always pay off</h2>
+            <p>Guanciale to bacon or pancetta. You lose a little of the cured funk, you keep the fat and the salt, and you save several dollars a pound.</p>
+            <p>Fresh herbs to dried, at a third of the volume, added earlier so they have time to rehydrate. Dried oregano in a long simmer is indistinguishable from fresh; dried basil on top of a finished plate is not.</p>
+            <p>Ricotta to cottage cheese, drained and blended. Same protein, same creaminess in a baked pasta, roughly half the price.</p>
+            <p>Pine nuts to sunflower seeds, toasted. Where the nuts are ground or chopped, nobody notices.</p>
+            <p>Wine to stock plus a splash of vinegar. You lose complexity, you keep the acid the dish needs, and you stop buying a bottle for one pan sauce.</p>
+            <h2>The swaps that quietly ruin dinner</h2>
+            <p>Cream to milk in a sauce that needs to reduce. Milk splits under heat. If you want to cut dairy cost in a sauce, use less cream and add bean puree or a spoon of pasta water for body.</p>
+            <p>Fresh garlic to garlic powder in a cold emulsion. Powder is fine in a long braise and wrong in a vinaigrette, where its dusty texture never fully hydrates.</p>
+            <p>Butter to margarine in a brown-butter preparation. Brown butter is a flavor reaction specific to milk solids; a spread that has none cannot brown, so the technique disappears even if the fat remains.</p>
+            <h2>Build your own matrix in one page</h2>
+            <p>Make three columns: ingredient, job it does, cheaper stand-in with the same job. Fill it in with the fifteen ingredients you buy most. That page is worth more than any coupon app, because it works on every recipe forever instead of once.</p>
+            <p>Update it when you find a swap that fails. The failures are more useful than the successes — they stop you repeating an expensive mistake.</p>
+            <h2>Test the swap on a cheap dish first</h2>
+            <p>Never trial a substitution on the meal you are serving guests. Run it on the cheapest version of the technique you have: a plain tomato sauce, a basic pasta, a pot of beans. If the swap holds there, it will hold in the more expensive version.</p>
+            <p>And if it does not hold, you have lost about a dollar instead of an entire dinner.</p>
+            <div class="post-links">
+                <strong>Recipes built around a substitution</strong>
+                <ul>
+                <li style="margin-bottom: 8px;"><a href="recipes/zero-waste-pesto.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">The Zero-Waste Pesto: Sunflower Seeds Instead of Pine Nuts</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/baked-ziti-efficiency.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Baked Ziti Efficiency: Cheaper Ricotta Substitutes</a></li>
+                <li style="margin-bottom: 8px;"><a href="recipes/carbonara-hard-cheese-guanciale.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">The $0.62 Carbonara: Hard Cheese vs. Guanciale</a></li>
+                <li style="margin-bottom: 8px;"><a href="cheap-umami.html" style="color: var(--accent-color, #00CC44); font-weight: 600; text-decoration: none;">Cheap Umami: Making Low-Cost Meals Taste Complex</a></li>
+                </ul>
+            </div>
+
+            <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">Pick one swap from this page and test it this week. One change, one dinner, one number on the receipt. &rarr;</a></p>
+        </div>
+    </main>
+
+    <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
+        <p>&copy; 2026 SaverBites. All rights reserved.</p>
+        <div style="margin-top: 15px; font-size: 0.9rem;">
+            <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">About</a> |
+            <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
+            <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Privacy Policy</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Terms of Service</a>
+        </div>
+        <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
+            <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="Follow SaverBites on Facebook" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
+            <a class="footer-social-link" href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="Follow SaverBites on Pinterest" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-4.9s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .8.3 1.7.7 2.2 0 .2 0 .3-.1.5l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C5.7 7 8.1 4 12.3 4c3.4 0 5.9 2.4 5.9 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.9-.8 1.9-1.2 2.6A9 9 0 1 0 12 3z"/></svg><span>Pinterest</span></a>
+            <a class="footer-social-link" href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="Follow SaverBites on Instagram" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg><span>Instagram</span></a>
+        </div>
+    </footer>
+
+    <script src="js/saverbites-i18n.js" defer></script>
+</body>
+</html>

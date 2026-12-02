@@ -1,0 +1,10 @@
+
+# i18n build artifacts
+i18n/_cache.json
+i18n/_run.log
+i18n/_translate.log
+i18n/_fill.log
+tools/__pycache__/
+__pycache__/
+i18n/_cache_*.json
+i18n/_bing_*.log
