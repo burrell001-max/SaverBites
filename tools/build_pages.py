@@ -101,12 +101,12 @@ def recipe_card(recipe, prefix="./", indent="                "):
         + indent + '    </div>\n'
         + indent + '    <div class="card-body">\n'
         + indent + '        <span class="card-category font-mono">%s</span>\n' % recipe["card_tag"]
-        + indent + '        <h3><a href="%srecipes/%s.html" class="card-title-link">%s</a></h3>\n' % (prefix, recipe["slug"], recipe["title"])
+        + indent + '        <h3><a href="%s%s.html" class="card-title-link">%s</a></h3>\n' % (prefix, recipe["slug"], recipe["title"])
         + indent + '        <div class="mini-receipt font-mono">\n'
         + indent + '            <div class="mini-row"><span>PER SERVING:</span><span class="bold">%s</span></div>\n' % fmt_money(per)
         + indent + '            <div class="mini-row"><span>TOTAL COST:</span><span>%s</span></div>\n' % fmt_money(total)
         + indent + '        </div>\n'
-        + indent + '        <a href="%srecipes/%s.html" class="card-link">View Full Audit &rarr;</a>\n' % (prefix, recipe["slug"])
+        + indent + '        <a href="%s%s.html" class="card-link">View Full Audit &rarr;</a>\n' % (prefix, recipe["slug"])
         + indent + '    </div>\n'
         + indent + '</div>\n'
     )
@@ -393,7 +393,7 @@ def recipe_page(recipe):
         "title": recipe["title"],
         "desc": recipe["lede"].replace('"', "&quot;"),
         "img": UNSPLASH + recipe["image"] + "?auto=format&fit=crop&w=1000&q=80",
-        "url": SITE + "recipes/" + recipe["slug"] + ".html",
+        "url": SITE + recipe["slug"] + ".html",
         "lede": recipe["lede"],
         "prep": recipe["prep"],
         "cook": recipe["cook"],
@@ -637,8 +637,11 @@ def inject_cards(path, start_pattern, end_pattern, cards):
 def main():
     created = 0
     for recipe in RECIPES:
-        path = os.path.join(ROOT, "recipes", recipe["slug"] + ".html")
-        write(path, recipe_page(recipe))
+        # recipes live at the root URL shape now, so the built page drops the
+        # one "../" level it used to need inside /recipes/
+        path = os.path.join(ROOT, recipe["slug"] + ".html")
+        page = recipe_page(recipe)
+        write(path, page.replace('href="../', 'href="').replace('src="../', 'src="'))
         created += 1
 
     for post in POSTS:
@@ -688,7 +691,7 @@ def main():
     sitemap = read(sitemap_path)
     entries = []
     for recipe in RECIPES:
-        entries.append((SITE + "recipes/" + recipe["slug"] + ".html", "0.8"))
+        entries.append((SITE + recipe["slug"] + ".html", "0.8"))
     for post in POSTS:
         entries.append((SITE + post["slug"], "0.6"))
     added = 0

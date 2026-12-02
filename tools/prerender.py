@@ -481,11 +481,20 @@ def rebuild_sitemap(pages):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
+    # a page that moved to its canonical URL keeps the sitemap age of the copy
+    previous_path = {}
+    for old_path, new_path in DUPLICATE_RECIPES.items():
+        previous_path.setdefault(new_path, old_path)
     for rel_path in pages:
         if rel_path in DUPLICATE_RECIPES:
             continue
         url = site_url(rel_path)
-        lastmod, priority = existing.get(url, (TODAY, "0.7"))
+        lastmod, priority = existing.get(url, (None, None))
+        old_path = previous_path.get(rel_path)
+        if lastmod is None and old_path:
+            lastmod, priority = existing.get(site_url(old_path), (None, None))
+        if lastmod is None:
+            lastmod, priority = TODAY, "0.7"
         if rel_path == "index.html":
             priority = "1.0"
         lines.append("  <url>")
