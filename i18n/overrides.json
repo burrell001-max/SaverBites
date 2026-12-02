@@ -54,6 +54,38 @@
   "nl": "Alle recepten",
   "pt": "Todas as receitas"
  },
+ "BAKING / DAIRY": {
+  "es": "HORNEADO / LÁCTEOS"
+ },
+ "BAKING / VALUE": {
+  "pt": "ASSADOS / VALOR"
+ },
+ "BEANS / BATCH": {
+  "it": "FAGIOLI / IN LOTTO"
+ },
+ "BEANS / BULK": {
+  "de": "BOHNEN / GROSSMENGE"
+ },
+ "BEANS / MEAT-STRETCH": {
+  "de": "BOHNEN / FLEISCH STRECKEN",
+  "es": "FRIJOLES / AHORRO DE CARNE",
+  "fr": "HARICOTS / VIANDE ÉCONOMISÉE",
+  "it": "LEGUMI / ALLUNGARE LA CARNE",
+  "ja": "豆 / 肉の節約",
+  "pt": "FEIJÃO / ECONOMIA DE CARNE"
+ },
+ "BEEF / STRETCH": {
+  "de": "RIND / SPARPOTENZIAL",
+  "es": "CARNE / AHORRO",
+  "fr": "BŒUF / ÉCONOMIE",
+  "nl": "RUNDVLEES / BESPARING",
+  "pt": "CARNE / ECONOMIA"
+ },
+ "BULK / METRICS": {
+  "de": "GROSSMENGE / KENNZAHLEN",
+  "nl": "GROOTHANDEL / CIJFERS",
+  "pt": "ATACADO / MÉTRICAS"
+ },
  "Beef Chuck / Stew Meat Assets": {
   "de": "Rinderhals / Eintopf-Zutaten"
  },
@@ -67,6 +99,19 @@
   "ko": "블로그",
   "nl": "Blog",
   "pt": "Blog"
+ },
+ "Bloom the Spices:": {
+  "de": "Die Gewürze anrösten:"
+ },
+ "Budget Chana Masala": {
+  "de": "Günstiges Chana Masala",
+  "pt": "Chana Masala Econômico"
+ },
+ "Bulk Matrix": {
+  "it": "Matrice all'ingrosso"
+ },
+ "CHICKPEAS / SPICE": {
+  "pt": "GRÃO-DE-BICO / ESPECIARIAS"
  },
  "COST PER SERVING": {
   "ar": "التكلفة لكل حصة",
@@ -82,6 +127,9 @@
  "Cacio e Pepe Blueprint": {
   "de": "Cacio e Pepe Bauplan",
   "nl": "Cacio e Pepe Blauwdruk"
+ },
+ "Cajun Seasoning": {
+  "nl": "Cajun-kruiden"
  },
  "Contact": {
   "ar": "اتصل بنا",
@@ -105,6 +153,25 @@
   "nl": "Kooktijd",
   "pt": "Tempo de cozimento"
  },
+ "Crisp the Sage:": {
+  "de": "Den Salbei knusprig braten:"
+ },
+ "DAIRY / ENERGY": {
+  "nl": "ZUIVEL / ENERGIE"
+ },
+ "DIPS / BULK": {
+  "ar": "الصوصات / بالجملة",
+  "de": "DIPS / GROSSMENGE",
+  "es": "SALSAS / A GRANEL",
+  "fr": "SAUCES / VRAC",
+  "it": "SALSE / ALL'INGROSSO",
+  "ja": "ディップ / 大容量",
+  "ko": "딥 / 대량",
+  "nl": "DIPS / GROTE HOEVEELHEID"
+ },
+ "EGGS / ONE-POT": {
+  "fr": "OEUFS / UNE CASSEROLE"
+ },
  "FEATURED TODAY": {
   "ar": "مميز اليوم",
   "de": "HEUTE HERVORGEHOBEN",
@@ -115,6 +182,20 @@
   "ko": "오늘의 주목",
   "nl": "VANDAAG UITGELICHT",
   "pt": "DESTAQUE HOJE"
+ },
+ "Fat Rendering:": {
+  "ko": "지방을 녹이기:"
+ },
+ "GRAINS / COMFORT": {
+  "de": "GETREIDE / WOHLFÜHLEN",
+  "es": "GRANOS / RECONFORTANTE",
+  "ja": "穀物 / ほっとする料理",
+  "ko": "곡물 / 든든한 한 끼",
+  "nl": "GRANEN / TROOST"
+ },
+ "GRAINS / ONE-POT": {
+  "es": "GRANOS / UNA OLLA",
+  "fr": "GRAINS / UNE CASSEROLE"
  },
  "Home": {
   "ar": "الرئيسية",
@@ -160,6 +241,21 @@
   "nl": "Ingrediënt",
   "pt": "Ingrediente"
  },
+ "LEGUMES / MEAT-STRETCH": {
+  "de": "HÜLSENFRÜCHTE / FLEISCH STRECKEN",
+  "es": "LEGUMINOSAS / AHORRO DE CARNE",
+  "fr": "LÉGUMINEUSES / VIANDE ÉCONOMISÉE",
+  "ja": "豆類 / 肉の節約"
+ },
+ "LEGUMES / SOUP": {
+  "pt": "LEGUMINOSAS / SOPA"
+ },
+ "LEGUMES / SPICE": {
+  "pt": "LEGUMINOSAS / ESPECIARIAS"
+ },
+ "LEGUMES / STEW": {
+  "de": "HÜLSENFRÜCHTE / EINTOPF"
+ },
  "Line Total": {
   "ar": "إجمالي السطر",
   "de": "Zeilensumme",
@@ -170,6 +266,20 @@
   "ko": "줄 합계",
   "nl": "Regeltotaal",
   "pt": "Total da linha"
+ },
+ "MEAL PREP / COLD": {
+  "fr": "PRÉPARATION DES REPAS / FROID"
+ },
+ "Meal Prep / Math": {
+  "ar": "تحضير الوجبات / الحسابات",
+  "de": "Mahlzeitenvorbereitung / Rechnen",
+  "es": "Preparación de comidas / Cálculos",
+  "fr": "Préparation des repas / Calculs",
+  "it": "Preparazione dei pasti / Calcoli",
+  "ja": "ミールプレップ / 計算",
+  "ko": "식사 준비 / 계산",
+  "nl": "Maaltijdvoorbereiding / Rekenen",
+  "pt": "Preparação de refeições / Cálculos"
  },
  "Metric Measure": {
   "ar": "المقياس المتري",
@@ -182,6 +292,12 @@
   "nl": "Metrische maat",
   "pt": "Medida métrica"
  },
+ "Next time you cook a pot, write two numbers under the recipe: portions tonight, portions tomorrow. →": {
+  "ar": "في المرة القادمة التي تطبخ فيها طبقًا في وعاء، اكتب رقمين أسفل الوصفة: حصص الليلة وحصص الغد. ←",
+  "de": "Wenn Sie das nächste Mal einen Eintopf kochen, schreiben Sie zwei Zahlen unter das Rezept: Portionen heute Abend, Portionen morgen. →",
+  "ja": "次に鍋料理を作るときは、レシピの下に 2 つの数字を書きます。今夜の分量、明日の分量です。 →",
+  "nl": "De volgende keer dat je een eenpansgerecht maakt, schrijf je twee getallen onder het recept: porties vanavond, porties morgen. →"
+ },
  "One Pot Meals": {
   "ar": "أطباق الوعاء الواحد",
   "de": "Eintopfgerichte",
@@ -192,6 +308,44 @@
   "ko": "원팟 요리",
   "nl": "Eenpansgerechten",
   "pt": "Pratos de uma panela"
+ },
+ "PANTRY / 10 MIN": {
+  "de": "SPEISEKAMMER / 10 MIN",
+  "ko": "저장 식품 / 10분",
+  "nl": "VOORRAAD / 10 MIN"
+ },
+ "PANTRY / COLD": {
+  "de": "SPEISEKAMMER / KALT",
+  "ko": "저장 식품 / 냉장"
+ },
+ "PANTRY / CREAMY": {
+  "de": "SPEISEKAMMER / CREMIG"
+ },
+ "PANTRY / FLAVOR": {
+  "de": "SPEISEKAMMER / GESCHMACK"
+ },
+ "PANTRY / SAUCE": {
+  "de": "SPEISEKAMMER / SOSSE"
+ },
+ "PANTRY / SKILLET": {
+  "de": "SPEISEKAMMER / PFANNE",
+  "es": "DESPENSA / SARTÉN",
+  "nl": "VOORRAAD / PAN"
+ },
+ "PASTA / DAIRY-STRETCH": {
+  "ar": "المعكرونة / توفير الألبان",
+  "de": "PASTA / MILCH STRECKEN",
+  "es": "PASTA / AHORRO LÁCTEO",
+  "fr": "PÂTES / ÉCONOMIE DE CRÈME",
+  "it": "PASTA / RISPARMIO SUI LATTICINI",
+  "ja": "パスタ / 乳製品の節約",
+  "ko": "파스타 / 유제품 절약",
+  "nl": "PASTA / ZUINIGE ROOM",
+  "pt": "MASSA / ECONOMIA DE LATICÍNIOS"
+ },
+ "PASTA / ONE-POT": {
+  "fr": "PÂTES / UNE CASSEROLE",
+  "it": "PASTA / UNA PENTOLA"
  },
  "PER SERVING:": {
   "ar": "لكل حصة:",
@@ -204,6 +358,28 @@
   "nl": "PER PORTIE:",
   "pt": "POR PORÇÃO:"
  },
+ "PORK / SPEED": {
+  "pt": "PORCO / RAPIDEZ"
+ },
+ "POULTRY / BUDGET": {
+  "it": "POLLAME / ECONOMICO"
+ },
+ "POULTRY / BULK": {
+  "de": "GEFLÜGEL / GROSSMENGE",
+  "it": "POLLAME / ALL'INGROSSO"
+ },
+ "POULTRY / CURRY": {
+  "pt": "FRANGO / CURRY"
+ },
+ "POULTRY / SHEET PAN": {
+  "es": "AVES / BANDEJA",
+  "pt": "AVES / ASSADEIRA"
+ },
+ "PRODUCE / SEASONAL": {
+  "de": "OBST & GEMÜSE / SAISONAL",
+  "it": "PRODOTTI / STAGIONALI",
+  "ko": "농산물 / 제철"
+ },
  "Pasta Dishes": {
   "ar": "أطباق المعكرونة",
   "de": "Pastagerichte",
@@ -214,6 +390,12 @@
   "ko": "파스타 요리",
   "nl": "Pastagerechten",
   "pt": "Pratos de massa"
+ },
+ "Pick one swap from this page and test it this week. One change, one dinner, one number on the receipt. →": {
+  "ar": "اختر تبديلاً واحداً من هذه الصفحة وجربه هذا الأسبوع. تغيير واحد، عشاء واحد، رقم واحد في الفاتورة. ←",
+  "de": "Wählen Sie eine Änderung von dieser Seite aus und testen Sie sie diese Woche. Eine Änderung, ein Abendessen, eine Nummer auf der Quittung. →",
+  "ko": "이 페이지에서 한 가지 교체를 선택하고 이번 주에 시험해보세요. 한 가지 변화, 한 끼 식사, 영수증 위의 한 숫자. →",
+  "nl": "Kies één aanpassing van deze pagina en test die deze week. Eén aanpassing, één diner, één nummer op de kassabon. →"
  },
  "Prep Time": {
   "ar": "وقت التحضير",
@@ -259,6 +441,10 @@
   "nl": "Volledige gids lezen →",
   "pt": "Ler o guia completo →"
  },
+ "Ready to price something? Start with the recipe index and pick the dish you cook most often. →": {
+  "ar": "هل أنت مستعد لتسعير شيء ما؟ ابدأ بمؤشر الوصفات واختر الطبق الذي تطبخه في أغلب الأحيان. ←",
+  "de": "Bereit, etwas zu bepreisen? Beginnen Sie mit dem Rezeptverzeichnis und wählen Sie das Gericht, das Sie am häufigsten kochen. →"
+ },
  "Related Audits": {
   "ar": "تدقيقات ذات صلة",
   "de": "Verwandte Prüfungen",
@@ -269,6 +455,13 @@
   "ko": "관련 감사",
   "nl": "Gerelateerde controles",
   "pt": "Auditorias relacionadas"
+ },
+ "Rotini Pasta": {
+  "nl": "Rotini-pasta"
+ },
+ "SAUCE / SOURCING": {
+  "de": "SAUCE / HERKUNFT",
+  "es": "SALSA / ORIGEN"
  },
  "SAVERBITES AUDIT TICKET": {
   "ar": "تذكرة تدقيق SAVERBITES",
@@ -291,6 +484,18 @@
   "ko": "인분",
   "nl": "PORTIES",
   "pt": "PORÇÕES"
+ },
+ "SKILLET / SPEED": {
+  "de": "PFANNE / GESCHWINDIGKEIT",
+  "it": "PADELLA / VELOCITÀ"
+ },
+ "STAPLES / SPEED": {
+  "de": "GRUNDZUTATEN / SCHNELL",
+  "es": "BÁSICOS / RAPIDEZ",
+  "fr": "INGRÉDIENTS DE BASE / RAPIDITÉ",
+  "ja": "基本食材 / スピード",
+  "ko": "기본 재료 / 속도",
+  "nl": "BASISPRODUCTEN / SNELHEID"
  },
  "Servings": {
   "ar": "الحصص",
@@ -325,6 +530,13 @@
   "nl": "TOTALE OPBRENGST VAN HET RECEPT",
   "pt": "RENDIMENTO TOTAL DA RECEITA"
  },
+ "TUSCAN / WASTE": {
+  "de": "TOSKANA / ABFALLVERMEIDUNG"
+ },
+ "Tape a card to the freezer door tonight and fill in the first five items you can name without opening it. →": {
+  "ar": "الصق بطاقة على باب الفريزر الليلة واملأ أول خمسة عناصر يمكنك تسميتها دون فتحه. ←",
+  "it": "Stasera attacca un biglietto alla porta del congelatore e compila i primi cinque elementi che puoi nominare senza aprirlo. →"
+ },
  "Terms of Service": {
   "ar": "شروط الخدمة",
   "de": "Nutzungsbedingungen",
@@ -338,6 +550,12 @@
  },
  "That record is worth more than any meal plan you will find online, because it was written by your own kitchen instead of someone else's.": {
   "ko": "그 기록은 온라인에서 찾을 수 있는 어떤 식단 계획보다 가치가 있습니다. 그 기록은 다른 사람의 부엌이 아니라 당신 자신의 부엌에서 쓰인 것이기 때문입니다."
+ },
+ "The Minimalist Budget Pantry Blueprint": {
+  "de": "Der minimalistische Speisekammer-Plan für kleines Budget"
+ },
+ "The Red Sauce Audit": {
+  "de": "Das Audit der roten Sauce"
  },
  "Total Time": {
   "ar": "الوقت الإجمالي",
@@ -383,6 +601,10 @@
   "nl": "Kosten per eenheid",
   "pt": "Custo unitário"
  },
+ "VEGETARIAN / PANTRY": {
+  "ar": "نباتي / المؤن",
+  "nl": "VEGETARISCH / VOORRAAD"
+ },
  "Vegetarian": {
   "ar": "نباتي",
   "de": "Vegetarisch",
@@ -405,6 +627,12 @@
   "nl": "Volledige controle bekijken →",
   "pt": "Ver auditoria completa →"
  },
+ "WASTE / GREENS": {
+  "de": "ABFALLVERMEIDUNG / BLATTGEMÜSE"
+ },
+ "Why this matters more on a budget": {
+  "fr": "Pourquoi c'est encore plus important avec un petit budget."
+ },
  "Yield": {
   "ar": "الكمية الناتجة",
   "de": "Ausbeute",
@@ -426,6 +654,9 @@
   "ko": "© 2026 SaverBites. 모든 권리 보유.",
   "nl": "© 2026 SaverBites. Alle rechten voorbehouden.",
   "pt": "© 2026 SaverBites. Todos os direitos reservados."
+ },
+ "← BACK TO INDEX": {
+  "ar": "→ العودة إلى الفهرس"
  },
  "← BACK TO ONE POT INDEX": {
   "ar": "→ العودة إلى فهرس الوعاء الواحد",
@@ -470,6 +701,9 @@
   "ko": "← 채식 목록으로 돌아가기",
   "nl": "← TERUG NAAR VEGETARISCHE INDEX",
   "pt": "← VOLTAR AO ÍNDICE VEGETARIANO"
+ },
+ "← Back to the Dashboard": {
+  "ar": "→ العودة إلى لوحة التحكم"
  },
  "🔥 Today's Picks": {
   "ar": "🔥 اختيارات اليوم",
