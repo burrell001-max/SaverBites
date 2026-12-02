@@ -75,7 +75,12 @@ def page_files():
     pages += glob.glob(os.path.join(ROOT, "recipes", "*.html"))
     rel = []
     for path in pages:
-        rel.append(os.path.relpath(path, ROOT).replace(os.sep, "/"))
+        item = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        name = os.path.basename(item)
+        # stray duplicate uploads ("recipes x.html") and the recipes/recipes/ copies
+        if name.startswith("recipes ") or item.startswith("recipes/recipes/"):
+            continue
+        rel.append(item)
     return sorted(rel)
 
 
