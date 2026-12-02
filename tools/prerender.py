@@ -16,6 +16,8 @@ import os
 import re
 import sys
 
+from url_map import DUPLICATE_RECIPES, canonical_path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://burrell001-max.github.io/SaverBites/"
 TODAY = "2026-12-02"
@@ -307,7 +309,7 @@ def rewrite_page_url(value, lang):
     if value.startswith(SITE_URL):
         rest = value[len(SITE_URL):]
         if is_page_link(rest):
-            return site_url(rest, lang)
+            return site_url(canonical_path(rest), lang)
     return value
 
 
@@ -345,6 +347,8 @@ def alternates_block(rel_path, indent, newline):
 
 def set_head(html, rel_path, lang):
     newline = "\r\n" if "\r\n" in html else "\n"
+    # a duplicated /recipes/ page advertises its root page instead of itself
+    rel_path = canonical_path(rel_path)
     cdata = site_url(rel_path, lang)
 
     def canonical_replace(match):
@@ -385,8 +389,41 @@ def write(path, text):
         handle.write(text)
 
 
+A_HREF_RE = re.compile(
+    r"(<a\b[^>]*?\bhref\s*=\s*)(\"([^\"]*)\"|'([^']*)')", re.I
+)
+
+
+def canonicalize_links(html, rel_path):
+    """Point body links at the canonical page instead of a duplicate copy."""
+    base = os.path.dirname(rel_path)
+
+    def replace(match):
+        value = match.group(3) if match.group(3) is not None else match.group(4)
+        if not value or re.match(r"^(https?:|mailto:|tel:|javascript:|data:|#|//|/)", value, re.I):
+            return match.group(0)
+        path, hash_sep, fragment = value.partition("#")
+        path = path.split("?")[0]
+        if not path.endswith(".html"):
+            return match.group(0)
+        target = os.path.normpath(os.path.join(base, path)).replace(os.sep, "/")
+        canonical = canonical_path(target)
+        if canonical == target:
+            return match.group(0)
+        new_value = os.path.relpath(canonical, base or ".").replace(os.sep, "/")
+        if not new_value.startswith("."):
+            new_value = "./" + new_value
+        if hash_sep:
+            new_value += hash_sep + fragment
+        quote = '"' if match.group(3) is not None else "'"
+        return match.group(1) + quote + new_value + quote
+
+    return A_HREF_RE.sub(replace, html)
+
+
 def english_page(rel_path):
     html = read(os.path.join(ROOT, rel_path))
+    html = canonicalize_links(html, rel_path)
     html = HTML_TAG_RE.sub(lambda m: m.group(1) + "en" + m.group(3), html, count=1)
     return set_head(html, rel_path, "en")
 
@@ -426,6 +463,8 @@ def rebuild_sitemap(pages):
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ]
     for rel_path in pages:
+        if rel_path in DUPLICATE_RECIPES:
+            continue
         url = site_url(rel_path)
         lastmod, priority = existing.get(url, (TODAY, "0.7"))
         if rel_path == "index.html":

@@ -9,6 +9,8 @@ import sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
+from url_map import DUPLICATE_RECIPES, canonical_path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://burrell001-max.github.io/SaverBites/"
 LANGS = ["en", "es", "fr", "de", "pt", "it", "nl", "ja", "ko", "ar"]
@@ -119,7 +121,7 @@ def base_rel(rel):
 def expected_url(rel, lang):
     """URL of the same page in `lang`; rel may already carry a language prefix."""
     prefix = "" if lang == "en" else lang + "/"
-    return SITE_URL + prefix + base_rel(rel)
+    return SITE_URL + prefix + canonical_path(base_rel(rel))
 
 
 def url_to_path(url):
@@ -127,6 +129,30 @@ def url_to_path(url):
         return None
     path = url[len(SITE_URL):].split("#")[0].split("?")[0]
     return path or "index.html"
+
+
+def check_sitemap():
+    """The sitemap must list canonical URLs only, once each, all present on disk."""
+    path = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(path):
+        return ["sitemap.xml missing"]
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    problems = []
+    seen = set()
+    for loc in re.findall(r"<loc>([^<]+)</loc>", text):
+        if loc in seen:
+            problems.append("duplicate entry: " + loc)
+        seen.add(loc)
+        if not loc.startswith(SITE_URL):
+            problems.append("off-site entry: " + loc)
+            continue
+        rel = loc[len(SITE_URL):]
+        if rel in DUPLICATE_RECIPES:
+            problems.append("non-canonical entry: " + rel)
+        if not os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep))):
+            problems.append("entry without a file: " + rel)
+    return problems
 
 
 def main():
@@ -141,6 +167,7 @@ def main():
     alternate_failures = []
     og_url_failures = []
     legacy_query_links = []
+    duplicate_links = []
     checked_links = 0
 
     for path in files:
@@ -205,6 +232,10 @@ def main():
             checked_links += 1
             if not os.path.exists(target):
                 link_failures.append((rel, link, target))
+                continue
+            rel_target = os.path.relpath(target, ROOT).replace("\\", "/")
+            if rel_target in DUPLICATE_RECIPES:
+                duplicate_links.append("%s -> %s" % (rel, link))
 
     print("files checked:", len(files))
     print("internal links checked:", checked_links)
@@ -243,12 +274,22 @@ def main():
     for item in legacy_query_links[:10]:
         print("  " + item)
 
+    print("\nLinks pointing at a non-canonical duplicate: %d" % len(duplicate_links))
+    for item in duplicate_links[:20]:
+        print("  " + item)
+
+    sitemap_problems = check_sitemap()
+    print("\nSitemap problems: %d" % len(sitemap_problems))
+    for item in sitemap_problems[:20]:
+        print("  " + item)
+
     print("\nPages missing footer social row: %s" % (", ".join(missing_social) or "none"))
     print("Pages missing i18n script: %s" % (", ".join(missing_i18n) or "none"))
 
     failed = (link_failures or ld_failures or missing_social or missing_i18n
               or lang_failures or canonical_failures or alternate_failures
-              or og_url_failures or legacy_query_links or html_failures)
+              or og_url_failures or legacy_query_links or html_failures
+              or duplicate_links or sitemap_problems)
     return 1 if failed else 0
 
 
