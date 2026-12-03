@@ -2,17 +2,39 @@
 """Builds the 20 new recipe pages, the 2 new blog posts, and wires everything
 into the homepage, category indexes, blog index, sitemap and footers."""
 
+import datetime
 import json
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from add_recipe_dates import dates_for, first_seen, last_content_change
 from sb_content import RECIPES, POSTS, UNSPLASH
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://burrell001-max.github.io/SaverBites/"
-PUBLISH = "2026-12-01"
+
+
+def history_dates(root_path, copy_path=None):
+    """(published, modified) for a page, taken from this repository's history.
+
+    Only a page that has never been committed has no history to read; it gets
+    the day it is generated, which becomes its real date once committed. See
+    tools/add_recipe_dates.py for the same derivation applied in bulk.
+    """
+    if not (first_seen(root_path) or (copy_path and first_seen(copy_path))):
+        today = datetime.date.today().isoformat()
+        return today, today
+    if copy_path is None:
+        published = first_seen(root_path)
+        modified, _ = last_content_change(root_path)
+        return published, max(modified or published, published)
+    return dates_for(root_path, copy_path)
+
+
+def recipe_dates(slug):
+    return history_dates(slug + ".html", "recipes/" + slug + ".html")
 
 SOCIAL = [
     ("Facebook", "https://www.facebook.com/AmazeCentral1",
@@ -114,6 +136,7 @@ def recipe_card(recipe, prefix="./", indent="                "):
 
 def recipe_ld(recipe):
     total, per = totals(recipe)
+    published, modified = recipe_dates(recipe["slug"])
     data = {
         "@context": "https://schema.org",
         "@type": "Recipe",
@@ -122,8 +145,8 @@ def recipe_ld(recipe):
         "description": recipe["lede"],
         "author": {"@type": "Organization", "name": "SaverBites", "url": SITE},
         "publisher": {"@type": "Organization", "name": "SaverBites", "url": SITE},
-        "datePublished": PUBLISH,
-        "dateModified": PUBLISH,
+        "datePublished": published,
+        "dateModified": modified,
         "prepTime": iso_minutes(recipe["prep"]),
         "cookTime": iso_minutes(recipe["cook"]),
         "totalTime": iso_minutes(recipe["total"]),
@@ -425,6 +448,7 @@ def post_page(post):
         for href, title in post["links"]
     )
 
+    published, modified = history_dates(post["slug"])
     ld = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -433,8 +457,8 @@ def post_page(post):
         "image": [UNSPLASH + post["image"] + "?auto=format&fit=crop&w=1000&q=80"],
         "author": {"@type": "Organization", "name": "SaverBites", "url": SITE},
         "publisher": {"@type": "Organization", "name": "SaverBites", "url": SITE},
-        "datePublished": PUBLISH,
-        "dateModified": PUBLISH,
+        "datePublished": published,
+        "dateModified": modified,
         "mainEntityOfPage": {"@type": "WebPage", "@id": SITE + post["slug"]},
         "inLanguage": "en",
     }
@@ -692,11 +716,11 @@ def main():
     sitemap = read(sitemap_path)
     entries = []
     for recipe in RECIPES:
-        entries.append((SITE + recipe["slug"] + ".html", "0.8"))
+        entries.append((SITE + recipe["slug"] + ".html", recipe_dates(recipe["slug"])[1], "0.8"))
     for post in POSTS:
-        entries.append((SITE + post["slug"], "0.6"))
+        entries.append((SITE + post["slug"], history_dates(post["slug"])[1], "0.6"))
     added = 0
-    for loc, priority in entries:
+    for loc, lastmod, priority in entries:
         if loc in sitemap:
             continue
         block = (
@@ -704,7 +728,7 @@ def main():
             "    <loc>%s</loc>\r\n"
             "    <lastmod>%s</lastmod>\r\n"
             "    <priority>%s</priority>\r\n"
-            "  </url>\r\n" % (loc, PUBLISH, priority)
+            "  </url>\r\n" % (loc, lastmod, priority)
         )
         sitemap = sitemap.replace("</urlset>", block + "</urlset>")
         added += 1
