@@ -102,6 +102,8 @@ def main():
 
         if 'nav-link nav-blog' not in text:
             problems.append(rel + ": Blog is not a primary header link")
+        if 'nav-link nav-guide' not in text:
+            problems.append(rel + ": Guide is not a primary header link")
         if 'id="sb-toolsbtn"' in text:
             problems.append(rel + ": the Tools menu is still in the header")
 

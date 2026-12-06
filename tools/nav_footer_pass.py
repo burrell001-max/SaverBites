@@ -111,6 +111,7 @@ def update_header(text, prefix, active):
         recipes = inner[dd_start:dd_end].rstrip()
 
     blog_active = " active" if active == "blog.html" else ""
+    guide_active = " active" if active == "guide.html" else ""
     contact_active = " active" if active == "contact.html" else ""
 
     new_inner = (
@@ -118,6 +119,8 @@ def update_header(text, prefix, active):
         + ("                    " + recipes + "\n\n" if recipes else "")
         + '                    <a class="nav-link nav-blog%s" href="%sblog.html">Blog</a>\n'
           % (blog_active, prefix)
+        + '                    <a class="nav-link nav-guide%s" href="%sguide.html">Guide</a>\n'
+          % (guide_active, prefix)
         + '                    <div class="sb-lang-mount" id="sb-lang-mount"></div>\n'
         + '                    <a class="nav-link nav-contact%s" href="%scontact.html">Contact</a>\n'
           % (contact_active, prefix)

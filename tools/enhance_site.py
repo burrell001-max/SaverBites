@@ -74,6 +74,15 @@ LABELS = {
 }
 
 
+# The user guide is newer than the LABELS table, so its header label lives
+# here rather than being threaded through every language entry above.
+GUIDE_LABELS = {
+    "en": "Guide", "es": "Guía", "fr": "Guide", "de": "Anleitung",
+    "pt": "Guia", "it": "Guida", "nl": "Gids", "ja": "ガイド",
+    "ko": "가이드", "ar": "دليل",
+}
+
+
 def labels_for(lang):
     return LABELS.get(lang, LABELS["en"])
 
@@ -154,6 +163,7 @@ def nav_block(original_links, lang):
         '                        </div>\n'
         '                    </div>\n'
         f'                    <a class="nav-link nav-blog" href="blog.html">{L["blog"]}</a>\n'
+        f'                    <a class="nav-link nav-guide" href="guide.html">{GUIDE_LABELS.get(lang, "Guide")}</a>\n'
         '                    <div class="sb-lang-mount" id="sb-lang-mount"></div>\n'
         '                    <a class="nav-link nav-contact" href="contact.html" data-sb="contact">Contact</a>\n'
         '                </div>\n'

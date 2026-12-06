@@ -192,6 +192,30 @@ button.category-item {
 
 /* Phones: put the category quick-links directly under the header, ahead of
    the hero, so the core content is reachable without scrolling. */
+
+/* --- User guide (guide.html): long-form page, same type scale as posts --- */
+.guide-wrap { max-width:860px; margin:0 auto; padding:50px 20px 70px; }
+.guide-tag { display:inline-block; font-family:var(--font-mono); font-size:0.72rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:#0A7C3A; font-weight:600; }
+.guide-wrap h1 { font-family:'Fraunces', serif; font-size:2.3rem; line-height:1.2;
+    margin:10px 0 16px; color:#141312; }
+.guide-lead { font-size:1.05rem; line-height:1.75; color:#4A4A4A; margin-bottom:28px; }
+.guide-toc { background:#F5F4F0; border-left:4px solid var(--accent-color);
+    padding:18px 24px; margin-bottom:34px; }
+.guide-toc h2 { font-family:'Fraunces', serif; font-size:1.1rem; margin:0 0 10px; color:#141312; }
+.guide-toc ul { margin:0; padding-left:20px; }
+.guide-toc li { margin-bottom:6px; line-height:1.5; }
+.guide-toc a { color:#141312; text-decoration:none; border-bottom:1px solid #C9C6BE; }
+.guide-toc a:hover { color:#0A7C3A; border-color:currentColor; }
+.guide-wrap h2 { font-family:'Fraunces', serif; font-size:1.5rem; line-height:1.25;
+    color:#141312; margin:36px 0 12px; }
+.guide-wrap h3 { font-family:'Inter', sans-serif; font-size:1.02rem; font-weight:600;
+    color:#141312; margin:22px 0 4px; line-height:1.45; }
+.guide-wrap p { font-size:1rem; line-height:1.8; color:#262626; margin-bottom:14px; }
+.guide-cta { margin-top:32px; padding-top:20px; border-top:1px solid #E0E0E0;
+    font-family:var(--font-mono); font-size:0.92rem; }
+.guide-cta a { color:#0A7C3A; font-weight:600; text-decoration:none; }
+.guide-cta a:hover { text-decoration:underline; }
 @media (max-width: 780px) {
     main:has(> .hero-section) { display: flex; flex-direction: column; }
     main:has(> .hero-section) > .category-section { order: -1; padding: 16px 0 4px;
@@ -210,6 +234,8 @@ html[dir="rtl"] .mini-row,
 html[dir="rtl"] .ledger-total-row { flex-direction:row-reverse; }
 html[dir="rtl"] .audit-table th,
 html[dir="rtl"] .audit-table td { text-align:right; }
+html[dir="rtl"] .guide-toc { border-left:none; border-right:4px solid var(--accent-color); }
+html[dir="rtl"] .guide-toc ul { padding-right:20px; padding-left:0; }
 html[dir="rtl"] .post-wrap ul,
 html[dir="rtl"] .protocol-list { padding-right:20px; padding-left:0; }
 html[dir="rtl"] .step-num { margin-right:0; margin-left:10px; }
@@ -268,5 +294,8 @@ html[dir="rtl"] #sb-langbar { justify-content:flex-start; }
     .sb-lang-mount { justify-content:space-between; }
     .sb-lang-select { flex:1 1 auto; }
     .ad-leaderboard { height:100px; max-width:320px; }
-    .ad-wrap { padding:4px 16px 28px; }
+    .ad-wrap { padding:4px 16px 28px; }    .guide-wrap { padding:32px 16px 50px; }
+    .guide-wrap h1 { font-size:1.8rem; }
+    .guide-toc { padding:14px 16px; }
+
 }
