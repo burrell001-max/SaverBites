@@ -95,12 +95,47 @@
 
     <header class="site-header">
         <div class="header-container">
-            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: #00CC44;">BITES</span></a>
-            <nav class="nav">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menú</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Inicio</a>
-                <a href="pasta.html" class="nav-link">Platos de pasta</a>
-                <a href="onepot.html" class="nav-link">Comidas en una olla</a>
-                <a href="vegetarian.html" class="nav-link active">Vegetariano</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contacto</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recetas</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Categorías</div>
+                                <a role="menuitem" href="pasta.html">Platos de pasta</a>
+                                <a role="menuitem" href="onepot.html">Comidas en una olla</a>
+                                <a role="menuitem" href="vegetarian.html">Vegetariano</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Menos de $10</a>
+                                <a role="menuitem" href="index.html">Todas las recetas</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Herramientas</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Recetas y guías</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">Sobre nosotros</a>
+                                <a role="menuitem" href="contact.html">Contacto</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Sitio</div>
+                                <a role="menuitem" href="privacy.html">Política de privacidad</a>
+                                <a role="menuitem" href="terms.html">Términos</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Guías</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -199,6 +234,10 @@
             </div>
 
         </div>
+            <div class="ad-wrap" aria-label="Publicidad">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Publicidad</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -218,5 +257,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ per-language alternates.
 Run from anywhere:  python tools/prerender.py
 """
 
+import datetime
 import glob
 import html as html_lib
 import json
@@ -20,7 +21,7 @@ from url_map import DUPLICATE_RECIPES, canonical_path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://burrell001-max.github.io/SaverBites/"
-TODAY = "2026-12-02"
+TODAY = datetime.date.today().isoformat()
 
 LANGS = [
     ("en", "English", "ltr"),
@@ -489,12 +490,14 @@ def rebuild_sitemap(pages):
         if rel_path in DUPLICATE_RECIPES:
             continue
         url = site_url(rel_path)
-        lastmod, priority = existing.get(url, (None, None))
-        old_path = previous_path.get(rel_path)
-        if lastmod is None and old_path:
-            lastmod, priority = existing.get(site_url(old_path), (None, None))
-        if lastmod is None:
-            lastmod, priority = TODAY, "0.7"
+        _old_lastmod, priority = existing.get(url, (None, None))
+        if priority is None:
+            _old_path = previous_path.get(rel_path)
+            if _old_path:
+                _old_lastmod, priority = existing.get(site_url(_old_path), (None, "0.7"))
+            priority = priority or "0.7"
+        # every page is rewritten by this run, so today is its real lastmod
+        lastmod = TODAY
         if rel_path == "index.html":
             priority = "1.0"
         lines.append("  <url>")

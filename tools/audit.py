@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Audit the built site: metadata, translations, shared chrome and links.
+
+Run after tools/build_pages.py / tools/prerender.py / tools/enhance_site.py.
+Exits non-zero when a page is missing something the AdSense and indexing checks
+depend on, so a regression cannot be published quietly.
+"""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://burrell001-max.github.io/SaverBites/"
+LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
+ALL_LANGS = ["en"] + LANGS
+
+problems = []
+
+
+def files():
+    out = list(ROOT.glob("*.html"))
+    for lang in LANGS:
+        out += list((ROOT / lang).glob("*.html"))
+    return out
+
+
+def check_links(path, text):
+    base = path.parent
+    for href in set(re.findall(r'href="([^"#?]+\.html)(?:[?#][^"]*)?"', text)):
+        if href.startswith("http"):
+            continue
+        target = (base / href).resolve()
+        if not target.exists():
+            problems.append("%s: broken link %s" % (path.relative_to(ROOT), href))
+
+
+def main():
+    pages = files()
+    counts = {"pages": len(pages), "goat": 0, "mount": 0, "ads": 0, "ld": 0, "hreflang": 0, "canonical": 0}
+    langs_seen = {}
+
+    for path in pages:
+        text = open(path, encoding="utf-8").read()
+        rel = str(path.relative_to(ROOT)).replace(os.sep, "/")
+
+        if "data-goatcounter" in text:
+            counts["goat"] += 1
+        else:
+            problems.append(rel + ": no GoatCounter tag")
+
+        if 'id="sb-lang-mount"' in text:
+            counts["mount"] += 1
+        else:
+            problems.append(rel + ": no language mount in the header")
+
+        if path.name != "404.html":
+            if 'class="ad-slot ad-leaderboard"' in text:
+                counts["ads"] += 1
+            else:
+                problems.append(rel + ": no reserved ad slot")
+        if path.name == "404.html" and 'name="robots"' not in text:
+            problems.append(rel + ": 404 page is not noindex")
+
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        counts["ld"] += len(blocks)
+        for i, block in enumerate(blocks):
+            try:
+                json.loads(block)
+            except json.JSONDecodeError as exc:
+                problems.append("%s: JSON-LD block %d does not parse (%s)" % (rel, i + 1, exc))
+
+        if re.search(r'<link[^>]+rel="canonical"', text):
+            counts["canonical"] += 1
+        else:
+            problems.append(rel + ": no canonical")
+
+        hrefs = re.findall(r'<link[^>]+rel="alternate"[^>]+hreflang="([^"]+)"', text)
+        if len(hrefs) != len(ALL_LANGS) + 1:
+            problems.append("%s: %d hreflang links (expected %d)" % (rel, len(hrefs), len(ALL_LANGS) + 1))
+        else:
+            counts["hreflang"] += 1
+
+        lang = re.search(r'<html[^>]*\blang="([^"]+)"', text)
+        code = lang.group(1) if lang else "missing"
+        langs_seen[code] = langs_seen.get(code, 0) + 1
+        expected = rel.split("/")[0] if "/" in rel else "en"
+        if code != expected:
+            problems.append("%s: html lang=%s (expected %s)" % (rel, code, expected))
+        if code == "ar" and 'dir="rtl"' not in text:
+            problems.append(rel + ": Arabic page is missing dir=rtl")
+        if code != "ar" and 'dir="ltr"' in text:
+            problems.append(rel + ": non-Arabic page marked dir=ltr explicitly")
+
+        if re.search(r"only available in english|english version only|english only", text, re.I):
+            problems.append(rel + ": English-only fallback notice present")
+
+        if 'id="sb-nav"' not in text:
+            problems.append(rel + ": header nav was not upgraded")
+
+        check_links(path, text)
+
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+    if any(loc.endswith("/404.html") for loc in locs):
+        problems.append("sitemap.xml: 404.html is listed")
+    for loc in locs:
+        rel = loc[len(SITE):]
+        if not (ROOT / rel).exists():
+            problems.append("sitemap.xml: %s does not exist" % rel)
+        if "<priority>" not in sitemap:
+            problems.append("sitemap.xml: no priority tags")
+            break
+
+    print("pages:", counts["pages"], "| ld blocks:", counts["ld"])
+    print("goatcounter:", counts["goat"], "| header mount:", counts["mount"],
+          "| ad slots:", counts["ads"], "| canonical:", counts["canonical"],
+          "| hreflang:", counts["hreflang"])
+    print("html lang:", dict(sorted(langs_seen.items())))
+    print("sitemap urls:", len(locs))
+
+    if problems:
+        print("\n%d problem(s):" % len(problems))
+        for p in problems[:40]:
+            print("  " + p)
+        return 1
+    print("\nAll checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

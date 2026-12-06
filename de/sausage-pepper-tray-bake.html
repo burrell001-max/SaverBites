@@ -128,12 +128,47 @@
 
     <header class="site-header">
         <div class="header-container">
-            <a href="index.html" class="logo">SPAREN<span class="logo-accent" style="color: #00CC44;">BISSE</span></a>
-            <nav class="nav">
+            <a href="index.html" class="logo">SPAREN<span class="logo-accent" style="color: var(--accent-color);">BISSE</span></a>
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menü</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Startseite</a>
-                <a href="pasta.html" class="nav-link">Pastagerichte</a>
-                <a href="onepot.html" class="nav-link">Eintopfgerichte</a>
-                <a href="vegetarian.html" class="nav-link">Vegetarisch</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Kontakt</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Rezepte</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Kategorien</div>
+                                <a role="menuitem" href="pasta.html">Pastagerichte</a>
+                                <a role="menuitem" href="onepot.html">Eintopfgerichte</a>
+                                <a role="menuitem" href="vegetarian.html">Vegetarisch</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Unter 10 $</a>
+                                <a role="menuitem" href="index.html">Alle Rezepte</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Werkzeuge</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Rezepte & Ratgeber</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">Über uns</a>
+                                <a role="menuitem" href="contact.html">Kontakt</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Website</div>
+                                <a role="menuitem" href="privacy.html">Datenschutzerklärung</a>
+                                <a role="menuitem" href="terms.html">AGB</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Ratgeber</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -301,6 +336,10 @@
 
             </div>
         </section>
+            <div class="ad-wrap" aria-label="Werbung">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Werbung</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -320,5 +359,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

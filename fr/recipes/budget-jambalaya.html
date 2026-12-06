@@ -42,12 +42,47 @@
 
     <header class="site-header">
         <div class="header-container">
-            <a href="../index.html" class="logo">ÉCONOMISEUR<span class="logo-accent">BOUCHÉES</span></a>
-            <nav class="nav">
+            <a href="../index.html" class="logo">ÉCONOMISEUR<span class="logo-accent" style="color: var(--accent-color);">BOUCHÉES</span></a>
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="../index.html" class="nav-link">Accueil</a>
-                <a href="../pasta.html" class="nav-link">Plats de pâtes</a>
-                <a href="../onepot.html" class="nav-link">Plats tout-en-un</a>
-                <a href="../vegetarian.html" class="nav-link">Végétarien</a>
+
+                <div class="navutil">
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recettes</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Catégories</div>
+                                <a role="menuitem" href="../pasta.html">Plats de pâtes</a>
+                                <a role="menuitem" href="../onepot.html">Plats tout-en-un</a>
+                                <a role="menuitem" href="../vegetarian.html">Végétarien</a>
+                                <a role="menuitem" href="../index.html#full-recipe-grid">Moins de 10 $</a>
+                                <a role="menuitem" href="../index.html">Toutes les recettes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Outils</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Recettes et guides</div>
+                                <a role="menuitem" href="../blog.html">Blog</a>
+                                <a role="menuitem" href="../about.html">À propos</a>
+                                <a role="menuitem" href="../contact.html">Contact</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="../privacy.html">Politique de confidentialité</a>
+                                <a role="menuitem" href="../terms.html">Conditions</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="../blog.html">Guides</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                    <a class="nav-link nav-contact" href="../contact.html">Contact</a>
+                </div>
             </nav>
         </div>
     </header>
@@ -141,6 +176,10 @@
         </article>
     </main>
 
+
+    <div class="ad-wrap">
+        <div class="ad-slot ad-leaderboard" role="complementary" aria-label="Publicité">Publicité</div>
+    </div>
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. Tous droits réservés.</p>
         <div style="margin-top: 15px; font-size: 0.9rem;">
@@ -208,5 +247,6 @@
         minusBtn.addEventListener('click', () => { if (currentServings > 1) { currentServings -= 1; updateLedger(); } });
     </script>
     <script src="../../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

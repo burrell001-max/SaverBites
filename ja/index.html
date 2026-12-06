@@ -117,6 +117,31 @@
             color: var(--accent-color) !important;
         }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/ja/index.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/ja/index.html",
+            "name": "SaverBites — 賢いレシピ、正確な単位原価",
+            "description": "SaverBitesへようこそ。我々は予算を正確なグラム、ミリリットル、スーパーのレシートの項目ごとに分解します。本物の食材、監査済みコスト。",
+            "inLanguage": "ja",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://burrell001-max.github.io/SaverBites/#website",
+            "url": "https://burrell001-max.github.io/SaverBites/ja/index.html",
+            "name": "SaverBites",
+            "description": "SaverBitesへようこそ。我々は予算を正確なグラム、ミリリットル、スーパーのレシートの項目ごとに分解します。本物の食材、監査済みコスト。",
+            "inLanguage": "ja"
+        }
+    ],
+    "inLanguage": "ja"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/index.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/index.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/index.html">
@@ -138,11 +163,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">メニュー</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link active">ホーム</a>
-                <a href="pasta.html" class="nav-link">パスタ料理</a>
-                <a href="onepot.html" class="nav-link">ワンポット料理</a>
-                <a href="vegetarian.html" class="nav-link">ベジタリアン</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">お問い合わせ</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>レシピ</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">カテゴリー</div>
+                                <a role="menuitem" href="pasta.html">パスタ料理</a>
+                                <a role="menuitem" href="onepot.html">ワンポット料理</a>
+                                <a role="menuitem" href="vegetarian.html">ベジタリアン</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">10ドル以下</a>
+                                <a role="menuitem" href="index.html">すべてのレシピ</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>ツール</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">レシピとガイド</div>
+                                <a role="menuitem" href="blog.html">ブログ</a>
+                                <a role="menuitem" href="about.html">私たちについて</a>
+                                <a role="menuitem" href="contact.html">お問い合わせ</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">サイト</div>
+                                <a role="menuitem" href="privacy.html">プライバシーポリシー</a>
+                                <a role="menuitem" href="terms.html">利用規約</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">ガイド</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -1022,6 +1082,10 @@
 
             </div>
         </section>
+            <div class="ad-wrap" aria-label="広告">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>広告</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -1030,7 +1094,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">私たちについて</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">ブログ</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">お問い合わせ</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">プライバシーポリシー</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">プライバシーポリシー</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">利用規約</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="FacebookでSaverBitesをフォロー" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
@@ -1099,5 +1164,6 @@
     });
     </script>
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

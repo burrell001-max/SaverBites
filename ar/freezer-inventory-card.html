@@ -83,11 +83,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">القائمة</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">الرئيسية</a>
-                <a href="pasta.html" class="nav-link">أطباق المعكرونة</a>
-                <a href="onepot.html" class="nav-link">أطباق الوعاء الواحد</a>
-                <a href="vegetarian.html" class="nav-link">نباتي</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">اتصل بنا</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>وصفات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الفئات</div>
+                                <a role="menuitem" href="pasta.html">أطباق المعكرونة</a>
+                                <a role="menuitem" href="onepot.html">أطباق الوعاء الواحد</a>
+                                <a role="menuitem" href="vegetarian.html">نباتي</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">أقل من 10 دولارات</a>
+                                <a role="menuitem" href="index.html">كل الوصفات</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>الأدوات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الوصفات والأدلة</div>
+                                <a role="menuitem" href="blog.html">المدونة</a>
+                                <a role="menuitem" href="about.html">من نحن</a>
+                                <a role="menuitem" href="contact.html">اتصل بنا</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الموقع</div>
+                                <a role="menuitem" href="privacy.html">سياسة الخصوصية</a>
+                                <a role="menuitem" href="terms.html">الشروط</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">أدلة</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -96,7 +131,7 @@
         <div class="post-wrap">
             <span class="post-tag">استراتيجية / التخزين</span>
             <h1>بطاقة جرد المجمد: توقف عن شراء ما تملكه بالفعل</h1>
-            <div class="post-meta">SAVERBITES · قراءة 6 دقائق</div>
+            <div class="post-meta"><time class="post-date" datetime="2026-12-01">2026-12-01</time><span class="post-meta-sep">SAVERBITES · قراءة 6 دقائق</span></div>
 
             <img class="post-hero" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80" alt="حصص من الحساء المجمد مكدسة في حاويات">
 
@@ -129,6 +164,10 @@
 
             <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">الصق بطاقة على باب الفريزر الليلة واملأ أول خمسة عناصر يمكنك تسميتها دون فتحه. ←</a></p>
         </div>
+            <div class="ad-wrap" aria-label="إعلان">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>إعلان</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -148,5 +187,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

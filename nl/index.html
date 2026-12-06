@@ -117,6 +117,31 @@
             color: var(--accent-color) !important;
         }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/nl/index.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/nl/index.html",
+            "name": "SaverBites — Slimme Recepten, Ware Kosten per Eenheid",
+            "description": "Welkom bij SaverBites. Wij splitsen budgetten tot op het exacte gram-, milliliter- en kassabonregel-niveau. Authentiek eten, gecontroleerde kosten.",
+            "inLanguage": "nl",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://burrell001-max.github.io/SaverBites/#website",
+            "url": "https://burrell001-max.github.io/SaverBites/nl/index.html",
+            "name": "SaverBites",
+            "description": "Welkom bij SaverBites. Wij splitsen budgetten tot op het exacte gram-, milliliter- en kassabonregel-niveau. Authentiek eten, gecontroleerde kosten.",
+            "inLanguage": "nl"
+        }
+    ],
+    "inLanguage": "nl"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/index.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/index.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/index.html">
@@ -138,11 +163,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link active">Home</a>
-                <a href="pasta.html" class="nav-link">Pastagerechten</a>
-                <a href="onepot.html" class="nav-link">Eenpansgerechten</a>
-                <a href="vegetarian.html" class="nav-link">Vegetarisch</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contact</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recepten</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Categorieën</div>
+                                <a role="menuitem" href="pasta.html">Pastagerechten</a>
+                                <a role="menuitem" href="onepot.html">Eenpansgerechten</a>
+                                <a role="menuitem" href="vegetarian.html">Vegetarisch</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Onder $10</a>
+                                <a role="menuitem" href="index.html">Alle recepten</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Hulpmiddelen</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Recepten & gidsen</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">Over ons</a>
+                                <a role="menuitem" href="contact.html">Contact</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="privacy.html">Privacybeleid</a>
+                                <a role="menuitem" href="terms.html">Voorwaarden</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Gidsen</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -1022,6 +1082,10 @@
 
             </div>
         </section>
+            <div class="ad-wrap" aria-label="Advertentie">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Advertentie</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -1030,7 +1094,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Over ons</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Privacybeleid</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Privacybeleid</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Voorwaarden</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="Volg SaverBites op Facebook" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
@@ -1099,5 +1164,6 @@
     });
     </script>
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

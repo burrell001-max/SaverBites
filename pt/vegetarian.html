@@ -44,6 +44,23 @@
         .card-title-link:hover { color: var(--accent-color); }
         .card-link { display: block; margin-top: 15px; color: var(--accent-color); font-weight: bold; text-decoration: none; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.05em; }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/pt/vegetarian.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/pt/vegetarian.html",
+            "name": "Vegetariano – SaverBites",
+            "description": "A carne costuma ser a linha mais cara do recibo. Corte-o e a economia aumentará rapidamente - contanto que você saiba quais proteínas vegetais realmente fornecem.",
+            "inLanguage": "pt",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        }
+    ],
+    "inLanguage": "pt"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/vegetarian.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/vegetarian.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/vegetarian.html">
@@ -61,11 +78,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Início</a>
-                <a href="pasta.html" class="nav-link">Pratos de massa</a>
-                <a href="onepot.html" class="nav-link">Pratos de uma panela</a>
-                <a href="vegetarian.html" class="nav-link active">Vegetariano</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contato</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Receitas</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Categorias</div>
+                                <a role="menuitem" href="pasta.html">Pratos de massa</a>
+                                <a role="menuitem" href="onepot.html">Pratos de uma panela</a>
+                                <a role="menuitem" href="vegetarian.html" active>Vegetariano</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Menos de $10</a>
+                                <a role="menuitem" href="index.html">Todas as receitas</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Ferramentas</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Receitas e guias</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">Sobre</a>
+                                <a role="menuitem" href="contact.html">Contato</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="privacy.html">Política de Privacidade</a>
+                                <a role="menuitem" href="terms.html">Termos</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Guias</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -546,6 +598,10 @@
 
             </div>
         </section>
+            <div class="ad-wrap" aria-label="Publicidade">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Publicidade</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -565,5 +621,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

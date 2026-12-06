@@ -39,6 +39,47 @@
         .post-wrap h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-top: 34px; margin-bottom: 12px; }
         .post-wrap strong { color: var(--text-dark); }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/ar/3-kitchen-tools-worth-your-money.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/ar/3-kitchen-tools-worth-your-money.html",
+            "name": "الثلاثة أدوات المطبخ التي تستحق أموالك فعلاً — SaverBites",
+            "description": "تريد تسويق أدوات المطبخ أن تصدق أنك بحاجة إلى أداة مخصصة لكل مهمة — قاطع أفوكادو، عصارة ثوم، فاصل بيض، طباخ أرز ذو غرض واحد. معظم هذه الأدوات ينتهي بها المطاف في الدرج خلال شهر. ثلاث أدوات تكفي لمعالجة الغالبية العظمى من الطهي الاقتصادي، وإنفاق المال الحقيقي على نسخ جيدة من هذه الثلاثة أدوات يعطي قيمة أكبر بكثير من درج مليء بأدوات بقيمة 8 دولارات.",
+            "inLanguage": "ar",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://burrell001-max.github.io/SaverBites/ar/3-kitchen-tools-worth-your-money.html#article",
+            "headline": "الثلاثة أدوات المطبخ التي تستحق أموالك فعلاً",
+            "description": "تريد تسويق أدوات المطبخ أن تصدق أنك بحاجة إلى أداة مخصصة لكل مهمة — قاطع أفوكادو، عصارة ثوم، فاصل بيض، طباخ أرز ذو غرض واحد. معظم هذه الأدوات ينتهي بها المطاف في الدرج خلال شهر. ثلاث أدوات تكفي لمعالجة الغالبية العظمى من الطهي الاقتصادي، وإنفاق المال الحقيقي على نسخ جيدة من هذه الثلاثة أدوات يعطي قيمة أكبر بكثير من درج مليء بأدوات بقيمة 8 دولارات.",
+            "inLanguage": "ar",
+            "datePublished": "2026-08-05",
+            "dateModified": "2026-08-05",
+            "author": {
+                "@type": "Organization",
+                "name": "SaverBites"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "SaverBites",
+                "url": "https://burrell001-max.github.io/SaverBites/ar/"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://burrell001-max.github.io/SaverBites/ar/3-kitchen-tools-worth-your-money.html#webpage"
+            },
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/ar/3-kitchen-tools-worth-your-money.html#webpage"
+            }
+        }
+    ],
+    "inLanguage": "ar"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/3-kitchen-tools-worth-your-money.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/3-kitchen-tools-worth-your-money.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/3-kitchen-tools-worth-your-money.html">
@@ -55,11 +96,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">القائمة</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">الرئيسية</a>
-                <a href="pasta.html" class="nav-link">أطباق المعكرونة</a>
-                <a href="onepot.html" class="nav-link">أطباق الوعاء الواحد</a>
-                <a href="vegetarian.html" class="nav-link">نباتي</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">اتصل بنا</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>وصفات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الفئات</div>
+                                <a role="menuitem" href="pasta.html">أطباق المعكرونة</a>
+                                <a role="menuitem" href="onepot.html">أطباق الوعاء الواحد</a>
+                                <a role="menuitem" href="vegetarian.html">نباتي</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">أقل من 10 دولارات</a>
+                                <a role="menuitem" href="index.html">كل الوصفات</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>الأدوات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الوصفات والأدلة</div>
+                                <a role="menuitem" href="blog.html">المدونة</a>
+                                <a role="menuitem" href="about.html">من نحن</a>
+                                <a role="menuitem" href="contact.html">اتصل بنا</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الموقع</div>
+                                <a role="menuitem" href="privacy.html">سياسة الخصوصية</a>
+                                <a role="menuitem" href="terms.html">الشروط</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">أدلة</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -67,7 +143,7 @@
         <div class="post-wrap">
             <span class="post-tag">أدوات / قيمة</span>
             <h1>الثلاثة أدوات المطبخ التي تستحق أموالك فعلاً</h1>
-            <div class="post-meta">SAVERBITES · قراءة 5 دقائق</div>
+            <div class="post-meta"><time class="post-date" datetime="2026-08-05">2026-08-05</time><span class="post-meta-sep">SAVERBITES · قراءة 5 دقائق</span></div>
             <img class="post-hero" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&q=80" alt="مقلاة من الحديد الزهر على موقد">
 
             <p>تريد تسويق أدوات المطبخ أن تصدق أنك بحاجة إلى أداة مخصصة لكل مهمة — قاطع أفوكادو، عصارة ثوم، فاصل بيض، طباخ أرز ذو غرض واحد. معظم هذه الأدوات ينتهي بها المطاف في الدرج خلال شهر. ثلاث أدوات تكفي لمعالجة الغالبية العظمى من الطهي الاقتصادي، وإنفاق المال الحقيقي على نسخ جيدة من هذه الثلاثة أدوات يعطي قيمة أكبر بكثير من درج مليء بأدوات بقيمة 8 دولارات.</p>
@@ -86,6 +162,10 @@
 
             <p>إنفاق مزيد من الأموال مقدمًا على هذه العناصر الثلاثة، ثم شراء القليل جدًا من أي شيء آخر لسنوات، أفضل من التشتت البطيء في شراء أدوات تتراوح قيمتها بين 10-20 دولارًا والتي تتراكم لتصبح إنفاقًا أكبر بكثير على قدرات طبخ فعلية أقل بكثير.</p>
         </div>
+            <div class="ad-wrap" aria-label="إعلان">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>إعلان</span></div>
+        </div>
     </main>
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. جميع الحقوق محفوظة.</p>
@@ -93,7 +173,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">من نحن</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">المدونة</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">اتصل بنا</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">سياسة الخصوصية</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">سياسة الخصوصية</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">الشروط</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="تابع SaverBites على فيسبوك" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>فيسبوك</span></a>
@@ -102,5 +183,6 @@
         </div>
     </footer>
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

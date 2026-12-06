@@ -51,9 +51,27 @@
         button { align-self: flex-start; background: var(--text-dark); color: #fff; border: none; padding: 13px 28px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 3px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; }
         button:hover { background: var(--accent-color); }
 
+        .form-note { font-size: 0.82rem; color: #6b6b6b; line-height: 1.5; margin-top: 2px; }
         .setup-note { background: #FFF8E1; border-left: 3px solid #E0A800; padding: 14px 18px; font-size: 0.9rem; margin-top: 34px; line-height: 1.6; }
         .setup-note code { background: #00000010; padding: 1px 5px; border-radius: 3px; }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/ar/contact.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/ar/contact.html",
+            "name": "الاتصال — SaverBites",
+            "description": "هل لديك طلب وصفة، لاحظت خطأ في التسعير، أو فقط تريد قول مرحبًا؟ أرسل رسالة أدناه، أو راسلنا مباشرة عبر البريد الإلكتروني.",
+            "inLanguage": "ar",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        }
+    ],
+    "inLanguage": "ar"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/contact.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/contact.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/contact.html">
@@ -71,11 +89,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">القائمة</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">الرئيسية</a>
-                <a href="pasta.html" class="nav-link">أطباق المعكرونة</a>
-                <a href="onepot.html" class="nav-link">أطباق الوعاء الواحد</a>
-                <a href="vegetarian.html" class="nav-link">نباتي</a>
+
+                <div class="navutil">
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>وصفات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الفئات</div>
+                                <a role="menuitem" href="pasta.html">أطباق المعكرونة</a>
+                                <a role="menuitem" href="onepot.html">أطباق الوعاء الواحد</a>
+                                <a role="menuitem" href="vegetarian.html">نباتي</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">أقل من 10 دولارات</a>
+                                <a role="menuitem" href="index.html">كل الوصفات</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>الأدوات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الوصفات والأدلة</div>
+                                <a role="menuitem" href="blog.html">المدونة</a>
+                                <a role="menuitem" href="about.html">من نحن</a>
+                                <a role="menuitem" href="contact.html" active>اتصل بنا</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الموقع</div>
+                                <a role="menuitem" href="privacy.html">سياسة الخصوصية</a>
+                                <a role="menuitem" href="terms.html">الشروط</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">أدلة</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                    <a class="nav-link nav-contact active" href="contact.html">اتصل بنا</a>
+                </div>
             </nav>
         </div>
     </header>
@@ -91,21 +144,26 @@
                 <a href="mailto:williamsconsultingsolutions68@gmail.com">williamsconsultingsolutions68@gmail.com</a>
             </div>
 
-            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <form id="sb-contact-form" action="mailto:williamsconsultingsolutions68@gmail.com" method="post" enctype="text/plain">
                 <div>
                     <label for="name">الاسم</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
                 </div>
                 <div>
                     <label for="email">البريد الإلكتروني</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
                 <div>
                     <label for="message">الرسالة</label>
                     <textarea id="message" name="message" required></textarea>
                 </div>
                 <button type="submit">إرسال الرسالة</button>
+                <p class="form-note">عند الإرسال يُفتح تطبيق البريد لديك والرسالة مكتوبة بالفعل.</p>
             </form>
+        </div>
+            <div class="ad-wrap" aria-label="إعلان">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>إعلان</span></div>
         </div>
     </main>
 
@@ -115,7 +173,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">من نحن</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">المدونة</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">اتصل بنا</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">سياسة الخصوصية</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">سياسة الخصوصية</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">الشروط</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="تابع SaverBites على فيسبوك" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>فيسبوك</span></a>
@@ -124,6 +183,27 @@
         </div>
     </footer>
 
+    <script>
+    /* The site is static, so the form hands the message to the reader's own
+       mail app instead of posting it to a server that does not exist. */
+    (function () {
+      var form = document.getElementById('sb-contact-form');
+      if (!form) return;
+      form.addEventListener('submit', function (event) {
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var message = document.getElementById('message').value.trim();
+        if (!name || !email || !message) return;
+        event.preventDefault();
+        var subject = 'SaverBites contact: ' + name;
+        var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+        window.location.href = 'mailto:williamsconsultingsolutions68@gmail.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+      });
+    })();
+    </script>
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

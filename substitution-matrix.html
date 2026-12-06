@@ -85,11 +85,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Home</a>
-                <a href="pasta.html" class="nav-link">Pasta Dishes</a>
-                <a href="onepot.html" class="nav-link">One Pot Meals</a>
-                <a href="vegetarian.html" class="nav-link">Vegetarian</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contact</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recipes</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Categories</div>
+                                <a role="menuitem" href="pasta.html">Pasta Dishes</a>
+                                <a role="menuitem" href="onepot.html">One Pot Meals</a>
+                                <a role="menuitem" href="vegetarian.html">Vegetarian</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Under $10</a>
+                                <a role="menuitem" href="index.html">All Recipes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Tools</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Recipes &amp; Guides</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">About</a>
+                                <a role="menuitem" href="contact.html">Contact</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="privacy.html">Privacy Policy</a>
+                                <a role="menuitem" href="terms.html">Terms</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Guides</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -98,7 +133,7 @@
         <div class="post-wrap">
             <span class="post-tag">Technique / Value</span>
             <h1>The Substitution Matrix: Swapping Ingredients Without Breaking the Budget</h1>
-            <div class="post-meta">SAVERBITES &middot; 8 MIN READ</div>
+            <div class="post-meta"><time class="post-date" datetime="2026-12-01">2026-12-01</time><span class="post-meta-sep">SAVERBITES &middot; 8 MIN READ</span></div>
 
             <img class="post-hero" src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80" alt="Spice jars and pantry ingredients arranged on a counter">
 
@@ -135,6 +170,10 @@
 
             <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">Pick one swap from this page and test it this week. One change, one dinner, one number on the receipt. &rarr;</a></p>
         </div>
+            <div class="ad-wrap" aria-label="Advertisement">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Advertisement</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -154,5 +193,6 @@
     </footer>
 
     <script src="js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

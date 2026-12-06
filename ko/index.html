@@ -117,6 +117,31 @@
             color: var(--accent-color) !important;
         }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/ko/index.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/ko/index.html",
+            "name": "SaverBites — 스마트 레시피, 진짜 단위 비용",
+            "description": "SaverBites에 오신 것을 환영합니다. 우리는 예산을 정확한 그램, 밀리리터, 식료품 영수증 항목 단위까지 세분화합니다. 진정한 음식, 감사된 비용.",
+            "inLanguage": "ko",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://burrell001-max.github.io/SaverBites/#website",
+            "url": "https://burrell001-max.github.io/SaverBites/ko/index.html",
+            "name": "SaverBites",
+            "description": "SaverBites에 오신 것을 환영합니다. 우리는 예산을 정확한 그램, 밀리리터, 식료품 영수증 항목 단위까지 세분화합니다. 진정한 음식, 감사된 비용.",
+            "inLanguage": "ko"
+        }
+    ],
+    "inLanguage": "ko"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/index.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/index.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/index.html">
@@ -138,11 +163,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">메뉴</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link active">홈</a>
-                <a href="pasta.html" class="nav-link">파스타 요리</a>
-                <a href="onepot.html" class="nav-link">원팟 요리</a>
-                <a href="vegetarian.html" class="nav-link">채식</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">문의하기</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>레시피</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">카테고리</div>
+                                <a role="menuitem" href="pasta.html">파스타 요리</a>
+                                <a role="menuitem" href="onepot.html">원팟 요리</a>
+                                <a role="menuitem" href="vegetarian.html">채식</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">10달러 이하</a>
+                                <a role="menuitem" href="index.html">모든 레시피</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>도구</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">레시피와 가이드</div>
+                                <a role="menuitem" href="blog.html">블로그</a>
+                                <a role="menuitem" href="about.html">소개</a>
+                                <a role="menuitem" href="contact.html">문의하기</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">사이트</div>
+                                <a role="menuitem" href="privacy.html">개인정보 처리방침</a>
+                                <a role="menuitem" href="terms.html">이용약관</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">가이드</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -1022,6 +1082,10 @@
 
             </div>
         </section>
+            <div class="ad-wrap" aria-label="광고">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>광고</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -1030,7 +1094,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">소개</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">블로그</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">문의하기</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">개인정보 처리방침</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">개인정보 처리방침</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">이용약관</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="세이버바이츠를 페이스북에서 팔로우하기" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>페이스북</span></a>
@@ -1099,5 +1164,6 @@
     });
     </script>
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

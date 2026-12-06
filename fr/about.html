@@ -17,6 +17,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/fr/about.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/fr/about.html",
+            "name": "À propos — SaverBites",
+            "description": "Les prix des produits alimentaires ne restent pas stables, et nous non plus. SaverBites existe parce que les articles en ligne sur les « recettes budgétaires » sont généralement des conjectures – un vague clin d'œil aux « ingrédients bon marché » sans véritable calcul derrière. Nous voulions des reçus, pas des vibrations.",
+            "inLanguage": "fr",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        }
+    ],
+    "inLanguage": "fr"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/about.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/about.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/about.html">
@@ -33,12 +50,47 @@
 
     <header class="site-header">
         <div class="header-container">
-            <a href="index.html" class="logo">ÉCONOMISEUR<span class="logo-accent">BOUCHÉES</span></a>
-            <nav class="nav">
+            <a href="index.html" class="logo">ÉCONOMISEUR<span class="logo-accent" style="color: var(--accent-color);">BOUCHÉES</span></a>
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Accueil</a>
-                <a href="pasta.html" class="nav-link">Plats de pâtes</a>
-                <a href="onepot.html" class="nav-link">Plats tout-en-un</a>
-                <a href="vegetarian.html" class="nav-link">Végétarien</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contact</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recettes</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Catégories</div>
+                                <a role="menuitem" href="pasta.html">Plats de pâtes</a>
+                                <a role="menuitem" href="onepot.html">Plats tout-en-un</a>
+                                <a role="menuitem" href="vegetarian.html">Végétarien</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Moins de 10 $</a>
+                                <a role="menuitem" href="index.html">Toutes les recettes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Outils</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Recettes et guides</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html" active>À propos</a>
+                                <a role="menuitem" href="contact.html">Contact</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="privacy.html">Politique de confidentialité</a>
+                                <a role="menuitem" href="terms.html">Conditions</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Guides</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -64,6 +116,10 @@
                 <div class="barcode">|||| |||||| ||| ||||| ||</div>
             </div>
         </section>
+            <div class="ad-wrap" aria-label="Publicité">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Publicité</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -83,5 +139,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

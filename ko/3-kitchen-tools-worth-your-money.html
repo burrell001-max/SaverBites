@@ -39,6 +39,47 @@
         .post-wrap h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-top: 34px; margin-bottom: 12px; }
         .post-wrap strong { color: var(--text-dark); }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/ko/3-kitchen-tools-worth-your-money.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/ko/3-kitchen-tools-worth-your-money.html",
+            "name": "실제로 돈을 들일 가치가 있는 3가지 주방 도구 — SaverBites",
+            "description": "주방용 가제트 마케팅은 당신에게 모든 작업마다 전용 도구가 필요하다고 믿게 만듭니다 — 아보카도 슬라이서, 마늘 압착기, 달걀 분리기, 단일 용도 밥솥 등. 대부분은 한 달 안에 서랍 속으로 들어갑니다. 세 가지 도구만으로도 예산 요리의 압도적인 대부분을 처리할 수 있으며, 이 세 가지의 좋은 버전에 실제로 돈을 쓰는 것이 8달러짜리 가제트가 한 가득 든 서랍보다 훨씬 유리합니다.",
+            "inLanguage": "ko",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://burrell001-max.github.io/SaverBites/ko/3-kitchen-tools-worth-your-money.html#article",
+            "headline": "실제로 돈을 들일 가치가 있는 3가지 주방 도구",
+            "description": "주방용 가제트 마케팅은 당신에게 모든 작업마다 전용 도구가 필요하다고 믿게 만듭니다 — 아보카도 슬라이서, 마늘 압착기, 달걀 분리기, 단일 용도 밥솥 등. 대부분은 한 달 안에 서랍 속으로 들어갑니다. 세 가지 도구만으로도 예산 요리의 압도적인 대부분을 처리할 수 있으며, 이 세 가지의 좋은 버전에 실제로 돈을 쓰는 것이 8달러짜리 가제트가 한 가득 든 서랍보다 훨씬 유리합니다.",
+            "inLanguage": "ko",
+            "datePublished": "2026-08-05",
+            "dateModified": "2026-08-05",
+            "author": {
+                "@type": "Organization",
+                "name": "SaverBites"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "SaverBites",
+                "url": "https://burrell001-max.github.io/SaverBites/ko/"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://burrell001-max.github.io/SaverBites/ko/3-kitchen-tools-worth-your-money.html#webpage"
+            },
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/ko/3-kitchen-tools-worth-your-money.html#webpage"
+            }
+        }
+    ],
+    "inLanguage": "ko"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/3-kitchen-tools-worth-your-money.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/3-kitchen-tools-worth-your-money.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/3-kitchen-tools-worth-your-money.html">
@@ -55,11 +96,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">메뉴</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">홈</a>
-                <a href="pasta.html" class="nav-link">파스타 요리</a>
-                <a href="onepot.html" class="nav-link">원팟 요리</a>
-                <a href="vegetarian.html" class="nav-link">채식</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">문의하기</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>레시피</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">카테고리</div>
+                                <a role="menuitem" href="pasta.html">파스타 요리</a>
+                                <a role="menuitem" href="onepot.html">원팟 요리</a>
+                                <a role="menuitem" href="vegetarian.html">채식</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">10달러 이하</a>
+                                <a role="menuitem" href="index.html">모든 레시피</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>도구</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">레시피와 가이드</div>
+                                <a role="menuitem" href="blog.html">블로그</a>
+                                <a role="menuitem" href="about.html">소개</a>
+                                <a role="menuitem" href="contact.html">문의하기</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">사이트</div>
+                                <a role="menuitem" href="privacy.html">개인정보 처리방침</a>
+                                <a role="menuitem" href="terms.html">이용약관</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">가이드</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -67,7 +143,7 @@
         <div class="post-wrap">
             <span class="post-tag">조리 도구 / 가치</span>
             <h1>실제로 돈을 들일 가치가 있는 3가지 주방 도구</h1>
-            <div class="post-meta">SAVERBITES · 5분 읽기</div>
+            <div class="post-meta"><time class="post-date" datetime="2026-08-05">2026-08-05</time><span class="post-meta-sep">SAVERBITES · 5분 읽기</span></div>
             <img class="post-hero" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1000&q=80" alt="스토브 위의 무쇠 프라이팬">
 
             <p>주방용 가제트 마케팅은 당신에게 모든 작업마다 전용 도구가 필요하다고 믿게 만듭니다 — 아보카도 슬라이서, 마늘 압착기, 달걀 분리기, 단일 용도 밥솥 등. 대부분은 한 달 안에 서랍 속으로 들어갑니다. 세 가지 도구만으로도 예산 요리의 압도적인 대부분을 처리할 수 있으며, 이 세 가지의 좋은 버전에 실제로 돈을 쓰는 것이 8달러짜리 가제트가 한 가득 든 서랍보다 훨씬 유리합니다.</p>
@@ -86,6 +162,10 @@
 
             <p>이 세 가지 품목에 처음에 더 많은 비용을 지출하고, 그 후 수년간 거의 다른 것을 사지 않는 것이, $10-20짜리 가젯을 조금씩 사서 실제 요리 능력보다 훨씬 더 많은 돈을 쓰는 것보다 낫습니다.</p>
         </div>
+            <div class="ad-wrap" aria-label="광고">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>광고</span></div>
+        </div>
     </main>
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. 모든 권리 보유.</p>
@@ -93,7 +173,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">소개</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">블로그</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">문의하기</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">개인정보 처리방침</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">개인정보 처리방침</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">이용약관</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="세이버바이츠를 페이스북에서 팔로우하기" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>페이스북</span></a>
@@ -102,5 +183,6 @@
         </div>
     </footer>
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

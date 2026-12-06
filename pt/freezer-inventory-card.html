@@ -83,11 +83,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Início</a>
-                <a href="pasta.html" class="nav-link">Pratos de massa</a>
-                <a href="onepot.html" class="nav-link">Pratos de uma panela</a>
-                <a href="vegetarian.html" class="nav-link">Vegetariano</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contato</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Receitas</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Categorias</div>
+                                <a role="menuitem" href="pasta.html">Pratos de massa</a>
+                                <a role="menuitem" href="onepot.html">Pratos de uma panela</a>
+                                <a role="menuitem" href="vegetarian.html">Vegetariano</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Menos de $10</a>
+                                <a role="menuitem" href="index.html">Todas as receitas</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Ferramentas</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Receitas e guias</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">Sobre</a>
+                                <a role="menuitem" href="contact.html">Contato</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="privacy.html">Política de Privacidade</a>
+                                <a role="menuitem" href="terms.html">Termos</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Guias</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -96,7 +131,7 @@
         <div class="post-wrap">
             <span class="post-tag">Estratégia/Armazenamento</span>
             <h1>O cartão de estoque do freezer: pare de comprar o que você já possui</h1>
-            <div class="post-meta">SAVERBITES · LEITURA DE 6 MINUTOS</div>
+            <div class="post-meta"><time class="post-date" datetime="2026-12-01">2026-12-01</time><span class="post-meta-sep">SAVERBITES · LEITURA DE 6 MINUTOS</span></div>
 
             <img class="post-hero" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=80" alt="Porções de sopa congelada empilhadas em recipientes">
 
@@ -129,6 +164,10 @@
 
             <p class="post-cta"><a href="index.html" style="color: var(--accent-color, #00CC44); font-weight: 700; text-decoration: none;">Cole um cartão na porta do freezer esta noite e preencha os primeiros cinco itens que você puder nomear sem abri-lo. →</a></p>
         </div>
+            <div class="ad-wrap" aria-label="Publicidade">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Publicidade</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -148,5 +187,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

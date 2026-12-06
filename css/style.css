@@ -205,3 +205,57 @@ html[dir="rtl"] .step-num { margin-right:0; margin-left:10px; }
 html[dir="rtl"] .card-title-link,
 html[dir="rtl"] .post-wrap { text-align:right; }
 html[dir="rtl"] #sb-langbar { justify-content:flex-start; }
+
+/* --- Header navigation: category links, Tools dropdown, Guides, language --- */
+.nav { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.navutil { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-inline-start:6px; }
+.navtog { display:none; }
+.dd { position:relative; }
+.ddbtn { font:inherit; font-size:0.9rem; background:#1F1E1B; color:#FFFFFF; border:1px solid #3A3936;
+    border-radius:4px; padding:7px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.ddbtn:hover, .ddbtn:focus-visible, .ddbtn[aria-expanded="true"] { background:#2C2A26; border-color:var(--canary-yellow); }
+.ddmenu { display:none; position:absolute; top:calc(100% + 8px); inset-inline-end:0; min-width:250px;
+    max-height:min(70vh,520px); overflow:auto; background:#FFFFFF; color:#141312; border:1px solid #DAD6CC;
+    border-radius:6px; box-shadow:0 14px 32px rgba(0,0,0,0.18); padding:8px 0; z-index:120; }
+.dd.open .ddmenu { display:block; }
+.ddmenu a { display:block; padding:9px 16px; color:#141312 !important; text-decoration:none; font-size:0.92rem; }
+.ddmenu a:hover, .ddmenu a:focus-visible { background:#F5F4F0; }
+.ddmenu a.ok::after { content:" \2713"; color:#007A2A; font-weight:700; }
+.ddmenu .grp { font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:#6B6B6B; padding:10px 16px 4px; }
+.nav-guides, .nav-contact { font-weight:600; }
+.sb-lang-mount { display:flex; align-items:center; gap:6px; }
+.sb-lang-label { color:#B9B7B0; font-size:0.9rem; }
+.sb-lang-select { background:#FFFFFF; color:#141312; border:1px solid #3A3936; border-radius:4px;
+    padding:6px 8px; font-family:var(--font-mono); font-size:0.75rem; cursor:pointer; }
+.sb-lang-select:focus-visible { outline:2px solid var(--canary-yellow); outline-offset:2px; }
+
+/* Visible publish date on guide pages and blog cards (ISO, language-neutral) */
+.blog-date, .post-meta time { font-family: var(--font-mono); font-size: 0.72rem;
+    letter-spacing: 0.06em; color: #6B6B6B; }
+.blog-date { display: block; margin: 0 0 2px; }
+.post-meta-sep::before { content: "\00b7"; margin: 0 .45em; }
+
+/* --- Reserved ad space: fixed height, so an ad can never shift the layout --- */
+.ad-wrap { padding:8px 24px 40px; }
+.ad-slot { display:flex; align-items:center; justify-content:center; margin:0 auto; background:#F5F4F0;
+    border:1px dashed #C9C6BE; color:#7B776D; font-family:var(--font-mono); font-size:0.7rem;
+    letter-spacing:0.08em; text-transform:uppercase; overflow:hidden; }
+.ad-leaderboard { width:100%; max-width:728px; height:90px; }
+
+@media (max-width: 780px) {
+    .header-container { flex-wrap:wrap; gap:12px; }
+    .navtog { display:inline-block; order:3; margin-inline-start:auto; background:#1F1E1B; color:#FFFFFF;
+        border:1px solid #3A3936; border-radius:4px; padding:8px 12px; font:inherit; font-size:0.9rem; cursor:pointer; }
+    .nav { display:none; width:100%; flex-direction:column; align-items:stretch; gap:6px; padding-top:8px; }
+    .nav.open { display:flex; }
+    .nav .nav-link { padding:10px 4px; border-bottom:1px solid #2A2926; }
+    .navutil { flex-direction:column; align-items:stretch; gap:8px; margin-inline-start:0; padding-top:4px; }
+    .dd, .sb-lang-mount { width:100%; }
+    .ddbtn { width:100%; justify-content:space-between; padding:10px 12px; }
+    .ddmenu { position:static; width:100%; box-shadow:none; border-radius:4px; max-height:none; }
+    .sb-lang-mount { justify-content:space-between; }
+    .sb-lang-select { flex:1 1 auto; }
+    .ad-leaderboard { height:100px; max-width:320px; }
+    .ad-wrap { padding:4px 16px 28px; }
+}

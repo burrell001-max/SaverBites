@@ -44,6 +44,47 @@
         .post-wrap li { line-height: 1.7; margin-bottom: 8px; }
         .post-wrap strong { color: var(--text-dark); }
     </style>
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://burrell001-max.github.io/SaverBites/fr/minimalist-budget-pantry-blueprint.html#webpage",
+            "url": "https://burrell001-max.github.io/SaverBites/fr/minimalist-budget-pantry-blueprint.html",
+            "name": "Le plan de garde-manger budgétaire minimaliste — SaverBites",
+            "description": "Un garde-manger encombré est généralement un signe de dépenses excessives et non de préparation. Les condiments à usage unique et les épices spéciales achetés pour une recette ont tendance à rester intacts pendant des mois, puis à être jetés. Un garde-manger restreint et délibérément choisi fait plus avec moins : chaque article gagne son espace de stockage en travaillant dans une douzaine de recettes différentes, et non une seule.",
+            "inLanguage": "fr",
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/#website"
+            }
+        },
+        {
+            "@type": "Article",
+            "@id": "https://burrell001-max.github.io/SaverBites/fr/minimalist-budget-pantry-blueprint.html#article",
+            "headline": "Le plan de garde-manger minimaliste et budgétaire",
+            "description": "Un garde-manger encombré est généralement un signe de dépenses excessives et non de préparation. Les condiments à usage unique et les épices spéciales achetés pour une recette ont tendance à rester intacts pendant des mois, puis à être jetés. Un garde-manger restreint et délibérément choisi fait plus avec moins : chaque article gagne son espace de stockage en travaillant dans une douzaine de recettes différentes, et non une seule.",
+            "inLanguage": "fr",
+            "datePublished": "2026-08-05",
+            "dateModified": "2026-08-05",
+            "author": {
+                "@type": "Organization",
+                "name": "SaverBites"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "SaverBites",
+                "url": "https://burrell001-max.github.io/SaverBites/fr/"
+            },
+            "mainEntityOfPage": {
+                "@id": "https://burrell001-max.github.io/SaverBites/fr/minimalist-budget-pantry-blueprint.html#webpage"
+            },
+            "isPartOf": {
+                "@id": "https://burrell001-max.github.io/SaverBites/fr/minimalist-budget-pantry-blueprint.html#webpage"
+            }
+        }
+    ],
+    "inLanguage": "fr"
+}</script>
     <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/minimalist-budget-pantry-blueprint.html">
     <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/minimalist-budget-pantry-blueprint.html">
     <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/minimalist-budget-pantry-blueprint.html">
@@ -61,11 +102,46 @@
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">ÉCONOMISEUR<span class="logo-accent" style="color: var(--accent-color);">BOUCHÉES</span></a>
-            <nav class="nav">
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
                 <a href="index.html" class="nav-link">Accueil</a>
-                <a href="pasta.html" class="nav-link">Plats de pâtes</a>
-                <a href="onepot.html" class="nav-link">Plats tout-en-un</a>
-                <a href="vegetarian.html" class="nav-link">Végétarien</a>
+
+                <div class="navutil">
+                    <a class="nav-link nav-contact" href="contact.html">Contact</a>
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recettes</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Catégories</div>
+                                <a role="menuitem" href="pasta.html">Plats de pâtes</a>
+                                <a role="menuitem" href="onepot.html">Plats tout-en-un</a>
+                                <a role="menuitem" href="vegetarian.html">Végétarien</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">Moins de 10 $</a>
+                                <a role="menuitem" href="index.html">Toutes les recettes</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-toolsmenu"><span>Outils</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-toolsmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Recettes et guides</div>
+                                <a role="menuitem" href="blog.html">Blog</a>
+                                <a role="menuitem" href="about.html">À propos</a>
+                                <a role="menuitem" href="contact.html">Contact</a>
+                            </div>
+                            <div class="ddgroup" role="none">
+                                <div class="grp">Site</div>
+                                <a role="menuitem" href="privacy.html">Politique de confidentialité</a>
+                                <a role="menuitem" href="terms.html">Conditions</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-guides" href="blog.html">Guides</a>
+                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
+                </div>
             </nav>
         </div>
     </header>
@@ -74,7 +150,7 @@
         <div class="post-wrap">
             <span class="post-tag">Garde-manger / Guides</span>
             <h1>Le plan de garde-manger minimaliste et budgétaire</h1>
-            <div class="post-meta">SAUVEGARDES · 6 MIN DE LECTURE</div>
+            <div class="post-meta"><time class="post-date" datetime="2026-08-05">2026-08-05</time><span class="post-meta-sep">SAUVEGARDES · 6 MIN DE LECTURE</span></div>
 
             <img class="post-hero" src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=1000&q=80" alt="Épices et produits secs dans des bocaux en verre sur une étagère">
 
@@ -110,6 +186,10 @@
 
             <p>Une fois ceux-ci stockés, la plupart des repas de semaine consistent à choisir une protéine ou un légume en vente et à construire autour de ce qui est déjà dans l'armoire - ce qui est exactement le but. Un garde-manger minimaliste n'est pas une question de privation, il s'agit de ne jamais avoir besoin d'un voyage spécial au magasin juste pour préparer le dîner.</p>
         </div>
+            <div class="ad-wrap" aria-label="Publicité">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>Publicité</span></div>
+        </div>
     </main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
@@ -118,7 +198,8 @@
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">À propos</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
-            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Politique de confidentialité</a>
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Politique de confidentialité</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Conditions</a>
         </div>
             <div class="footer-social" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-family:'IBM Plex Mono', monospace; color:var(--accent-color, #FFC820);">
             <a class="footer-social-link" href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="Suivez SaverBites sur Facebook" style="display:inline-flex; align-items:center; gap:7px; margin:0 12px; color:inherit; text-decoration:none; font-size:0.85rem; letter-spacing:0.04em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/></svg><span>Facebook</span></a>
@@ -128,5 +209,6 @@
     </footer>
 
     <script src="../js/saverbites-i18n.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
