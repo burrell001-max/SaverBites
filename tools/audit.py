@@ -100,6 +100,11 @@ def main():
         if 'id="sb-nav"' not in text:
             problems.append(rel + ": header nav was not upgraded")
 
+        if path.name == "contact.html":
+            if ('id="sb-contact-form"' not in text or "mailto:" not in text
+                    or "YOUR_FORM_ID" in text):
+                problems.append(rel + ": contact form is not wired to a working address")
+
         check_links(path, text)
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -113,6 +118,17 @@ def main():
         if "<priority>" not in sitemap:
             problems.append("sitemap.xml: no priority tags")
             break
+
+    blog = ROOT / "blog.html"
+    if blog.exists():
+        blog_text = open(blog, encoding="utf-8").read()
+        cards = blog_text.count('class="blog-title"')
+        dated = blog_text.count('class="blog-date"')
+        if cards < 10:
+            problems.append("blog.html: only %d guides, expected at least 10" % cards)
+        if dated < cards:
+            problems.append("blog.html: %d of %d cards carry no publish date"
+                            % (cards - dated, cards))
 
     print("pages:", counts["pages"], "| ld blocks:", counts["ld"])
     print("goatcounter:", counts["goat"], "| header mount:", counts["mount"],

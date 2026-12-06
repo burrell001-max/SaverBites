@@ -32,25 +32,35 @@ LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 # pre-rendered per language, so these are baked in like everything else.
 LABELS = {
     "en": {"tools": "Tools", "guides": "Guides", "menu": "Menu", "ads": "Advertisement",
-           "terms": "Terms", "recipes": "Recipes", "site": "Site", "language": "Language"},
+           "terms": "Terms", "recipes": "Recipes", "site": "Site", "language": "Language",
+           "categories": "Categories", "recipes_guides": "Recipes & Guides"},
     "es": {"tools": "Herramientas", "guides": "Guías", "menu": "Menú", "ads": "Publicidad",
-           "terms": "Términos", "recipes": "Recetas", "site": "Sitio", "language": "Idioma"},
+           "terms": "Términos", "recipes": "Recetas", "site": "Sitio", "language": "Idioma",
+           "categories": "Categorías", "recipes_guides": "Recetas y guías"},
     "fr": {"tools": "Outils", "guides": "Guides", "menu": "Menu", "ads": "Publicité",
-           "terms": "Conditions", "recipes": "Recettes", "site": "Site", "language": "Langue"},
+           "terms": "Conditions", "recipes": "Recettes", "site": "Site", "language": "Langue",
+           "categories": "Catégories", "recipes_guides": "Recettes et guides"},
     "de": {"tools": "Werkzeuge", "guides": "Ratgeber", "menu": "Menü", "ads": "Anzeige",
-           "terms": "AGB", "recipes": "Rezepte", "site": "Website", "language": "Sprache"},
+           "terms": "AGB", "recipes": "Rezepte", "site": "Website", "language": "Sprache",
+           "categories": "Kategorien", "recipes_guides": "Rezepte & Ratgeber"},
     "pt": {"tools": "Ferramentas", "guides": "Guias", "menu": "Menu", "ads": "Publicidade",
-           "terms": "Termos", "recipes": "Receitas", "site": "Site", "language": "Idioma"},
+           "terms": "Termos", "recipes": "Receitas", "site": "Site", "language": "Idioma",
+           "categories": "Categorias", "recipes_guides": "Receitas e guias"},
     "it": {"tools": "Strumenti", "guides": "Guide", "menu": "Menu", "ads": "Pubblicità",
-           "terms": "Termini", "recipes": "Ricette", "site": "Sito", "language": "Lingua"},
+           "terms": "Termini", "recipes": "Ricette", "site": "Sito", "language": "Lingua",
+           "categories": "Categorie", "recipes_guides": "Ricette e guide"},
     "nl": {"tools": "Hulpmiddelen", "guides": "Gidsen", "menu": "Menu", "ads": "Advertentie",
-           "terms": "Voorwaarden", "recipes": "Recepten", "site": "Site", "language": "Taal"},
+           "terms": "Voorwaarden", "recipes": "Recepten", "site": "Site", "language": "Taal",
+           "categories": "Categorieën", "recipes_guides": "Recepten & gidsen"},
     "ja": {"tools": "ツール", "guides": "ガイド", "menu": "メニュー", "ads": "広告",
-           "terms": "利用規約", "recipes": "レシピ", "site": "サイト", "language": "言語"},
+           "terms": "利用規約", "recipes": "レシピ", "site": "サイト", "language": "言語",
+           "categories": "カテゴリー", "recipes_guides": "レシピとガイド"},
     "ko": {"tools": "도구", "guides": "가이드", "menu": "메뉴", "ads": "광고",
-           "terms": "이용약관", "recipes": "레시피", "site": "사이트", "language": "언어"},
+           "terms": "이용약관", "recipes": "레시피", "site": "사이트", "language": "언어",
+           "categories": "카테고리", "recipes_guides": "레시피와 가이드"},
     "ar": {"tools": "أدوات", "guides": "أدلة", "menu": "القائمة", "ads": "إعلان",
-           "terms": "الشروط", "recipes": "وصفات", "site": "الموقع", "language": "اللغة"},
+           "terms": "الشروط", "recipes": "وصفات", "site": "الموقع", "language": "اللغة",
+           "categories": "الفئات", "recipes_guides": "الوصفات والأدلة"},
 }
 
 
@@ -123,27 +133,37 @@ def nav_block(original_links, lang):
         + "\n".join(items) + "\n"
         '                <div class="navutil">\n'
         '                    <div class="dd">\n'
+        '                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" '
+        'aria-haspopup="true" aria-controls="sb-recipesmenu">'
+        f'<span>{L["recipes"]}</span> <span aria-hidden="true">&#9662;</span></button>\n'
+        '                        <div class="ddmenu" id="sb-recipesmenu" role="menu">\n'
+        '                            <div class="ddgroup" role="none">\n'
+        f'                                <div class="grp">{L["categories"]}</div>\n'
+        + "\n".join(recipe_items) + "\n"
+        '                            </div>\n'
+        '                        </div>\n'
+        '                    </div>\n'
+        '                    <div class="dd">\n'
         '                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" '
         'aria-haspopup="true" aria-controls="sb-toolsmenu">'
         f'<span>{L["tools"]}</span> <span aria-hidden="true">&#9662;</span></button>\n'
         '                        <div class="ddmenu" id="sb-toolsmenu" role="menu">\n'
         '                            <div class="ddgroup" role="none">\n'
-        f'                                <div class="grp">{L["recipes"]}</div>\n'
-        + "\n".join(recipe_items) + "\n"
-        '                            </div>\n'
-        '                            <div class="ddgroup" role="none">\n'
-        f'                                <div class="grp">{L["site"]}</div>\n'
+        f'                                <div class="grp">{L["recipes_guides"]}</div>\n'
         '                                <a role="menuitem" href="blog.html" data-sb="blog">Blog</a>\n'
         '                                <a role="menuitem" href="about.html" data-sb="about">About</a>\n'
         '                                <a role="menuitem" href="contact.html" data-sb="contact">Contact</a>\n'
+        '                            </div>\n'
+        '                            <div class="ddgroup" role="none">\n'
+        f'                                <div class="grp">{L["site"]}</div>\n'
         '                                <a role="menuitem" href="privacy.html" data-sb="privacy">Privacy Policy</a>\n'
         f'                                <a role="menuitem" href="terms.html">{L["terms"]}</a>\n'
         '                            </div>\n'
         '                        </div>\n'
         '                    </div>\n'
         f'                    <a class="nav-link nav-guides" href="blog.html">{L["guides"]}</a>\n'
-        '                    <a class="nav-link nav-contact" href="contact.html" data-sb="contact">Contact</a>\n'
         '                    <div class="sb-lang-mount" id="sb-lang-mount"></div>\n'
+        '                    <a class="nav-link nav-contact" href="contact.html" data-sb="contact">Contact</a>\n'
         '                </div>\n'
         '            </nav>'
     )

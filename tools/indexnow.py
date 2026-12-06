@@ -4,7 +4,7 @@
 Reads the URL list from sitemap.xml, keeps the HTML pages that differ between
 the pushed range, waits until the published copies answer, then posts them to
 the shared endpoint. Google does not take part in IndexNow; it picks new pages
-up from sitemap.xml, which tools/build_pages.py and tools/verify.py keep current.
+up from sitemap.xml, which tools/build_pages.py keeps current.
 
 Usage:
     BEFORE_SHA=<sha> python3 tools/indexnow.py     # what the workflow runs
