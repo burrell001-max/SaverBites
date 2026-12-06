@@ -190,6 +190,17 @@ button.category-item {
     .footer-social a { margin:0 8px !important; }
 }
 
+/* Phones: put the category quick-links directly under the header, ahead of
+   the hero, so the core content is reachable without scrolling. */
+@media (max-width: 780px) {
+    main:has(> .hero-section) { display: flex; flex-direction: column; }
+    main:has(> .hero-section) > .category-section { order: -1; padding: 16px 0 4px;
+        border-bottom: none; }
+    .hero-section { padding: 36px 0; }
+    .hero-section h1 { font-size: 2rem; }
+    .receipt-widget { padding: 18px; }
+}
+
 /* Right-to-left layout for Arabic */
 html[dir="rtl"] body { direction:rtl; text-align:right; }
 html[dir="rtl"] .header-container,

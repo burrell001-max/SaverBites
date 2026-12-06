@@ -39,11 +39,16 @@ python3 tools/audit.py
 
 1. Import the site from Google Search Console, or verify with the same file.
 2. Submit `sitemap.xml`.
-3. IndexNow is already wired up:
+3. IndexNow is wired up through `tools/indexnow.py`:
    - key file: `9f2c7b41d8a35e6c04b7f19d2a6c8e53.txt` at the repository root;
-   - `.github/workflows/indexnow.yml` runs `tools/indexnow.py` on every push to
-     `main`, keeps the HTML pages that changed in that push, waits for the
-     published copy to answer, then posts them to `api.indexnow.org`.
+   - `python3 tools/indexnow.py --all` posts every sitemap URL to
+     `api.indexnow.org`; without `--all` it posts only the pages that changed
+     since `BEFORE_SHA`;
+   - submitting automatically on every push needs a GitHub Action, and adding
+     a file under `.github/workflows/` requires a token with the `workflow`
+     scope. The current OAuth app is refused (`refusing to allow an OAuth App
+     to create or update workflow ... without workflow scope`), so add that
+     workflow from the GitHub web UI, or run the command below after pushing.
 4. Check a run before trusting it:
 
    ```
@@ -82,8 +87,10 @@ To go live:
 ## 5. Rebuild and publish
 
 ```
+python3 tools/prerender.py      # regenerate every language from i18n/*.json
 python3 tools/enhance_site.py   # header, analytics, ad slots, JSON-LD, terms
 python3 tools/audit.py          # exits non-zero on any gap
+python3 tools/indexnow.py --all # tell Bing/Yandex about the new URLs
 git add -A && git commit -m "…" && git push
 ```
 
