@@ -100,6 +100,19 @@ def main():
         if 'id="sb-nav"' not in text:
             problems.append(rel + ": header nav was not upgraded")
 
+        if 'nav-link nav-blog' not in text:
+            problems.append(rel + ": Blog is not a primary header link")
+        if 'id="sb-toolsbtn"' in text:
+            problems.append(rel + ": the Tools menu is still in the header")
+
+        footer_start = text.rfind("<footer")
+        footer_end = text.find("</footer>", footer_start)
+        footer = text[footer_start:footer_end] if footer_start != -1 else ""
+        for target in ("about.html", "contact.html", "privacy.html",
+                       "terms.html", "sitemap.xml"):
+            if ('href="%s"' % target) not in footer and ('href="../%s"' % target) not in footer:
+                problems.append("%s: footer link to %s is missing" % (rel, target))
+
         if path.name == "contact.html":
             if ('id="sb-contact-form"' not in text or "mailto:" not in text
                     or "YOUR_FORM_ID" in text):

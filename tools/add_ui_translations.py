@@ -68,6 +68,11 @@ STRINGS = {
         "ko": "보내기를 누르면 메시지가 채워진 이메일 앱이 열립니다.",
         "ar": "عند الإرسال يُفتح تطبيق البريد لديك والرسالة مكتوبة بالفعل.",
     },
+    "Site Map": {
+        "es": "Mapa del sitio", "fr": "Plan du site", "de": "Sitemap",
+        "pt": "Mapa do site", "it": "Mappa del sito", "nl": "Sitemap",
+        "ja": "サイトマップ", "ko": "사이트맵", "ar": "خريطة الموقع",
+    },
     "Published": {
         "es": "Publicado", "fr": "Publié", "de": "Veröffentlicht", "pt": "Publicado",
         "it": "Pubblicato", "nl": "Gepubliceerd", "ja": "公開日", "ko": "게시일",

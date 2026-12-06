@@ -33,34 +33,44 @@ LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 LABELS = {
     "en": {"tools": "Tools", "guides": "Guides", "menu": "Menu", "ads": "Advertisement",
            "terms": "Terms", "recipes": "Recipes", "site": "Site", "language": "Language",
-           "categories": "Categories", "recipes_guides": "Recipes & Guides"},
+           "categories": "Categories", "recipes_guides": "Recipes & Guides",
+           "blog": "Blog", "sitemap": "Site Map"},
     "es": {"tools": "Herramientas", "guides": "Guías", "menu": "Menú", "ads": "Publicidad",
            "terms": "Términos", "recipes": "Recetas", "site": "Sitio", "language": "Idioma",
-           "categories": "Categorías", "recipes_guides": "Recetas y guías"},
+           "categories": "Categorías", "recipes_guides": "Recetas y guías",
+           "blog": "Blog", "sitemap": "Mapa del sitio"},
     "fr": {"tools": "Outils", "guides": "Guides", "menu": "Menu", "ads": "Publicité",
            "terms": "Conditions", "recipes": "Recettes", "site": "Site", "language": "Langue",
-           "categories": "Catégories", "recipes_guides": "Recettes et guides"},
+           "categories": "Catégories", "recipes_guides": "Recettes et guides",
+           "blog": "Blog", "sitemap": "Plan du site"},
     "de": {"tools": "Werkzeuge", "guides": "Ratgeber", "menu": "Menü", "ads": "Anzeige",
            "terms": "AGB", "recipes": "Rezepte", "site": "Website", "language": "Sprache",
-           "categories": "Kategorien", "recipes_guides": "Rezepte & Ratgeber"},
+           "categories": "Kategorien", "recipes_guides": "Rezepte & Ratgeber",
+           "blog": "Blog", "sitemap": "Sitemap"},
     "pt": {"tools": "Ferramentas", "guides": "Guias", "menu": "Menu", "ads": "Publicidade",
            "terms": "Termos", "recipes": "Receitas", "site": "Site", "language": "Idioma",
-           "categories": "Categorias", "recipes_guides": "Receitas e guias"},
+           "categories": "Categorias", "recipes_guides": "Receitas e guias",
+           "blog": "Blog", "sitemap": "Mapa do site"},
     "it": {"tools": "Strumenti", "guides": "Guide", "menu": "Menu", "ads": "Pubblicità",
            "terms": "Termini", "recipes": "Ricette", "site": "Sito", "language": "Lingua",
-           "categories": "Categorie", "recipes_guides": "Ricette e guide"},
+           "categories": "Categorie", "recipes_guides": "Ricette e guide",
+           "blog": "Blog", "sitemap": "Mappa del sito"},
     "nl": {"tools": "Hulpmiddelen", "guides": "Gidsen", "menu": "Menu", "ads": "Advertentie",
            "terms": "Voorwaarden", "recipes": "Recepten", "site": "Site", "language": "Taal",
-           "categories": "Categorieën", "recipes_guides": "Recepten & gidsen"},
+           "categories": "Categorieën", "recipes_guides": "Recepten & gidsen",
+           "blog": "Blog", "sitemap": "Sitemap"},
     "ja": {"tools": "ツール", "guides": "ガイド", "menu": "メニュー", "ads": "広告",
            "terms": "利用規約", "recipes": "レシピ", "site": "サイト", "language": "言語",
-           "categories": "カテゴリー", "recipes_guides": "レシピとガイド"},
+           "categories": "カテゴリー", "recipes_guides": "レシピとガイド",
+           "blog": "ブログ", "sitemap": "サイトマップ"},
     "ko": {"tools": "도구", "guides": "가이드", "menu": "메뉴", "ads": "광고",
            "terms": "이용약관", "recipes": "레시피", "site": "사이트", "language": "언어",
-           "categories": "카테고리", "recipes_guides": "레시피와 가이드"},
+           "categories": "카테고리", "recipes_guides": "레시피와 가이드",
+           "blog": "블로그", "sitemap": "사이트맵"},
     "ar": {"tools": "أدوات", "guides": "أدلة", "menu": "القائمة", "ads": "إعلان",
            "terms": "الشروط", "recipes": "وصفات", "site": "الموقع", "language": "اللغة",
-           "categories": "الفئات", "recipes_guides": "الوصفات والأدلة"},
+           "categories": "الفئات", "recipes_guides": "الوصفات والأدلة",
+           "blog": "المدونة", "sitemap": "خريطة الموقع"},
 }
 
 
@@ -143,25 +153,7 @@ def nav_block(original_links, lang):
         '                            </div>\n'
         '                        </div>\n'
         '                    </div>\n'
-        '                    <div class="dd">\n'
-        '                        <button class="ddbtn" id="sb-toolsbtn" type="button" aria-expanded="false" '
-        'aria-haspopup="true" aria-controls="sb-toolsmenu">'
-        f'<span>{L["tools"]}</span> <span aria-hidden="true">&#9662;</span></button>\n'
-        '                        <div class="ddmenu" id="sb-toolsmenu" role="menu">\n'
-        '                            <div class="ddgroup" role="none">\n'
-        f'                                <div class="grp">{L["recipes_guides"]}</div>\n'
-        '                                <a role="menuitem" href="blog.html" data-sb="blog">Blog</a>\n'
-        '                                <a role="menuitem" href="about.html" data-sb="about">About</a>\n'
-        '                                <a role="menuitem" href="contact.html" data-sb="contact">Contact</a>\n'
-        '                            </div>\n'
-        '                            <div class="ddgroup" role="none">\n'
-        f'                                <div class="grp">{L["site"]}</div>\n'
-        '                                <a role="menuitem" href="privacy.html" data-sb="privacy">Privacy Policy</a>\n'
-        f'                                <a role="menuitem" href="terms.html">{L["terms"]}</a>\n'
-        '                            </div>\n'
-        '                        </div>\n'
-        '                    </div>\n'
-        f'                    <a class="nav-link nav-guides" href="blog.html">{L["guides"]}</a>\n'
+        f'                    <a class="nav-link nav-blog" href="blog.html">{L["blog"]}</a>\n'
         '                    <div class="sb-lang-mount" id="sb-lang-mount"></div>\n'
         '                    <a class="nav-link nav-contact" href="contact.html" data-sb="contact">Contact</a>\n'
         '                </div>\n'
@@ -223,6 +215,10 @@ def reorder_navutil(text):
     """Contact goes ahead of the Tools menu, so Tools and Guides sit next to the
     language switcher. Idempotent: a navutil that already starts with Contact is
     left alone."""
+    # Only the old Tools layout needed reordering; the current header has no
+    # Tools menu, so leave its order exactly as written.
+    if 'id="sb-toolsbtn"' not in text:
+        return text, False
     start = text.find('<div class="navutil">')
     if start == -1:
         return text, False
