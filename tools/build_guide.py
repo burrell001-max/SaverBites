@@ -154,16 +154,16 @@ STRINGS = {
         "ko": "레시피 메뉴에는 파스타, 원팟 요리, 채식, 10달러 이하, 모든 레시피가 있습니다. 각 카테고리 페이지는 해당 그룹만 보여 주고 읽고 있는 언어를 유지합니다.",
         "ar": "تضم قائمة الوصفات: أطباق المعكرونة، وأطباق الوعاء الواحد، والنباتي، وأقل من 10 دولارات، وكل الوصفات. تعرض كل صفحة فئة مجموعتها وحدها وتحافظ على اللغة التي تقرأ بها.",
     },
-    "The Blog holds 14 long guides on shopping, meal planning, storage and kitchen gear. Each one shows its publish date and links back to the recipes it applies to, so a strategy leads straight to a dish.": {
-        "es": "El blog reúne 14 guías largas sobre compras, planificación de comidas, conservación y utensilios. Cada una muestra su fecha de publicación y enlaza a las recetas a las que se aplica, así que una estrategia lleva directo a un plato.",
-        "fr": "Le blog réunit 14 guides détaillés sur les courses, la planification des repas, la conservation et le matériel. Chacun affiche sa date de publication et renvoie aux recettes concernées : une stratégie mène directement à un plat.",
-        "de": "Der Blog enthält 14 ausführliche Ratgeber zu Einkauf, Essensplanung, Lagerung und Küchengeräten. Jeder zeigt sein Veröffentlichungsdatum und verlinkt die passenden Rezepte, sodass eine Strategie direkt zu einem Gericht führt.",
-        "pt": "O blog reúne 14 guias longos sobre compras, planeamento de refeições, conservação e utensílios. Cada um mostra a data de publicação e liga às receitas a que se aplica, por isso uma estratégia leva direto a um prato.",
-        "it": "Il blog raccoglie 14 guide lunghe su spesa, pianificazione dei pasti, conservazione e utensili. Ognuna mostra la data di pubblicazione e rimanda alle ricette a cui si applica, così una strategia porta dritta a un piatto.",
-        "nl": "De blog bevat 14 lange gidsen over boodschappen, maaltijdplanning, bewaren en keukengerei. Elk toont de publicatiedatum en linkt naar de recepten waarop het van toepassing is, zodat een strategie direct naar een gerecht leidt.",
-        "ja": "ブログには、買い物、献立づくり、保存、キッチン道具についての詳しいガイドが14本あります。それぞれ公開日が表示され、関係するレシピへリンクしているので、戦略から料理へすぐ移れます。",
-        "ko": "블로그에는 장보기, 식단 계획, 보관, 주방 도구에 관한 긴 가이드 14편이 있습니다. 각 글은 게시일을 표시하고 관련 레시피로 연결되므로 전략에서 요리로 바로 이어집니다.",
-        "ar": "تضم المدونة 14 دليلًا مطوّلًا عن التسوق وتخطيط الوجبات والتخزين وأدوات المطبخ. يُظهر كل دليل تاريخ نشره ويربط بالوصفات التي تنطبق عليها، فتنتقل من استراتيجية إلى طبق بنقرة واحدة.",
+    "The Blog collects in-depth guides on shopping, meal planning, storage and kitchen gear. Each one shows its publish date and links back to the recipes it applies to, so a strategy leads straight to a dish.": {
+        "es": "El blog reúne guías detalladas sobre compras, planificación de comidas, conservación y utensilios. Cada una muestra su fecha de publicación y enlaza a las recetas a las que se aplica, así que una estrategia lleva directo a un plato.",
+        "fr": "Le blog réunit des guides détaillés sur les courses, la planification des repas, la conservation et le matériel. Chacun affiche sa date de publication et renvoie aux recettes concernées : une stratégie mène directement à un plat.",
+        "de": "Der Blog enthält ausführliche Ratgeber zu Einkauf, Essensplanung, Lagerung und Küchengeräten. Jeder zeigt sein Veröffentlichungsdatum und verlinkt die passenden Rezepte, sodass eine Strategie direkt zu einem Gericht führt.",
+        "pt": "O blog reúne guias detalhados sobre compras, planeamento de refeições, conservação e utensílios. Cada um mostra a data de publicação e liga às receitas a que se aplica, por isso uma estratégia leva direto a um prato.",
+        "it": "Il blog raccoglie guide dettagliate su spesa, pianificazione dei pasti, conservazione e utensili. Ognuna mostra la data di pubblicazione e rimanda alle ricette a cui si applica, così una strategia porta dritta a un piatto.",
+        "nl": "De blog bevat uitgebreide gidsen over boodschappen, maaltijdplanning, bewaren en keukengerei. Elk toont de publicatiedatum en linkt naar de recepten waarop het van toepassing is, zodat een strategie direct naar een gerecht leidt.",
+        "ja": "ブログには、買い物、献立づくり、保存、キッチン道具についての詳しいガイドがあります。それぞれ公開日が表示され、関係するレシピへリンクしているので、戦略から料理へすぐ移れます。",
+        "ko": "블로그에는 장보기, 식단 계획, 보관, 주방 도구에 관한 자세한 가이드가 있습니다. 각 글은 게시일을 표시하고 관련 레시피로 연결되므로 전략에서 요리로 바로 이어집니다.",
+        "ar": "تضم المدونة أدلة مفصّلة عن التسوق وتخطيط الوجبات والتخزين وأدوات المطبخ. يُظهر كل دليل تاريخ نشره ويربط بالوصفات التي تنطبق عليها، فتنتقل من استراتيجية إلى طبق بنقرة واحدة.",
     },
     "Change the language": {
         "es": "Cambia el idioma", "fr": "Changer de langue", "de": "Sprache wechseln",
@@ -322,6 +322,12 @@ STRINGS = {
 }
 
 LANGS = ["es", "fr", "de", "pt", "it", "nl", "ja", "ko", "ar"]
+
+# Strings retired from the page. They are deleted from every dictionary so a
+# stale translation cannot linger; add to this list instead of leaving dead keys.
+REMOVED = [
+    "The Blog holds 14 long guides on shopping, meal planning, storage and kitchen gear. Each one shows its publish date and links back to the recipes it applies to, so a strategy leads straight to a dish.",
+]
 FAQ_IDS = ["faq-cost", "faq-total", "faq-account", "faq-language", "faq-fix"]
 
 
@@ -344,6 +350,10 @@ def write_dictionaries():
         with open(path, encoding="utf-8") as handle:
             data = json.load(handle)
         changed = 0
+        for stale in REMOVED:
+            if stale in data:
+                del data[stale]
+                changed += 1
         for english, table in STRINGS.items():
             if not data.get(english):
                 data[english] = table[lang]
@@ -374,7 +384,7 @@ def render():
         ]),
         ("find", t("Find recipes and guides"), [
             t("The Recipes menu lists Pasta Dishes, One Pot Meals, Vegetarian, Under $10 and All Recipes. Each category page shows only that group and keeps the language you are reading."),
-            t("The Blog holds 14 long guides on shopping, meal planning, storage and kitchen gear. Each one shows its publish date and links back to the recipes it applies to, so a strategy leads straight to a dish."),
+            t("The Blog collects in-depth guides on shopping, meal planning, storage and kitchen gear. Each one shows its publish date and links back to the recipes it applies to, so a strategy leads straight to a dish."),
         ]),
         ("language", t("Change the language"), [
             t("The language menu in the header switches between the ten languages. The page you are reading reopens at the same place in the new language, and your choice is remembered next time."),
