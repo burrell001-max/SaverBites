@@ -216,6 +216,12 @@ button.category-item {
     font-family:var(--font-mono); font-size:0.92rem; }
 .guide-cta a { color:#0A7C3A; font-weight:600; text-decoration:none; }
 .guide-cta a:hover { text-decoration:underline; }
+/* --- Small link to the user guide on the blog index and in every post --- */
+.guide-hint { margin:16px 0 4px; }
+.guide-hint a { display:inline-block; padding:7px 14px; border:1px solid var(--accent-color);
+    border-radius:999px; color:#0A7C3A; text-decoration:none; font-family:var(--font-mono);
+    font-size:0.78rem; letter-spacing:0.04em; }
+.guide-hint a:hover { background:#EAF9EF; border-color:#0A7C3A; }
 @media (max-width: 780px) {
     main:has(> .hero-section) { display: flex; flex-direction: column; }
     main:has(> .hero-section) > .category-section { order: -1; padding: 16px 0 4px;
