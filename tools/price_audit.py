@@ -35,6 +35,16 @@ def write(path, text):
         handle.write(text)
 
 
+def ledger_row_id(label):
+    """The anchor a ledger row carries, so a link can land on that row.
+
+    Derived from the label the row prints, so the same row keeps the same id on
+    every rebuild, and prices.json records that id for the price it took from
+    the row.
+    """
+    return "ledger-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+
+
 def ledger_rows(text):
     """Rows of the audit table that carries the TOTAL COST column."""
     start = text.find("TOTAL COST")

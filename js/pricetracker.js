@@ -92,20 +92,16 @@
     return links.join(", ") + ' <span>(' + item.recipes.length + ")</span>";
   }
 
-  /* Which ledger row the figure came from, and the page printing it. An English
-     audit prints that row exactly as quoted, so plain text is enough there and
-     the Used in column links the page. A translated audit renames the row, so
-     its note names and links the English audit instead, where the quoted label
-     can be checked word for word. */
+  /* Which ledger row the figure came from, and the page printing it, linked to
+     that row's own id so the audit opens at the row rather than its top. An
+     English audit prints the row exactly as quoted; a translated one renames it,
+     so there the note points at the English audit where the label can be read. */
   function provenanceNote(item) {
     var english = pageLang === "en";
     var parts = (item.provenance || []).map(function (pair) {
-      var page = pageLabel(pair.page);
-      if (!english) {
-        page = '<a href="' + new URL(pair.page, root).href + '">' + page +
-          "</a> (English audit)";
-      }
-      return "“" + pair.label + "” on " + page;
+      var href = new URL(pair.page, root).href + (pair.id ? "#" + pair.id : "");
+      return "“" + pair.label + "” on <a href='" + href + "'>" +
+        pageLabel(pair.page) + "</a>" + (english ? "" : " (English audit)");
     });
     return parts.length ? '<span class="pt-note">ledger: ' + parts.join(" · ") + "</span>" : "";
   }

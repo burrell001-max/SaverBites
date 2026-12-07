@@ -38,7 +38,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from price_audit import LIST_PAGES, ledger_rows  # noqa: E402
+from price_audit import LIST_PAGES, ledger_row_id, ledger_rows  # noqa: E402
 
 # name, unit, unitCost (None = the ledger gives no per-unit price), labels the
 # entry covers, and an optional note. Conflicting unit costs for one ingredient
@@ -479,8 +479,12 @@ def main():
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
         }
-        # the ledger row that printed the figure and the page carrying it
-        item["provenance"] = [{"label": label, "page": page} for label, page in pairs]
+        # the ledger row that printed the figure, the page carrying it, and the
+        # id that row is given, so the note can link straight to it
+        item["provenance"] = [
+            {"label": label, "page": page, "id": ledger_row_id(label)}
+            for label, page in pairs
+        ]
         if entry.get("note"):
             item["note"] = entry["note"]
         if entry.get("derived"):

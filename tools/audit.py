@@ -16,6 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://burrell001-max.github.io/SaverBites/"
 LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from price_audit import ledger_row_id  # noqa: E402
+
 problems = []
 
 
@@ -202,7 +205,30 @@ def check_prices(pages):
         for recipe in item.get("recipes") or []:
             if not (ROOT / recipe).exists():
                 problems.append("prices.json: %r lists missing page %s" % (label, recipe))
-    return len(expected), rows_checked, derived_checked
+
+    # every provenance note links to a row anchor, so that id has to exist where
+    # prices.json says the figure was read, or the note points at nothing
+    anchors = {}
+    provenance_checked = 0
+    for item in data.get("ingredients", []):
+        for pair in item.get("provenance") or []:
+            label, page = pair.get("label"), pair.get("page")
+            want = ledger_row_id(label)
+            if pair.get("id") != want:
+                problems.append("prices.json: %r provenance id %r should be %r"
+                                % (item.get("name"), pair.get("id"), want))
+            if page not in anchors:
+                path = ROOT / str(page)
+                anchors[page] = path.read_text(encoding="utf-8") if path.exists() else None
+            text = anchors[page]
+            if text is None:
+                problems.append("prices.json: %r cites missing page %s" % (label, page))
+            elif 'id="%s"' % want not in text:
+                problems.append("%s: no ledger row carries the id %r for %r"
+                                % (page, want, label))
+            else:
+                provenance_checked += 1
+    return len(expected), rows_checked, derived_checked, provenance_checked
 
 
 # --- claims and jargon in the strings a reader sees as a name ---------------
@@ -356,7 +382,8 @@ def main():
 
         check_links(path, text)
 
-    priced_entries, priced_rows, derived_rows = check_prices([p for p in pages if is_english(p)])
+    priced_entries, priced_rows, derived_rows, provenance_rows = check_prices(
+        [p for p in pages if is_english(p)])
     dated_rows, recorded_changes, confirmed_rows = check_history()
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -399,6 +426,7 @@ def main():
     print("html lang:", dict(sorted(langs_seen.items())))
     print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
           % (priced_entries, priced_rows, derived_rows))
+    print("provenance: %d notes link to the ledger row they cite" % provenance_rows)
     print("history: %d rows carry a first-seen date, %d recorded price changes, "
           "%d with a lastConfirmed date" % (dated_rows, recorded_changes, confirmed_rows))
     print("sitemap urls:", len(locs))
