@@ -110,9 +110,12 @@ ENTRIES = [
     {"name": "Black pepper", "unit": "g", "unitCost": 0.015,
      "ledgerLabels": ["Whole Black Peppercorns", "Coarsely Cracked Black Pepper"]},
     # --- line items the ledgers price as a single amount --------------------
-    {"name": "Yellow onion & dried herbs", "unit": "each", "unitCost": None,
+    {"name": "Yellow onion & dried herbs", "unit": "g", "unitCost": 0.002258,
      "ledgerLabels": ["Yellow Onion & Dried Herbs"],
-     "note": "Logged as one line item at $0.35; the ledger states no per-unit price."},
+     "derived": {"page": "baked-ziti-efficiency.html", "amount": "150g / 5g",
+                 "total": 0.35, "quantity": 155},
+     "note": "Derived: the baked-ziti row prices 150 g onion + 5 g herbs at $0.35; "
+             "$0.35 ÷ 155 g = $0.002258/g."},
     {"name": "Yellow onion & fresh garlic", "unit": "each", "unitCost": 0.003,
      "ledgerLabels": ["Yellow Onion & Fresh Garlic"],
      "note": "The ledger prices the 150 g onion + 15 g garlic line at $0.003 per unit, so the unit is the combined portion."},
@@ -122,9 +125,12 @@ ENTRIES = [
     {"name": "Tomato paste & soy sauce", "unit": "each", "unitCost": None,
      "ledgerLabels": ["Tomato Paste Concentrate & Soy Sauce"],
      "note": "Logged as one line item at $0.45; the ledger states no per-unit price."},
-    {"name": "All-purpose flour & butter roux", "unit": "each", "unitCost": None,
+    {"name": "All-purpose flour & butter roux", "unit": "g", "unitCost": 0.006667,
      "ledgerLabels": ["All-Purpose Flour & Butter Roux"],
-     "note": "Logged as one line item at $0.20; the ledger states no per-unit price."},
+     "derived": {"page": "creamy-tomato-pasta.html", "amount": "15g / 15g",
+                 "total": 0.20, "quantity": 30},
+     "note": "Derived: the creamy-tomato row prices 15 g flour + 15 g butter at $0.20; "
+             "$0.20 ÷ 30 g = $0.006667/g."},
     {"name": "Granulated sugar / rice vinegar", "unit": "each", "unitCost": None,
      "ledgerLabels": ["Granulated Sugar / Rice Vinegar"],
      "note": "Logged as one line item at $0.12; the ledger states no per-unit price."},
@@ -134,18 +140,26 @@ ENTRIES = [
     {"name": "Garlic, oregano & cooking oil", "unit": "each", "unitCost": None,
      "ledgerLabels": ["Garlic, Oregano, Cooking Lipid"],
      "note": "Logged as one line item at $0.15; the ledger states no per-unit price."},
-    {"name": "Spice mix (chili, cumin, cocoa)", "unit": "g", "unitCost": None,
+    {"name": "Spice mix (chili, cumin, cocoa)", "unit": "g", "unitCost": 0.014,
      "ledgerLabels": ["Spice Substrate Matrix (Chili, Cumin, Cocoa)"],
-     "note": "Priced at bulk rates in the ledger ($0.35 for 25 g); no per-gram unit price is stated."},
-    {"name": "Crushed red pepper flakes", "unit": "g", "unitCost": None,
+     "derived": {"page": "chili-con-carne-bean-ratio.html", "amount": "25g",
+                 "total": 0.35, "quantity": 25},
+     "note": "Derived: the chili row prices 25 g at $0.35; $0.35 ÷ 25 g = $0.014/g."},
+    {"name": "Crushed red pepper flakes", "unit": "g", "unitCost": 0.016667,
      "ledgerLabels": ["Crushed Red Pepper / Chili Flakes"],
-     "note": "Priced at bulk rates in the ledger ($0.05 for 3 g); no per-gram unit price is stated."},
-    {"name": "Fresh parsley", "unit": "g", "unitCost": None,
+     "derived": {"page": "garlic-oil-pasta.html", "amount": "3g",
+                 "total": 0.05, "quantity": 3},
+     "note": "Derived: the garlic-oil row prices 3 g at $0.05; $0.05 ÷ 3 g = $0.016667/g."},
+    {"name": "Fresh parsley", "unit": "g", "unitCost": 0.01,
      "ledgerLabels": ["Fresh Parsley / Pantry Herb Stock"],
-     "note": "Logged as one line item at $0.10; the ledger states no per-unit price."},
-    {"name": "Garlic powder & sea salt", "unit": "g", "unitCost": None,
+     "derived": {"page": "garlic-oil-pasta.html", "amount": "10g",
+                 "total": 0.10, "quantity": 10},
+     "note": "Derived: the garlic-oil row prices 10 g at $0.10; $0.10 ÷ 10 g = $0.01/g."},
+    {"name": "Garlic powder & sea salt", "unit": "g", "unitCost": 0.01,
      "ledgerLabels": ["Garlic Powder & Sea Salt"],
-     "note": "Logged as one line item at $0.10; the ledger states no per-unit price."},
+     "derived": {"page": "lemon-pepper-chicken.html", "amount": "10g",
+                 "total": 0.10, "quantity": 10},
+     "note": "Derived: the lemon-pepper row prices 10 g at $0.10; $0.10 ÷ 10 g = $0.01/g."},
     {"name": "Bouillon & aromatics", "unit": "each", "unitCost": None,
      "ledgerLabels": ["Beef Bouillon Base & Aromatics", "Vegetable Bouillon & Spices",
                       "Vegetable Bouillon Extract & Water"],
@@ -153,9 +167,12 @@ ENTRIES = [
     {"name": "Kosher salt & water", "unit": "each", "unitCost": None,
      "ledgerLabels": ["Kosher Salt & Water asset"],
      "note": "Logged as one line item at $0.02; the ledger states no per-unit price."},
-    {"name": "Baking soda", "unit": "g", "unitCost": None,
+    {"name": "Baking soda", "unit": "g", "unitCost": 0.002,
      "ledgerLabels": ["Baking Soda (Alkaline Catalyst)"],
-     "note": "Logged as one line item at $0.01; the ledger states no per-unit price."},
+     "derived": {"page": "homemade-hummus.html", "amount": "5g",
+                 "total": 0.01, "quantity": 5},
+     "note": "Derived: the homemade-hummus row prices 5 g at $0.01; "
+             "$0.01 ÷ 5 g = $0.002/g."},
 ]
 
 
@@ -222,6 +239,8 @@ def main():
         }
         if entry.get("note"):
             item["note"] = entry["note"]
+        if entry.get("derived"):
+            item["derived"] = entry["derived"]
         if entry.get("conflicts"):
             item["conflicts"] = [
                 {

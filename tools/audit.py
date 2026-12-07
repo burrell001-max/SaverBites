@@ -46,7 +46,7 @@ MONEY_UNIT = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*/\s*(g|ml|unit|each)", re.I)
 
 
 def ledger_unit_rows(text):
-    """(label, per-unit cost or None, unit or None) from a recipe's ledger table."""
+    """(label, cost per unit, unit, printed amount, printed total) per ledger row."""
     start = text.find("TOTAL COST")
     if start == -1:
         return []
@@ -59,17 +59,20 @@ def ledger_unit_rows(text):
         cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
         if len(cells) < 4:
             continue
-        cells = [re.sub(r"<[^>]+>", "", cells[0]),
-                 re.sub(r"<[^>]+>", "", cells[2]),
-                 re.sub(r"<[^>]+>", "", cells[3])]
-        if "$" not in cells[2]:
+        label = re.sub(r"<[^>]+>", "", cells[0]).strip()
+        amount = re.sub(r"<[^>]+>", "", cells[1]).strip()
+        unit_text = re.sub(r"<[^>]+>", "", cells[2])
+        total_text = re.sub(r"<[^>]+>", "", cells[3])
+        if "$" not in total_text:
             continue  # header row
-        match = MONEY_UNIT.search(cells[1])
+        total_match = re.search(r"\$(\d+(?:\.\d+)?)", total_text)
+        total = float(total_match.group(1)) if total_match else None
+        match = MONEY_UNIT.search(unit_text)
         value = float(match.group(1)) if match else None
         unit = match.group(2).lower() if match else None
         if unit == "unit":
             unit = "each"  # the ledgers write "per unit" for a single item
-        rows.append((cells[0].strip(), value, unit))
+        rows.append((label, value, unit, amount, total))
     return rows
 
 
@@ -91,18 +94,39 @@ def check_prices(pages):
 
     covered = set()
     rows_checked = 0
+    derived_checked = 0
     for path in pages:
         rel = str(path.relative_to(ROOT)).replace(os.sep, "/")
         text = open(path, encoding="utf-8").read()
         if "$[" in text:
             continue  # unfilled template placeholder
-        for label, value, unit in ledger_unit_rows(text):
+        for label, value, unit, amount, total in ledger_unit_rows(text):
             entry = expected.get(label)
             if entry is None:
                 problems.append("%s: ledger row %r is not in prices.json" % (rel, label))
                 continue
             covered.add(label)
             item, want = entry
+            derived = item.get("derived")
+            if derived:
+                # no per-unit price is printed, so the figure is the row's own
+                # line total divided by the quantity on that row
+                if path.name != derived.get("page"):
+                    continue
+                derived_checked += 1
+                if amount != derived.get("amount"):
+                    problems.append("%s: %r amount is %r, the derived figure was taken from %r"
+                                    % (rel, label, amount, derived.get("amount")))
+                if total is None or abs(total - float(derived.get("total", -1))) > 1e-9:
+                    problems.append("%s: %r line total is %s, the derived figure was taken from %s"
+                                    % (rel, label, total, derived.get("total")))
+                    continue
+                quotient = total / float(derived.get("quantity", 0) or 1)
+                if abs(quotient - float(item.get("unitCost") or 0)) > 5e-7:
+                    problems.append("%s: %r derived as %s/%s = %.6f, prices.json says %s"
+                                    % (rel, label, derived.get("total"),
+                                       derived.get("quantity"), quotient, item.get("unitCost")))
+                continue
             if want is None:
                 if value is not None:
                     problems.append("%s: %r shows $%s/%s but prices.json records no per-unit price"
@@ -130,7 +154,7 @@ def check_prices(pages):
         for recipe in item.get("recipes") or []:
             if not (ROOT / recipe).exists():
                 problems.append("prices.json: %r lists missing page %s" % (label, recipe))
-    return len(expected), rows_checked
+    return len(expected), rows_checked, derived_checked
 
 
 def main():
@@ -230,7 +254,7 @@ def main():
 
         check_links(path, text)
 
-    priced_entries, priced_rows = check_prices([p for p in pages if is_english(p)])
+    priced_entries, priced_rows, derived_rows = check_prices([p for p in pages if is_english(p)])
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
@@ -270,8 +294,8 @@ def main():
     print("goatcounter:", counts["goat"], "| no switcher/hreflang:", counts["clean"],
           "| ad slots:", counts["ads"], "| canonical:", counts["canonical"])
     print("html lang:", dict(sorted(langs_seen.items())))
-    print("prices: %d ingredient labels, %d priced ledger rows agree"
-          % (priced_entries, priced_rows))
+    print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
+          % (priced_entries, priced_rows, derived_rows))
     print("sitemap urls:", len(locs))
 
     if problems:
