@@ -16,11 +16,14 @@ Sightings are seeded from the ledgers' own git history: a price first appears
 on the day the commit that carried it was made, not on the day this script
 happened to run. Only values already committed are read back, so an old price
 is never reconstructed; if git cannot read the history (a source zip has no
-`.git`) the history already on disk is left exactly as it is.
+`.git`) the history already on disk is left exactly as it is. The scan runs
+only for rows whose current price has no dated observation yet, or when
+`--seed` asks for every row, so a routine rebuild does not depend on git.
 
     python tools/build_prices.py
     python tools/build_prices.py --confirm             # checked today
     python tools/build_prices.py --confirm 2026-12-04  # checked that day
+    python tools/build_prices.py --seed                # re-derive first-seen dates
 """
 
 import datetime
@@ -236,7 +239,8 @@ def derived_unit_cost(entry, page, cells):
 def git_ledger_observations(pages, label_map):
     """The price every mapped ledger row was committed at, by commit date.
 
-    `label_map` maps a ledger row label to its entry. Returns
+    `label_map` maps a ledger row label to its entry, so callers pass only the
+    rows they still need a date for. Returns
     {entry name: [(date, unitCost), ...]} oldest first, with a run of unchanged
     values collapsed onto the day it started, and nothing at all when git cannot
     read the history.
@@ -414,14 +418,6 @@ def main():
     if missing:
         sys.exit("unmapped ledger rows:\n  " + "\n  ".join(missing))
 
-    # where each ledger row lived over the repository's history, including the
-    # names a wording cleanup has since replaced
-    history_labels = {}
-    for entry in ENTRIES:
-        for label in list(entry.get("ledgerLabels", [])) + list(entry.get("previousLabels", [])):
-            history_labels.setdefault(label, entry)
-    observations = git_ledger_observations(set(pages), history_labels)
-
     # verified fields are human input, not generated data: keep them
     previous = {}
     last_updated = "TODO"
@@ -436,6 +432,32 @@ def main():
         previous = {item.get("name"): item for item in old.get("ingredients", [])}
 
     confirm = parse_confirm(sys.argv[1:])
+    seed_all = "--seed" in sys.argv[1:]
+
+    # where each ledger row lived over the repository's history, including the
+    # names a wording cleanup has since replaced
+    history_labels = {}
+    for entry in ENTRIES:
+        for label in list(entry.get("ledgerLabels", [])) + list(entry.get("previousLabels", [])):
+            history_labels.setdefault(label, entry)
+
+    def needs_seed(entry):
+        """True when the row's current price has no dated observation yet."""
+        if entry["unitCost"] is None:
+            return False
+        history = (previous.get(entry["name"]) or {}).get("history") or []
+        return not any(
+            item.get("unitCost") is not None
+            and abs(float(item["unitCost"]) - entry["unitCost"]) <= 1e-12
+            for item in history)
+
+    # a settled history cannot change from the ledger scan, so only ask git
+    # about rows that have no date for their current price (or every row when
+    # --seed is given); an ordinary rebuild therefore never runs git at all
+    labels = {label: entry for label, entry in history_labels.items()
+              if seed_all or needs_seed(entry)}
+    observations = git_ledger_observations(set(pages), labels) if labels else {}
+
     ingredients = []
     for entry in ENTRIES:
         recipes = sorted(seen.get(id(entry), []))
@@ -497,6 +519,9 @@ def main():
                     if item.get("history")), default=None)
     print("history: %d rows carry a first-seen date (earliest %s), %d recorded price changes"
           % (dated, earliest or "-", changes))
+    print("seed: %s" % ("git history scanned for %d row%s"
+                        % (len(labels), "" if len(labels) == 1 else "s") if labels
+                        else "no row needs a first-seen date, git not consulted"))
     print("last confirmed: %d rows carry the date of their latest check%s"
           % (confirmed, " (set to %s by --confirm)" % confirm if confirm else ""))
 
