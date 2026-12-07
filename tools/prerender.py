@@ -446,7 +446,7 @@ def translated_page(dicts, rel_path, lang):
     return set_head(html, rel_path, lang)
 
 
-def rebuild_sitemap(pages):
+def rebuild_sitemap(pages, changed):
     path = os.path.join(ROOT, "sitemap.xml")
     old = read(path) if os.path.exists(path) else ""
     existing = {}
@@ -474,14 +474,15 @@ def rebuild_sitemap(pages):
         if rel_path in DUPLICATE_RECIPES:
             continue
         url = site_url(rel_path)
-        _old_lastmod, priority = existing.get(url, (None, None))
+        old_lastmod, priority = existing.get(url, (None, None))
         if priority is None:
             _old_path = previous_path.get(rel_path)
             if _old_path:
-                _old_lastmod, priority = existing.get(site_url(_old_path), (None, "0.7"))
+                old_lastmod, priority = existing.get(site_url(_old_path), (None, "0.7"))
             priority = priority or "0.7"
-        # every page is rewritten by this run, so today is its real lastmod
-        lastmod = TODAY
+        # a rewrite that leaves the HTML byte-identical is not a change: the page
+        # keeps the date it was last published with instead of claiming to be new
+        lastmod = TODAY if rel_path in changed else (old_lastmod or TODAY)
         if rel_path == "index.html":
             priority = "1.0"
         lines.append("  <url>")
@@ -499,16 +500,23 @@ def main():
     if not pages:
         sys.exit("no pages found")
 
+    changed = set()
     for rel_path in pages:
         stats["pages"] += 1
-        write(os.path.join(ROOT, rel_path), english_page(rel_path))
+        path = os.path.join(ROOT, rel_path)
+        before = read(path) if os.path.exists(path) else None
+        new_html = english_page(rel_path)
+        write(path, new_html)
+        if new_html != before:
+            changed.add(rel_path)
         for lang in TRANSLATED:
             target = os.path.join(ROOT, lang, rel_path)
             write(target, translated_page(dicts, rel_path, lang))
 
-    rebuild_sitemap(pages)
+    rebuild_sitemap(pages, changed)
 
     print("pages: %d" % len(pages))
+    print("changed pages: %d of %d" % (len(changed), len(pages)))
     print("translated pages: %d" % (len(pages) * len(TRANSLATED)))
     print("text nodes seen: %d, translated: %d" % (stats["strings"], stats["translated"]))
     print("untranslated distinct strings: %d" % len(stats["missing"]))
