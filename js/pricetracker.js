@@ -1,0 +1,249 @@
+/* Price Tracker: renders prices.json into the sortable, searchable table.
+   No dependencies. Unit costs come straight from the recipe ledgers; nothing
+   is rounded up, averaged or labelled as live. */
+(function () {
+  "use strict";
+
+  var script = document.currentScript;
+  if (!script) return;
+
+  var root = new URL("../", script.src);           // site root, whatever the depth
+  var dataUrl = new URL("../prices.json", script.src);
+  var pageLang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+
+  var state = { items: [], sort: "name", dir: "asc", query: "" };
+
+  function money(value, maxDp) {
+    var dp = maxDp === undefined ? 4 : maxDp;
+    var fixed = Number(value).toFixed(dp);
+    if (dp > 2) fixed = fixed.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
+    return "$" + fixed;
+  }
+
+  function perCommonUnit(item) {
+    if (item.unitCost === null || item.unitCost === undefined) return "—";
+    if (item.unit === "g") {
+      return "≈ " + money(item.unitCost * 453.592, 2) + " / lb";
+    }
+    if (item.unit === "ml") {
+      return "≈ " + money(item.unitCost * 1000, 2) + " / litre";
+    }
+    return money(item.unitCost, 2) + " each (" + money(item.unitCost * 12, 2) + " / dozen)";
+  }
+
+  function unitLabel(item) {
+    if (item.unit === "g") return " / g";
+    if (item.unit === "ml") return " / ml";
+    return " / unit";
+  }
+
+  function unitCostCell(item) {
+    if (item.conflicts && item.conflicts.length) {
+      var values = item.conflicts
+        .map(function (c) { return money(c.unitCost) + unitLabel(item); })
+        .join(" · ");
+      return '<span class="pt-money pt-conflict">varies</span>' +
+        '<span class="pt-note">' + values + ' across audits</span>';
+    }
+    if (item.unitCost === null || item.unitCost === undefined) {
+      return '<span class="pt-money">—</span><span class="pt-note">no per-unit price in the ledger</span>';
+    }
+    return '<span class="pt-money">' + money(item.unitCost) + unitLabel(item) + "</span>";
+  }
+
+  function checkedCell(item) {
+    if (!item.checked || item.checked === "TODO") {
+      return '<span class="pt-conflict">TODO</span><span class="pt-note">month not confirmed</span>';
+    }
+    var store = (!item.store || item.store === "TODO") ? "store TODO" : item.store;
+    return item.checked + '<span class="pt-note">' + store + "</span>";
+  }
+
+  function recipeLinks(item) {
+    var langPrefix = pageLang === "en" ? "" : pageLang + "/";
+    var links = item.recipes.map(function (slug) {
+      var label = slug.replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, function (c) {
+        return c.toUpperCase();
+      });
+      return '<a href="' + new URL(langPrefix + slug, root).href + '">' + label + "</a>";
+    });
+    return links.join(", ") + ' <span>(' + item.recipes.length + ")</span>";
+  }
+
+  function trendOf(item) {
+    var history = item.history || [];
+    if (history.length < 2) return null;
+    var first = history[0].unitCost;
+    var last = history[history.length - 1].unitCost;
+    if (!first) return null;
+    return { pct: ((last - first) / first) * 100, history: history };
+  }
+
+  function sparkline(history) {
+    var values = history.map(function (h) { return h.unitCost; });
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    var span = max - min || 1;
+    var w = 64, h = 22, pad = 2;
+    var points = values.map(function (v, i) {
+      var x = pad + (i * (w - pad * 2)) / (values.length - 1);
+      var y = h - pad - ((v - min) / span) * (h - pad * 2);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    return '<svg class="pt-spark" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true" focusable="false">' +
+      '<polyline fill="none" stroke="#141312" stroke-width="1.5" points="' + points + '"/></svg>';
+  }
+
+  function trendCell(item) {
+    var trend = trendOf(item);
+    if (!trend) return "";
+    var rising = trend.pct > 0.05;
+    var falling = trend.pct < -0.05;
+    var cls = rising ? "pt-up" : (falling ? "pt-down" : "pt-flat");
+    var arrow = rising ? "▲" : (falling ? "▼" : "•");
+    var pct = Math.abs(trend.pct).toFixed(1) + "%";
+    return '<span class="pt-trend ' + cls + '">' + arrow + " " + pct + sparkline(trend.history) + "</span>";
+  }
+
+  function matches(item, query) {
+    if (!query) return true;
+    var haystack = [item.name, item.store || "", item.checked || ""]
+      .concat(item.recipes || [])
+      .concat(item.ledgerLabels || [])
+      .join(" ")
+      .toLowerCase();
+    return haystack.indexOf(query) !== -1;
+  }
+
+  function sortValue(item, key) {
+    if (key === "unitCost") {
+      if (item.conflicts && item.conflicts.length) {
+        return Math.max.apply(null, item.conflicts.map(function (c) { return c.unitCost; }));
+      }
+      return item.unitCost === null || item.unitCost === undefined ? -1 : item.unitCost;
+    }
+    if (key === "recipes") return (item.recipes || []).length;
+    if (key === "checked") return (item.checked || "TODO") === "TODO" ? "zzz" : item.checked;
+    if (key === "trend") {
+      var trend = trendOf(item);
+      return trend ? trend.pct : -Infinity;
+    }
+    if (key === "common") return item.unit || "";
+    return (item.name || "").toLowerCase();
+  }
+
+  function render() {
+    var body = document.getElementById("pt-rows");
+    var query = state.query.trim().toLowerCase();
+    var rows = state.items.filter(function (item) { return matches(item, query); });
+
+    rows.sort(function (a, b) {
+      var av = sortValue(a, state.sort);
+      var bv = sortValue(b, state.sort);
+      var result = av < bv ? -1 : (av > bv ? 1 : 0);
+      return state.dir === "asc" ? result : -result;
+    });
+
+    document.getElementById("pt-result-count").textContent =
+      rows.length + " of " + state.items.length + " ingredients";
+
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="6" class="pt-empty">No ingredient matches “' +
+        query.replace(/[<>&]/g, "") + '”.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows.map(function (item) {
+      return '<tr>' +
+        '<td><span class="pt-name">' + item.name + "</span>" +
+        (item.note ? '<span class="pt-note">' + item.note + "</span>" : "") + "</td>" +
+        "<td>" + unitCostCell(item) + "</td>" +
+        "<td>" + perCommonUnit(item) + "</td>" +
+        "<td>" + checkedCell(item) + "</td>" +
+        '<td class="pt-recipes">' + recipeLinks(item) + "</td>" +
+        "<td>" + trendCell(item) + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  function wireSorting() {
+    var headers = document.querySelectorAll("#pt-table th");
+    Array.prototype.forEach.call(headers, function (th) {
+      var button = th.querySelector("button");
+      if (!button) return;
+      button.addEventListener("click", function () {
+        var key = button.getAttribute("data-sort");
+        if (state.sort === key) {
+          state.dir = state.dir === "asc" ? "desc" : "asc";
+        } else {
+          state.sort = key;
+          state.dir = key === "unitCost" || key === "recipes" ? "desc" : "asc";
+        }
+        Array.prototype.forEach.call(headers, function (other) {
+          other.setAttribute("aria-sort", "none");
+        });
+        th.setAttribute("aria-sort", state.dir === "asc" ? "ascending" : "descending");
+        render();
+      });
+    });
+  }
+
+  function summary(items) {
+    document.getElementById("pt-count-ingredients").textContent = items.length;
+    var recipes = {};
+    items.forEach(function (item) {
+      (item.recipes || []).forEach(function (slug) { recipes[slug] = true; });
+    });
+    document.getElementById("pt-count-recipes").textContent = Object.keys(recipes).length;
+    document.getElementById("pt-count-priced").textContent = items.filter(function (item) {
+      return item.unitCost !== null && item.unitCost !== undefined;
+    }).length;
+    var changes = 0;
+    var anyTrend = false;
+    items.forEach(function (item) {
+      var history = item.history || [];
+      if (history.length > 1) {
+        anyTrend = true;
+        changes += history.length - 1;
+      }
+    });
+    document.getElementById("pt-count-changes").textContent = changes;
+    if (anyTrend) {
+      var col = document.getElementById("pt-trend-col");
+      col.hidden = false;
+    }
+  }
+
+  function setUpdated(value) {
+    var el = document.getElementById("pt-updated");
+    if (!value || value === "TODO") {
+      el.textContent = "date not confirmed yet";
+      return;
+    }
+    el.textContent = value;
+  }
+
+  document.getElementById("pt-search").addEventListener("input", function (event) {
+    state.query = event.target.value;
+    render();
+  });
+
+  fetch(dataUrl)
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      state.items = data.ingredients || [];
+      setUpdated(data.lastUpdated);
+      summary(state.items);
+      wireSorting();
+      render();
+    })
+    .catch(function (error) {
+      document.getElementById("pt-updated").textContent = "unavailable";
+      document.getElementById("pt-rows").innerHTML =
+        '<tr><td colspan="6" class="pt-empty">Could not load prices.json (' +
+        error.message + "). The file sits next to this page.</td></tr>";
+    });
+})();

@@ -82,6 +82,13 @@ GUIDE_LABELS = {
     "ko": "가이드", "ar": "دليل",
 }
 
+PRICE_LABELS = {
+    "en": "Price Tracker", "es": "Seguimiento de precios", "fr": "Suivi des prix",
+    "de": "Preisverfolgung", "pt": "Acompanhamento de preços", "it": "Monitoraggio prezzi",
+    "nl": "Prijsmonitor", "ja": "価格トラッカー", "ko": "가격 추적기",
+    "ar": "متابعة الأسعار",
+}
+
 
 def labels_for(lang):
     return LABELS.get(lang, LABELS["en"])
@@ -164,7 +171,7 @@ def nav_block(original_links, lang):
         '                    </div>\n'
         f'                    <a class="nav-link nav-blog" href="blog.html">{L["blog"]}</a>\n'
         f'                    <a class="nav-link nav-guide" href="guide.html">{GUIDE_LABELS.get(lang, "Guide")}</a>\n'
-        '                    <div class="sb-lang-mount" id="sb-lang-mount"></div>\n'
+        f'                    <a class="nav-link nav-price" href="pricetracker.html">{PRICE_LABELS.get(lang, "Price Tracker")}</a>\n'
         '                    <a class="nav-link nav-contact" href="contact.html" data-sb="contact">Contact</a>\n'
         '                </div>\n'
         '            </nav>'

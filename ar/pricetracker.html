@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaverBites Price Tracker</title>
+    <link rel="canonical" href="pricetracker.html">
+    <meta name="description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked. Prices vary by store and region.">
+    <meta property="og:title" content="SaverBites Price Tracker">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SaverBites">
+    <meta property="og:description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked.">
+    <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/ar/pricetracker.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SaverBites Price Tracker">
+    <meta name="twitter:description" content="The unit prices behind every SaverBites recipe audit, ingredient by ingredient.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://burrell001-max.github.io/SaverBites/ar/pricetracker.html#webpage",
+    "url": "https://burrell001-max.github.io/SaverBites/ar/pricetracker.html",
+    "name": "SaverBites Price Tracker",
+    "description": "The unit prices behind every SaverBites recipe audit, ingredient by ingredient.",
+    "inLanguage": "ar",
+    "isPartOf": {
+        "@id": "https://burrell001-max.github.io/SaverBites/#website"
+    }
+}</script>
+    <style>
+        .pt-wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 24px; }
+        .pt-tag { display: inline-block; background: rgba(255, 200, 32, 0.16); color: #6b5200;
+                  padding: 6px 12px; border-radius: 4px; font-size: 0.78rem; font-weight: 600;
+                  letter-spacing: 0.08em; text-transform: uppercase; }
+        .pt-title { font-family: 'Fraunces', serif; font-size: 2.6rem; line-height: 1.15;
+                    color: #141312; margin: 14px 0 10px; }
+        .pt-updated { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: #555;
+                      letter-spacing: 0.04em; margin-bottom: 22px; }
+        .pt-lead { color: #3d3b37; line-height: 1.75; font-size: 1.05rem; max-width: 720px; }
+        .pt-lead + .pt-lead { margin-top: 14px; }
+        .pt-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0 34px; }
+        .pt-stat { background: #FFFFFF; border: 2px solid #141312; box-shadow: 4px 4px 0 #141312;
+                   padding: 14px 16px; }
+        .pt-stat b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; color: #141312; }
+        .pt-stat span { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em;
+                        text-transform: uppercase; color: #6a6862; }
+        .pt-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 16px; }
+        .pt-search { flex: 1 1 280px; font-family: 'Inter', sans-serif; font-size: 0.98rem;
+                     padding: 11px 13px; border: 2px solid #141312; background: #FFFFFF; color: #141312; }
+        .pt-search:focus-visible { outline: 3px solid #FFC820; outline-offset: 1px; }
+        .pt-hint { font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem; color: #6a6862; letter-spacing: 0.03em; }
+        .pt-tablewrap { overflow-x: auto; border: 2px solid #141312; background: #FFFFFF; }
+        .pt-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 720px; }
+        .pt-table th { background: #141312; color: #FFFFFF; text-align: left; padding: 0;
+                       font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.07em; }
+        .pt-table th button { all: unset; cursor: pointer; display: block; width: 100%; padding: 12px 14px;
+                              color: inherit; font: inherit; letter-spacing: inherit; box-sizing: border-box; }
+        .pt-table th button:hover, .pt-table th button:focus-visible { background: #2a2926; }
+        .pt-table th[aria-sort="ascending"] button::after { content: " \25B2"; }
+        .pt-table th[aria-sort="descending"] button::after { content: " \25BC"; }
+        .pt-table td { padding: 12px 14px; border-bottom: 1px solid #E4E2DC; vertical-align: top; color: #141312; }
+        .pt-table tr:hover td { background: #FAF9F5; }
+        .pt-name { font-weight: 600; }
+        .pt-note { display: block; font-size: 0.76rem; color: #6a6862; margin-top: 4px; line-height: 1.5; }
+        .pt-money { font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+        .pt-recipes a { color: #0b7a2d; text-decoration: none; border-bottom: 1px dotted #0b7a2d; }
+        .pt-recipes a:hover { border-bottom-style: solid; }
+        .pt-recipes span { color: #6a6862; }
+        .pt-trend { display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; white-space: nowrap; }
+        .pt-up { color: #b3261e; }
+        .pt-down { color: #0b7a2d; }
+        .pt-flat { color: #6a6862; }
+        .pt-spark { width: 64px; height: 22px; flex: 0 0 auto; }
+        .pt-conflict { color: #8a4b00; }
+        .pt-foot { margin-top: 28px; padding: 18px 20px; border-left: 4px solid #FFC820; background: #FBF7E9;
+                   color: #4a4740; font-size: 0.86rem; line-height: 1.65; }
+        .pt-foot b { color: #141312; }
+        .pt-empty { padding: 22px 14px; color: #6a6862; }
+        [dir="rtl"] .pt-table th, [dir="rtl"] .pt-table td { text-align: right; }
+        @media (max-width: 760px) {
+            .pt-stats { grid-template-columns: repeat(2, 1fr); }
+            .pt-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
+            <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">القائمة</button>
+            <nav class="nav" id="sb-nav" aria-label="Main">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <div class="navutil">
+                    <div class="dd">
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>وصفات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <div class="ddmenu" id="sb-recipesmenu" role="menu">
+                            <div class="ddgroup" role="none">
+                                <div class="grp">الفئات</div>
+                                <a role="menuitem" href="pasta.html">أطباق المعكرونة</a>
+                                <a role="menuitem" href="onepot.html">أطباق الوعاء الواحد</a>
+                                <a role="menuitem" href="vegetarian.html">نباتي</a>
+                                <a role="menuitem" href="index.html#full-recipe-grid">أقل من 10 دولارات</a>
+                                <a role="menuitem" href="index.html">كل الوصفات</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a class="nav-link nav-blog" href="blog.html">المدونة</a>
+                    <a class="nav-link nav-guide" href="guide.html">دليل</a>
+                    <a class="nav-link nav-price active" href="pricetracker.html">متابعة الأسعار</a>
+                    <a class="nav-link nav-contact" href="contact.html">اتصل بنا</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="pt-wrap">
+            <span class="pt-tag">Ingredient Price Ledger</span>
+            <h1 class="pt-title">SaverBites Price Tracker</h1>
+            <p class="pt-updated">Last updated: <span id="pt-updated">Loading&hellip;</span></p>
+
+            <p class="pt-lead">These are the ingredient prices used in our recipe audits &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
+            <p class="pt-lead">They are snapshots, not live quotes: a price is whatever was paid or recorded when the audit was written, and it will move with the store, the season and the region you shop in. Where a price line has not been confirmed yet, the table says <b>TODO</b> rather than guessing. Ingredients are only marked as checked once a person has written down the month and the store.</p>
+
+            <div class="pt-stats" aria-label="Tracker summary">
+                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredients</span></div>
+                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Recipes covered</span></div>
+                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Per-unit prices</span></div>
+                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Recorded changes</span></div>
+            </div>
+
+            <div class="pt-controls">
+                <label class="pt-hint" for="pt-search">Search</label>
+                <input class="pt-search" id="pt-search" type="search" placeholder="Ingredient, recipe or store&hellip;" autocomplete="off">
+                <span class="pt-hint" id="pt-result-count" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="pt-tablewrap">
+                <table class="pt-table" id="pt-table">
+                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">Click a column heading to sort. Unit costs are copied from the recipe ledgers.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">المكوّن</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Unit cost</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">Common unit</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Last checked</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Used in</button></th>
+                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Change</button></th>
+                        </tr>
+                    </thead>
+                    <tbody id="pt-rows">
+                        <tr><td colspan="6" class="pt-empty">Loading ingredient prices&hellip;</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <noscript><p class="pt-foot">This table is built from <code>prices.json</code> with JavaScript. Enable it to see the ingredient list, or open <code>prices.json</code> directly.</p></noscript>
+
+            <div class="pt-foot">
+                <b>Where these numbers come from.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger. Nothing here is averaged, rounded or estimated. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one &mdash; the dry pasta line is the current example. Change indicators appear only after at least two dated history entries exist for an ingredient, so an empty table never looks like a trend.
+            </div>
+        </div>
+            <div class="ad-wrap" aria-label="إعلان">
+            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->
+            <div class="ad-slot ad-leaderboard"><span>إعلان</span></div>
+        </div>
+    </main>
+
+    <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
+        <p>© 2026 SaverBites. جميع الحقوق محفوظة.</p>
+        <div style="margin-top: 15px; font-size: 0.9rem;">
+            <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">من نحن</a> |
+            <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">المدونة</a> |
+            <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">اتصل بنا</a> |
+            <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">سياسة الخصوصية</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">الشروط</a> |
+            <a href="pricetracker.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">متابعة الأسعار</a>
+        </div>
+    </footer>
+
+    <script src="../js/pricetracker.js" defer></script>
+    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

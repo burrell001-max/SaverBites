@@ -15,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://burrell001-max.github.io/SaverBites/"
 LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
-ALL_LANGS = ["en"] + LANGS
 
 problems = []
 
@@ -39,7 +38,7 @@ def check_links(path, text):
 
 def main():
     pages = files()
-    counts = {"pages": len(pages), "goat": 0, "mount": 0, "ads": 0, "ld": 0, "hreflang": 0, "canonical": 0}
+    counts = {"pages": len(pages), "goat": 0, "clean": 0, "ads": 0, "ld": 0, "canonical": 0}
     langs_seen = {}
 
     for path in pages:
@@ -51,10 +50,9 @@ def main():
         else:
             problems.append(rel + ": no GoatCounter tag")
 
-        if 'id="sb-lang-mount"' in text:
-            counts["mount"] += 1
-        else:
-            problems.append(rel + ": no language mount in the header")
+        # translations are parked: no switcher, no i18n script, no alternates
+        if 'id="sb-lang-mount"' in text or "saverbites-i18n.js" in text:
+            problems.append(rel + ": language switcher is still on the page")
 
         if path.name != "404.html":
             if 'class="ad-slot ad-leaderboard"' in text:
@@ -77,11 +75,14 @@ def main():
         else:
             problems.append(rel + ": no canonical")
 
-        hrefs = re.findall(r'<link[^>]+rel="alternate"[^>]+hreflang="([^"]+)"', text)
-        if len(hrefs) != len(ALL_LANGS) + 1:
-            problems.append("%s: %d hreflang links (expected %d)" % (rel, len(hrefs), len(ALL_LANGS) + 1))
+        if "hreflang" in text:
+            problems.append(rel + ": still carries hreflang alternates")
         else:
-            counts["hreflang"] += 1
+            counts["clean"] += 1
+
+        if rel.split("/")[0] not in LANGS and re.search(
+                r'href="(?:\.\./)?(?:%s)/' % "|".join(LANGS), text):
+            problems.append(rel + ": English page links to a translated copy")
 
         lang = re.search(r'<html[^>]*\blang="([^"]+)"', text)
         code = lang.group(1) if lang else "missing"
@@ -110,10 +111,12 @@ def main():
         footer_start = text.rfind("<footer")
         footer_end = text.find("</footer>", footer_start)
         footer = text[footer_start:footer_end] if footer_start != -1 else ""
-        for target in ("about.html", "contact.html", "privacy.html",
-                       "terms.html", "sitemap.xml"):
+        for target in ("about.html", "contact.html", "privacy.html", "terms.html"):
             if ('href="%s"' % target) not in footer and ('href="../%s"' % target) not in footer:
                 problems.append("%s: footer link to %s is missing" % (rel, target))
+
+        if "sitemap.xml" in footer:
+            problems.append(rel + ": footer still links to sitemap.xml")
 
         if path.name == "contact.html":
             if ('id="sb-contact-form"' not in text or "mailto:" not in text
@@ -126,6 +129,17 @@ def main():
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
     if any(loc.endswith("/404.html") for loc in locs):
         problems.append("sitemap.xml: 404.html is listed")
+    for lang in LANGS:
+        if "/SaverBites/%s/" % lang in sitemap:
+            problems.append("sitemap.xml: still lists /%s/ URLs" % lang)
+
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    for lang in LANGS:
+        if "Disallow: /SaverBites/%s/" % lang not in robots:
+            problems.append("robots.txt: no Disallow line for /%s/" % lang)
+    if "Sitemap:" not in robots:
+        problems.append("robots.txt: no Sitemap line")
+
     for loc in locs:
         rel = loc[len(SITE):]
         if not (ROOT / rel).exists():
@@ -146,9 +160,8 @@ def main():
                             % (cards - dated, cards))
 
     print("pages:", counts["pages"], "| ld blocks:", counts["ld"])
-    print("goatcounter:", counts["goat"], "| header mount:", counts["mount"],
-          "| ad slots:", counts["ads"], "| canonical:", counts["canonical"],
-          "| hreflang:", counts["hreflang"])
+    print("goatcounter:", counts["goat"], "| no switcher/hreflang:", counts["clean"],
+          "| ad slots:", counts["ads"], "| canonical:", counts["canonical"])
     print("html lang:", dict(sorted(langs_seen.items())))
     print("sitemap urls:", len(locs))
 

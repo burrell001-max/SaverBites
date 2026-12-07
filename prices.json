@@ -1,0 +1,774 @@
+{
+  "lastUpdated": "TODO",
+  "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. Prices vary by store and region; a recipe audit is a snapshot, not a live quote.",
+  "ingredients": [
+    {
+      "name": "All-purpose flour",
+      "slug": "all-purpose-flour",
+      "unit": "g",
+      "unitCost": 0.001,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "lemon-pepper-chicken.html"
+      ],
+      "ledgerLabels": [
+        "All-Purpose Flour Substrate"
+      ]
+    },
+    {
+      "name": "All-purpose flour & butter roux",
+      "slug": "all-purpose-flour-butter-roux",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "creamy-tomato-pasta.html"
+      ],
+      "ledgerLabels": [
+        "All-Purpose Flour & Butter Roux"
+      ],
+      "note": "Logged as one line item at $0.20; the ledger states no per-unit price."
+    },
+    {
+      "name": "Baking soda",
+      "slug": "baking-soda",
+      "unit": "g",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "homemade-hummus.html"
+      ],
+      "ledgerLabels": [
+        "Baking Soda (Alkaline Catalyst)"
+      ],
+      "note": "Logged as one line item at $0.01; the ledger states no per-unit price."
+    },
+    {
+      "name": "Beef chuck / stew meat",
+      "slug": "beef-chuck-stew-meat",
+      "unit": "g",
+      "unitCost": 0.014,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "beef-and-barley-stew.html"
+      ],
+      "ledgerLabels": [
+        "Beef Chuck / Stew Meat Assets"
+      ]
+    },
+    {
+      "name": "Black pepper",
+      "slug": "black-pepper",
+      "unit": "g",
+      "unitCost": 0.015,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "cacio-e-pepe-blueprint.html",
+        "carbonara-hard-cheese-guanciale.html",
+        "lemon-pepper-chicken.html"
+      ],
+      "ledgerLabels": [
+        "Whole Black Peppercorns",
+        "Coarsely Cracked Black Pepper"
+      ]
+    },
+    {
+      "name": "Bouillon & aromatics",
+      "slug": "bouillon-aromatics",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "beef-and-barley-stew.html",
+        "loaded-lentil-stew.html",
+        "one-pan-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Beef Bouillon Base & Aromatics",
+        "Vegetable Bouillon & Spices",
+        "Vegetable Bouillon Extract & Water"
+      ],
+      "note": "Logged as one line item per recipe ($0.12-$0.25); the ledgers state no per-unit price."
+    },
+    {
+      "name": "Canned crushed tomatoes",
+      "slug": "canned-crushed-tomatoes",
+      "unit": "g",
+      "unitCost": 0.0015,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "baked-ziti-efficiency.html",
+        "chili-con-carne-bean-ratio.html",
+        "creamy-tomato-pasta.html",
+        "one-pan-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Crushed Tomato Canvas (Canned)",
+        "Crushed Tomatoes (Canned)",
+        "Canned Crushed Tomato Base",
+        "Canned Crushed Tomatoes"
+      ]
+    },
+    {
+      "name": "Cornstarch",
+      "slug": "cornstarch",
+      "unit": "g",
+      "unitCost": 0.005,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "crispy-tofu.html"
+      ],
+      "ledgerLabels": [
+        "Cornstarch Coating Substrate"
+      ]
+    },
+    {
+      "name": "Crushed red pepper flakes",
+      "slug": "crushed-red-pepper-flakes",
+      "unit": "g",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "garlic-oil-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Crushed Red Pepper / Chili Flakes"
+      ],
+      "note": "Priced at bulk rates in the ledger ($0.05 for 3 g); no per-gram unit price is stated."
+    },
+    {
+      "name": "Dark soy sauce",
+      "slug": "dark-soy-sauce",
+      "unit": "ml",
+      "unitCost": 0.008,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "crispy-tofu.html"
+      ],
+      "ledgerLabels": [
+        "Dark Soy Sauce Base"
+      ]
+    },
+    {
+      "name": "Dried chickpeas",
+      "slug": "dried-chickpeas",
+      "unit": "g",
+      "unitCost": 0.002,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "homemade-hummus.html"
+      ],
+      "ledgerLabels": [
+        "Dried Chickpeas (Garbanzo)"
+      ]
+    },
+    {
+      "name": "Dry brown / green lentils",
+      "slug": "dry-brown-green-lentils",
+      "unit": "g",
+      "unitCost": 0.003,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "loaded-lentil-stew.html"
+      ],
+      "ledgerLabels": [
+        "Dry Brown/Green Lentils"
+      ]
+    },
+    {
+      "name": "Dry pasta",
+      "slug": "dry-pasta",
+      "unit": "g",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "baked-ziti-efficiency.html",
+        "cacio-e-pepe-blueprint.html",
+        "carbonara-hard-cheese-guanciale.html",
+        "creamy-tomato-pasta.html",
+        "garlic-oil-pasta.html",
+        "garlic-parmesan-noodles.html",
+        "one-pan-pasta.html"
+      ],
+      "ledgerLabels": [],
+      "note": "Three different unit costs are used across the audits; see the conflicts list.",
+      "conflicts": [
+        {
+          "unitCost": 0.0015,
+          "labels": [
+            "Dry Penne or Rigatoni Shapes",
+            "Dry Spaghetti Grains",
+            "Dry Long Linguine Grains"
+          ],
+          "recipes": [
+            "creamy-tomato-pasta.html",
+            "garlic-oil-pasta.html",
+            "one-pan-pasta.html"
+          ]
+        },
+        {
+          "unitCost": 0.0025,
+          "labels": [
+            "Dried Ziti or Penne Pasta"
+          ],
+          "recipes": [
+            "baked-ziti-efficiency.html"
+          ]
+        },
+        {
+          "unitCost": 0.003,
+          "labels": [
+            "Tonnarelli or Spaghetti No. 5",
+            "Rigatoni or Spaghetti No. 5",
+            "Long pasta (spaghetti or fettuccine)"
+          ],
+          "recipes": [
+            "cacio-e-pepe-blueprint.html",
+            "carbonara-hard-cheese-guanciale.html",
+            "garlic-parmesan-noodles.html"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Extra-firm tofu",
+      "slug": "extra-firm-tofu",
+      "unit": "g",
+      "unitCost": 0.004,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "crispy-tofu.html"
+      ],
+      "ledgerLabels": [
+        "Extra-Firm Block Tofu"
+      ]
+    },
+    {
+      "name": "Fresh garlic",
+      "slug": "fresh-garlic",
+      "unit": "g",
+      "unitCost": 0.006,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "garlic-oil-pasta.html",
+        "garlic-parmesan-noodles.html"
+      ],
+      "ledgerLabels": [
+        "Fresh Garlic Bulbs (Slipped)",
+        "Fresh garlic"
+      ]
+    },
+    {
+      "name": "Fresh garlic & olive oil drizzle",
+      "slug": "fresh-garlic-olive-oil-drizzle",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "homemade-hummus.html"
+      ],
+      "ledgerLabels": [
+        "Fresh Garlic & Olive Oil Drizzle"
+      ],
+      "note": "Logged as one line item at $0.28; the ledger states no per-unit price."
+    },
+    {
+      "name": "Fresh lemon juice (1 large lemon)",
+      "slug": "fresh-lemon-juice-1-large-lemon",
+      "unit": "each",
+      "unitCost": 0.45,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "homemade-hummus.html"
+      ],
+      "ledgerLabels": [
+        "Fresh Lemon Juice"
+      ]
+    },
+    {
+      "name": "Fresh lemons",
+      "slug": "fresh-lemons",
+      "unit": "each",
+      "unitCost": 0.4,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "lemon-pepper-chicken.html"
+      ],
+      "ledgerLabels": [
+        "Fresh Lemons (Zest & Juice)"
+      ]
+    },
+    {
+      "name": "Fresh parsley",
+      "slug": "fresh-parsley",
+      "unit": "g",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "garlic-oil-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Fresh Parsley / Pantry Herb Stock"
+      ],
+      "note": "Logged as one line item at $0.10; the ledger states no per-unit price."
+    },
+    {
+      "name": "Garlic & vegetable cooking oil",
+      "slug": "garlic-vegetable-cooking-oil",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "baked-ziti-efficiency.html"
+      ],
+      "ledgerLabels": [
+        "Garlic & Vegetable Cooking Oil"
+      ],
+      "note": "Logged as one line item at $0.15; the ledger states no per-unit price."
+    },
+    {
+      "name": "Garlic powder & sea salt",
+      "slug": "garlic-powder-sea-salt",
+      "unit": "g",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "lemon-pepper-chicken.html"
+      ],
+      "ledgerLabels": [
+        "Garlic Powder & Sea Salt"
+      ],
+      "note": "Logged as one line item at $0.10; the ledger states no per-unit price."
+    },
+    {
+      "name": "Garlic, oregano & cooking oil",
+      "slug": "garlic-oregano-cooking-oil",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "one-pan-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Garlic, Oregano, Cooking Lipid"
+      ],
+      "note": "Logged as one line item at $0.15; the ledger states no per-unit price."
+    },
+    {
+      "name": "Granulated sugar / rice vinegar",
+      "slug": "granulated-sugar-rice-vinegar",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "crispy-tofu.html"
+      ],
+      "ledgerLabels": [
+        "Granulated Sugar / Rice Vinegar"
+      ],
+      "note": "Logged as one line item at $0.12; the ledger states no per-unit price."
+    },
+    {
+      "name": "Grated Parmesan",
+      "slug": "grated-parmesan",
+      "unit": "g",
+      "unitCost": 0.018,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "garlic-parmesan-noodles.html"
+      ],
+      "ledgerLabels": [
+        "Grated Parmesan"
+      ]
+    },
+    {
+      "name": "Guanciale or pancetta",
+      "slug": "guanciale-or-pancetta",
+      "unit": "g",
+      "unitCost": 0.028,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "carbonara-hard-cheese-guanciale.html"
+      ],
+      "ledgerLabels": [
+        "Guanciale or Pancetta Asset"
+      ]
+    },
+    {
+      "name": "Kosher salt & water",
+      "slug": "kosher-salt-water",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "cacio-e-pepe-blueprint.html"
+      ],
+      "ledgerLabels": [
+        "Kosher Salt & Water asset"
+      ],
+      "note": "Logged as one line item at $0.02; the ledger states no per-unit price."
+    },
+    {
+      "name": "Lean ground beef (80/20)",
+      "slug": "lean-ground-beef-80-20",
+      "unit": "g",
+      "unitCost": 0.011,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "chili-con-carne-bean-ratio.html"
+      ],
+      "ledgerLabels": [
+        "Lean Ground Beef (80/20)"
+      ]
+    },
+    {
+      "name": "Low-moisture mozzarella",
+      "slug": "low-moisture-mozzarella",
+      "unit": "g",
+      "unitCost": 0.0095,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "baked-ziti-efficiency.html"
+      ],
+      "ledgerLabels": [
+        "Low-Moisture Block Mozzarella (Shredded)"
+      ]
+    },
+    {
+      "name": "Mirepoix base (onion, carrot, celery)",
+      "slug": "mirepoix-base-onion-carrot-celery",
+      "unit": "g",
+      "unitCost": 0.002,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "beef-and-barley-stew.html",
+        "loaded-lentil-stew.html"
+      ],
+      "ledgerLabels": [
+        "Mirepoix Base (Onions, Carrots, Celery)",
+        "Aromatic Base (Onions, Carrots, Celery)"
+      ]
+    },
+    {
+      "name": "Olive or neutral cooking oil",
+      "slug": "olive-or-neutral-cooking-oil",
+      "unit": "ml",
+      "unitCost": 0.008,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "garlic-oil-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Pure Olive/Neutral Oil Lipid Matrix"
+      ]
+    },
+    {
+      "name": "Pearled barley",
+      "slug": "pearled-barley",
+      "unit": "g",
+      "unitCost": 0.002,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "beef-and-barley-stew.html"
+      ],
+      "ledgerLabels": [
+        "Pearled Barley (Dry Grain Asset)"
+      ]
+    },
+    {
+      "name": "Pecorino Romano",
+      "slug": "pecorino-romano",
+      "unit": "g",
+      "unitCost": 0.021,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "cacio-e-pepe-blueprint.html"
+      ],
+      "ledgerLabels": [
+        "Pecorino Romano (Finely Grated)"
+      ]
+    },
+    {
+      "name": "Pecorino Romano / Parmesan blend",
+      "slug": "pecorino-romano-parmesan-blend",
+      "unit": "g",
+      "unitCost": 0.02,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "carbonara-hard-cheese-guanciale.html"
+      ],
+      "ledgerLabels": [
+        "Pecorino Romano / Parmesan Mix"
+      ],
+      "note": "A two-cheese blend, so it is tracked separately from pure Pecorino."
+    },
+    {
+      "name": "Red kidney beans (canned, drained)",
+      "slug": "red-kidney-beans-canned-drained",
+      "unit": "g",
+      "unitCost": 0.0016,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "chili-con-carne-bean-ratio.html"
+      ],
+      "ledgerLabels": [
+        "Red Kidney Beans (Canned/Drained)"
+      ]
+    },
+    {
+      "name": "Russet potato",
+      "slug": "russet-potato",
+      "unit": "g",
+      "unitCost": 0.0016,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "loaded-lentil-stew.html"
+      ],
+      "ledgerLabels": [
+        "Russet Potato (Starch Binder)"
+      ]
+    },
+    {
+      "name": "Skin-on, bone-in chicken thighs",
+      "slug": "skin-on-bone-in-chicken-thighs",
+      "unit": "g",
+      "unitCost": 0.005,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "lemon-pepper-chicken.html"
+      ],
+      "ledgerLabels": [
+        "Skin-On, Bone-In Chicken Thighs"
+      ]
+    },
+    {
+      "name": "Spice mix (chili, cumin, cocoa)",
+      "slug": "spice-mix-chili-cumin-cocoa",
+      "unit": "g",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "chili-con-carne-bean-ratio.html"
+      ],
+      "ledgerLabels": [
+        "Spice Substrate Matrix (Chili, Cumin, Cocoa)"
+      ],
+      "note": "Priced at bulk rates in the ledger ($0.35 for 25 g); no per-gram unit price is stated."
+    },
+    {
+      "name": "Tahini",
+      "slug": "tahini",
+      "unit": "g",
+      "unitCost": 0.014,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "homemade-hummus.html"
+      ],
+      "ledgerLabels": [
+        "Tahini (Sesame Paste Base)"
+      ]
+    },
+    {
+      "name": "Toasted sesame oil",
+      "slug": "toasted-sesame-oil",
+      "unit": "ml",
+      "unitCost": 0.024,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "crispy-tofu.html"
+      ],
+      "ledgerLabels": [
+        "Toasted Sesame Oil Drizzle"
+      ]
+    },
+    {
+      "name": "Tomato paste",
+      "slug": "tomato-paste",
+      "unit": "g",
+      "unitCost": 0.011,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "loaded-lentil-stew.html"
+      ],
+      "ledgerLabels": [
+        "Tomato Paste Concentrate"
+      ]
+    },
+    {
+      "name": "Tomato paste & soy sauce",
+      "slug": "tomato-paste-soy-sauce",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "beef-and-barley-stew.html"
+      ],
+      "ledgerLabels": [
+        "Tomato Paste Concentrate & Soy Sauce"
+      ],
+      "note": "Logged as one line item at $0.45; the ledger states no per-unit price."
+    },
+    {
+      "name": "Unsalted butter + vegetable oil",
+      "slug": "unsalted-butter-vegetable-oil",
+      "unit": "each",
+      "unitCost": 0.008,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "garlic-parmesan-noodles.html"
+      ],
+      "ledgerLabels": [
+        "Unsalted butter + vegetable oil"
+      ],
+      "note": "The ledger prices the 30 g butter + 15 ml oil line at $0.008 per unit, so the unit is the combined portion."
+    },
+    {
+      "name": "Whole milk",
+      "slug": "whole-milk",
+      "unit": "ml",
+      "unitCost": 0.0012,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "creamy-tomato-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Whole Milk Liquefaction Asset"
+      ]
+    },
+    {
+      "name": "Yellow onion",
+      "slug": "yellow-onion",
+      "unit": "g",
+      "unitCost": 0.0014,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "creamy-tomato-pasta.html",
+        "one-pan-pasta.html"
+      ],
+      "ledgerLabels": [
+        "Yellow Onion & Allium Base",
+        "Yellow Onion (Thinly Sliced)"
+      ]
+    },
+    {
+      "name": "Yellow onion & dried herbs",
+      "slug": "yellow-onion-dried-herbs",
+      "unit": "each",
+      "unitCost": null,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "baked-ziti-efficiency.html"
+      ],
+      "ledgerLabels": [
+        "Yellow Onion & Dried Herbs"
+      ],
+      "note": "Logged as one line item at $0.35; the ledger states no per-unit price."
+    },
+    {
+      "name": "Yellow onion & fresh garlic",
+      "slug": "yellow-onion-fresh-garlic",
+      "unit": "each",
+      "unitCost": 0.003,
+      "checked": "TODO",
+      "store": "TODO",
+      "history": [],
+      "recipes": [
+        "chili-con-carne-bean-ratio.html"
+      ],
+      "ledgerLabels": [
+        "Yellow Onion & Fresh Garlic"
+      ],
+      "note": "The ledger prices the 150 g onion + 15 g garlic line at $0.003 per unit, so the unit is the combined portion."
+    }
+  ]
+}

@@ -36,20 +36,22 @@ def history_dates(root_path, copy_path=None):
 def recipe_dates(slug):
     return history_dates(slug + ".html", "recipes/" + slug + ".html")
 
-SOCIAL = [
-    ("Facebook", "https://www.facebook.com/AmazeCentral1",
-     "Follow SaverBites on Facebook",
-     '<path d="M14 8h2V5h-2c-2 0-3 1-3 3v2H9v3h2v6h3v-6h2.2l.4-3H14V8.2c0-.2.1-.2.4-.2z"/>'),
-    ("Pinterest", "https://www.pinterest.com/FashionTrendsforward/",
-     "Follow SaverBites on Pinterest",
-     '<path d="M12 3a9 9 0 0 0-3.3 17.4c-.1-.7-.2-1.8 0-2.6l1.2-4.9s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.6 2.1-.9 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.2-1.9 3.2-4.6 0-2.4-1.7-4.1-4.2-4.1-2.8 0-4.5 2.1-4.5 4.3 0 .8.3 1.7.7 2.2 0 .2 0 .3-.1.5l-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4C5.7 7 8.1 4 12.3 4c3.4 0 5.9 2.4 5.9 5.6 0 3.4-2.1 6.1-5.1 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.9-.8 1.9-1.2 2.6A9 9 0 1 0 12 3z"/>'),
-    ("Instagram", "https://www.instagram.com/amazing_top_deals/",
-     "Follow SaverBites on Instagram",
-     '<path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>'),
-]
+# The footer used to link three accounts that are not SaverBites' own
+# (facebook.com/AmazeCentral1, pinterest.com/FashionTrendsforward,
+# instagram.com/amazing_top_deals). They were removed until the real accounts
+# exist; put them back here, in one place, when they do.
+#
+# TODO: add real SaverBites social accounts (Facebook, Pinterest, Instagram)
+#       to SOCIAL once they are provided, e.g.
+#       ("Facebook", "https://www.facebook.com/<handle>",
+#        "Follow SaverBites on Facebook", '<path d="..."/>'),
+SOCIAL = []
 
 
 def social_block(indent="        "):
+    """Empty until SaverBites owns social accounts; see SOCIAL above."""
+    if not SOCIAL:
+        return indent + "<!-- TODO: real SaverBites social links go here -->\n"
     items = []
     for name, href, aria, path in SOCIAL:
         items.append(
@@ -410,7 +412,6 @@ def recipe_page(recipe):
         </div>
 %(social)s    </footer>
 
-    <script src="../js/saverbites-i18n.js" defer></script>
 </body>
 </html>
 """, {
@@ -556,7 +557,6 @@ def post_page(post):
         </div>
 %(social)s    </footer>
 
-    <script src="js/saverbites-i18n.js" defer></script>
 </body>
 </html>
 """, {
@@ -611,15 +611,6 @@ def add_footer_social(text):
     if "</footer>" not in text:
         return text
     return text.replace("</footer>", social_block() + "    </footer>", 1)
-
-
-def add_i18n_script(text, prefix):
-    if "saverbites-i18n.js" in text:
-        return text
-    tag = '    <script src="%sjs/saverbites-i18n.js" defer></script>\n' % prefix
-    if "</body>" in text:
-        return text.replace("</body>", tag + "</body>", 1)
-    return text
 
 
 def html_files():
@@ -681,7 +672,6 @@ def main():
         original = text
         text = add_footer_social(text)
         prefix = "../" if os.path.basename(os.path.dirname(path)) == "recipes" else "./"
-        text = add_i18n_script(text, prefix)
         if text != original:
             write(path, text)
             touched += 1

@@ -483,7 +483,6 @@ def render():
 
                     <a class="nav-link nav-blog" href="blog.html">Blog</a>
                     <a class="nav-link nav-guide active" href="guide.html">%s</a>
-                    <div class="sb-lang-mount" id="sb-lang-mount"></div>
                     <a class="nav-link nav-contact" href="contact.html">Contact</a>
                 </div>
             </nav>
@@ -497,8 +496,7 @@ def render():
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
             <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Privacy Policy</a> |
-            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Terms</a> |
-            <a href="sitemap.xml" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Site Map</a>
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Terms</a>
         </div>
     </footer>"""
 
@@ -557,7 +555,6 @@ def render():
 
 %(footer)s
 
-    <script src="js/saverbites-i18n.js" defer></script>
     <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

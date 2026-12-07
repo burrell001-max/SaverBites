@@ -3,7 +3,7 @@
 
 Each translated page is real static HTML served from /<lang>/... instead of
 English HTML translated at runtime by JavaScript. The script also writes
-hreflang/canonical alternates on every page and rebuilds the sitemap with
+canonical links on every page and rebuilds the sitemap with
 per-language alternates.
 
 Run from anywhere:  python tools/prerender.py
@@ -351,20 +351,6 @@ def process_ld(dicts, lang, html):
     return pattern.sub(replace, html)
 
 
-def alternates_block(rel_path, indent, newline):
-    lines = []
-    for code, _, _ in LANGS:
-        lines.append(
-            '%s<link rel="alternate" hreflang="%s" href="%s">'
-            % (indent, code, site_url(rel_path, code))
-        )
-    lines.append(
-        '%s<link rel="alternate" hreflang="x-default" href="%s">'
-        % (indent, site_url(rel_path))
-    )
-    return newline.join(lines) + newline
-
-
 def set_head(html, rel_path, lang):
     newline = "\r\n" if "\r\n" in html else "\n"
     # a duplicated /recipes/ page advertises its root page instead of itself
@@ -387,12 +373,11 @@ def set_head(html, rel_path, lang):
 
     html = OG_URL_RE.sub(og_replace, html, count=1)
 
-    # older builds inserted one block per run: drop them all before adding one
+    # translations are parked, so no hreflang block is written; strip any that
+    # an older build left in the page
     html = re.sub(
         r"[ \t]*<link\b[^>]*\brel=\"alternate\"[^>]*>\r?\n?", "", html, flags=re.I
     )
-    block = alternates_block(rel_path, "    ", newline)
-    html = html.replace("</head>", block + "</head>", 1)
     return html
 
 
@@ -479,8 +464,7 @@ def rebuild_sitemap(pages):
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     # a page that moved to its canonical URL keeps the sitemap age of the copy
     previous_path = {}
@@ -504,14 +488,6 @@ def rebuild_sitemap(pages):
         lines.append("    <loc>%s</loc>" % url)
         lines.append("    <lastmod>%s</lastmod>" % lastmod)
         lines.append("    <priority>%s</priority>" % priority)
-        for code, _, _ in LANGS:
-            lines.append(
-                '    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
-                % (code, site_url(rel_path, code))
-            )
-        lines.append(
-            '    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url
-        )
         lines.append("  </url>")
     lines.append("</urlset>")
     write(path, "\n".join(lines) + "\n")

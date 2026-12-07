@@ -13,7 +13,7 @@ the Recipes menu and the language switcher; the Tools dropdown, which only held
 site pages, is removed. Contact keeps its own primary link.
 
 Footer: every page gets the same link row -- About, Blog, Contact, Privacy
-Policy, Terms, Site Map -- reusing the styling the footer already uses. Pages
+Policy, Terms, Price Tracker -- reusing the styling the footer already uses. Pages
 built from the recipe template had no link row at all, so they gain one.
 
 Only English sources are touched; tools/prerender.py translates the rows for the
@@ -32,7 +32,7 @@ FOOTER_LINKS = [
     ("contact.html", "Contact"),
     ("privacy.html", "Privacy Policy"),
     ("terms.html", "Terms"),
-    ("sitemap.xml", "Site Map"),
+    ("pricetracker.html", "Price Tracker"),
 ]
 
 ROW_START = '<div style="margin-top: 15px; font-size: 0.9rem;">'
@@ -112,6 +112,7 @@ def update_header(text, prefix, active):
 
     blog_active = " active" if active == "blog.html" else ""
     guide_active = " active" if active == "guide.html" else ""
+    track_active = " active" if active == "pricetracker.html" else ""
     contact_active = " active" if active == "contact.html" else ""
 
     new_inner = (
@@ -121,7 +122,8 @@ def update_header(text, prefix, active):
           % (blog_active, prefix)
         + '                    <a class="nav-link nav-guide%s" href="%sguide.html">Guide</a>\n'
           % (guide_active, prefix)
-        + '                    <div class="sb-lang-mount" id="sb-lang-mount"></div>\n'
+        + '                    <a class="nav-link nav-price%s" href="%spricetracker.html">Price Tracker</a>\n'
+          % (track_active, prefix)
         + '                    <a class="nav-link nav-contact%s" href="%scontact.html">Contact</a>\n'
           % (contact_active, prefix)
         + "                </div>"
