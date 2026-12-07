@@ -78,15 +78,34 @@
     return item.checked + '<span class="pt-note">' + store + "</span>" + seen;
   }
 
-  function recipeLinks(item) {
+  function pageLabel(slug) {
+    return slug.replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, function (c) {
+      return c.toUpperCase();
+    });
+  }
+
+  function pageHref(slug) {
     var langPrefix = pageLang === "en" ? "" : pageLang + "/";
+    return new URL(langPrefix + slug, root).href;
+  }
+
+  function recipeLinks(item) {
     var links = item.recipes.map(function (slug) {
-      var label = slug.replace(/\.html$/, "").replace(/-/g, " ").replace(/\b\w/g, function (c) {
-        return c.toUpperCase();
-      });
-      return '<a href="' + new URL(langPrefix + slug, root).href + '">' + label + "</a>";
+      return '<a href="' + pageHref(slug) + '">' + pageLabel(slug) + "</a>";
     });
     return links.join(", ") + ' <span>(' + item.recipes.length + ")</span>";
+  }
+
+  /* Where the figure was read from: the ledger row label and the recipe page
+     whose ledger prints it, so a reader can open the audit and check it. */
+  function provenanceNote(item) {
+    var pairs = item.provenance || [];
+    if (!pairs.length) return "";
+    var parts = pairs.map(function (pair) {
+      return "“" + pair.label + "” on <a href=\"" + pageHref(pair.page) +
+        "\" style=\"color: inherit; text-decoration: underline;\">" + pageLabel(pair.page) + "</a>";
+    });
+    return '<span class="pt-note pt-source">ledger: ' + parts.join(" · ") + "</span>";
   }
 
   function trendOf(item) {
@@ -176,7 +195,7 @@
       return '<tr>' +
         '<td><span class="pt-name">' + item.name + "</span>" +
         (item.note ? '<span class="pt-note">' + item.note + "</span>" : "") + "</td>" +
-        "<td>" + unitCostCell(item) + "</td>" +
+        "<td>" + unitCostCell(item) + provenanceNote(item) + "</td>" +
         "<td>" + perCommonUnit(item) + "</td>" +
         "<td>" + checkedCell(item) + "</td>" +
         '<td class="pt-recipes">' + recipeLinks(item) + "</td>" +

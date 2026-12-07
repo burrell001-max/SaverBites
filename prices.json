@@ -21,6 +21,12 @@
       ],
       "ledgerLabels": [
         "All-Purpose Flour Substrate"
+      ],
+      "provenance": [
+        {
+          "label": "All-Purpose Flour Substrate",
+          "page": "lemon-pepper-chicken.html"
+        }
       ]
     },
     {
@@ -42,6 +48,12 @@
       ],
       "ledgerLabels": [
         "All-Purpose Flour & Butter Roux"
+      ],
+      "provenance": [
+        {
+          "label": "All-Purpose Flour & Butter Roux",
+          "page": "creamy-tomato-pasta.html"
+        }
       ],
       "note": "Derived: the creamy-tomato row prices 15 g flour + 15 g butter at $0.20, so this is the cost of one gram of the combined roux (flour and butter together), not of plain flour (all-purpose flour alone is listed separately at $0.001/g); the per-lb column is per pound of that same mixture. $0.20 ÷ 30 g = $0.006667/g.",
       "derived": {
@@ -71,6 +83,12 @@
       "ledgerLabels": [
         "Baking Soda (Alkaline Catalyst)"
       ],
+      "provenance": [
+        {
+          "label": "Baking Soda (Alkaline Catalyst)",
+          "page": "homemade-hummus.html"
+        }
+      ],
       "note": "Derived: the homemade-hummus row prices 5 g at $0.01; $0.01 ÷ 5 g = $0.002/g.",
       "derived": {
         "page": "homemade-hummus.html",
@@ -98,6 +116,12 @@
       ],
       "ledgerLabels": [
         "Beef Chuck / Stew Meat Assets"
+      ],
+      "provenance": [
+        {
+          "label": "Beef Chuck / Stew Meat Assets",
+          "page": "beef-and-barley-stew.html"
+        }
       ]
     },
     {
@@ -122,6 +146,20 @@
       "ledgerLabels": [
         "Whole Black Peppercorns",
         "Coarsely Cracked Black Pepper"
+      ],
+      "provenance": [
+        {
+          "label": "Whole Black Peppercorns",
+          "page": "cacio-e-pepe-blueprint.html"
+        },
+        {
+          "label": "Coarsely Cracked Black Pepper",
+          "page": "carbonara-hard-cheese-guanciale.html"
+        },
+        {
+          "label": "Coarsely Cracked Black Pepper",
+          "page": "lemon-pepper-chicken.html"
+        }
       ]
     },
     {
@@ -141,6 +179,20 @@
         "Beef Bouillon Base & Aromatics",
         "Vegetable Bouillon & Spices",
         "Vegetable Bouillon Extract & Water"
+      ],
+      "provenance": [
+        {
+          "label": "Beef Bouillon Base & Aromatics",
+          "page": "beef-and-barley-stew.html"
+        },
+        {
+          "label": "Vegetable Bouillon & Spices",
+          "page": "loaded-lentil-stew.html"
+        },
+        {
+          "label": "Vegetable Bouillon Extract & Water",
+          "page": "one-pan-pasta.html"
+        }
       ],
       "note": "Logged as one line item per recipe ($0.12-$0.25); the ledgers state no per-unit price."
     },
@@ -169,6 +221,24 @@
         "Crushed Tomatoes (Canned)",
         "Canned Crushed Tomato Base",
         "Canned Crushed Tomatoes"
+      ],
+      "provenance": [
+        {
+          "label": "Crushed Tomato Canvas (Canned)",
+          "page": "baked-ziti-efficiency.html"
+        },
+        {
+          "label": "Crushed Tomatoes (Canned)",
+          "page": "chili-con-carne-bean-ratio.html"
+        },
+        {
+          "label": "Canned Crushed Tomato Base",
+          "page": "creamy-tomato-pasta.html"
+        },
+        {
+          "label": "Canned Crushed Tomatoes",
+          "page": "one-pan-pasta.html"
+        }
       ]
     },
     {
@@ -190,6 +260,12 @@
       ],
       "ledgerLabels": [
         "Cornstarch Coating Substrate"
+      ],
+      "provenance": [
+        {
+          "label": "Cornstarch Coating Substrate",
+          "page": "crispy-tofu.html"
+        }
       ]
     },
     {
@@ -211,6 +287,12 @@
       ],
       "ledgerLabels": [
         "Crushed Red Pepper / Chili Flakes"
+      ],
+      "provenance": [
+        {
+          "label": "Crushed Red Pepper / Chili Flakes",
+          "page": "garlic-oil-pasta.html"
+        }
       ],
       "note": "Derived: the garlic-oil row prices 3 g at $0.05; $0.05 ÷ 3 g = $0.016667/g.",
       "derived": {
@@ -239,6 +321,12 @@
       ],
       "ledgerLabels": [
         "Dark Soy Sauce Base"
+      ],
+      "provenance": [
+        {
+          "label": "Dark Soy Sauce Base",
+          "page": "crispy-tofu.html"
+        }
       ]
     },
     {
@@ -260,6 +348,12 @@
       ],
       "ledgerLabels": [
         "Dried Chickpeas (Garbanzo)"
+      ],
+      "provenance": [
+        {
+          "label": "Dried Chickpeas (Garbanzo)",
+          "page": "homemade-hummus.html"
+        }
       ]
     },
     {
@@ -281,6 +375,12 @@
       ],
       "ledgerLabels": [
         "Dry Brown/Green Lentils"
+      ],
+      "provenance": [
+        {
+          "label": "Dry Brown/Green Lentils",
+          "page": "loaded-lentil-stew.html"
+        }
       ]
     },
     {
@@ -301,6 +401,36 @@
         "one-pan-pasta.html"
       ],
       "ledgerLabels": [],
+      "provenance": [
+        {
+          "label": "Dry Penne or Rigatoni Shapes",
+          "page": "creamy-tomato-pasta.html"
+        },
+        {
+          "label": "Dry Spaghetti Grains",
+          "page": "garlic-oil-pasta.html"
+        },
+        {
+          "label": "Dry Long Linguine Grains",
+          "page": "one-pan-pasta.html"
+        },
+        {
+          "label": "Dried Ziti or Penne Pasta",
+          "page": "baked-ziti-efficiency.html"
+        },
+        {
+          "label": "Tonnarelli or Spaghetti No. 5",
+          "page": "cacio-e-pepe-blueprint.html"
+        },
+        {
+          "label": "Rigatoni or Spaghetti No. 5",
+          "page": "carbonara-hard-cheese-guanciale.html"
+        },
+        {
+          "label": "Long pasta (spaghetti or fettuccine)",
+          "page": "garlic-parmesan-noodles.html"
+        }
+      ],
       "note": "Three different unit costs are used across the audits; see the conflicts list.",
       "conflicts": [
         {
@@ -359,6 +489,12 @@
       ],
       "ledgerLabels": [
         "Extra-Firm Block Tofu"
+      ],
+      "provenance": [
+        {
+          "label": "Extra-Firm Block Tofu",
+          "page": "crispy-tofu.html"
+        }
       ]
     },
     {
@@ -382,6 +518,16 @@
       "ledgerLabels": [
         "Fresh Garlic Bulbs (Slipped)",
         "Fresh garlic"
+      ],
+      "provenance": [
+        {
+          "label": "Fresh Garlic Bulbs (Slipped)",
+          "page": "garlic-oil-pasta.html"
+        },
+        {
+          "label": "Fresh garlic",
+          "page": "garlic-parmesan-noodles.html"
+        }
       ]
     },
     {
@@ -397,6 +543,12 @@
       ],
       "ledgerLabels": [
         "Fresh Garlic & Olive Oil Drizzle"
+      ],
+      "provenance": [
+        {
+          "label": "Fresh Garlic & Olive Oil Drizzle",
+          "page": "homemade-hummus.html"
+        }
       ],
       "note": "Logged as one line item at $0.28; the ledger states no per-unit price."
     },
@@ -419,6 +571,12 @@
       ],
       "ledgerLabels": [
         "Fresh Lemon Juice"
+      ],
+      "provenance": [
+        {
+          "label": "Fresh Lemon Juice",
+          "page": "homemade-hummus.html"
+        }
       ]
     },
     {
@@ -440,6 +598,12 @@
       ],
       "ledgerLabels": [
         "Fresh Lemons (Zest & Juice)"
+      ],
+      "provenance": [
+        {
+          "label": "Fresh Lemons (Zest & Juice)",
+          "page": "lemon-pepper-chicken.html"
+        }
       ]
     },
     {
@@ -461,6 +625,12 @@
       ],
       "ledgerLabels": [
         "Fresh Parsley / Pantry Herb Stock"
+      ],
+      "provenance": [
+        {
+          "label": "Fresh Parsley / Pantry Herb Stock",
+          "page": "garlic-oil-pasta.html"
+        }
       ],
       "note": "Derived: the garlic-oil row prices 10 g at $0.10; $0.10 ÷ 10 g = $0.01/g.",
       "derived": {
@@ -484,6 +654,12 @@
       "ledgerLabels": [
         "Garlic & Vegetable Cooking Oil"
       ],
+      "provenance": [
+        {
+          "label": "Garlic & Vegetable Cooking Oil",
+          "page": "baked-ziti-efficiency.html"
+        }
+      ],
       "note": "Logged as one line item at $0.15; the ledger states no per-unit price."
     },
     {
@@ -505,6 +681,12 @@
       ],
       "ledgerLabels": [
         "Garlic Powder & Sea Salt"
+      ],
+      "provenance": [
+        {
+          "label": "Garlic Powder & Sea Salt",
+          "page": "lemon-pepper-chicken.html"
+        }
       ],
       "note": "Derived: the lemon-pepper row prices 10 g at $0.10; $0.10 ÷ 10 g = $0.01/g.",
       "derived": {
@@ -528,6 +710,12 @@
       "ledgerLabels": [
         "Garlic, Oregano, Cooking Lipid"
       ],
+      "provenance": [
+        {
+          "label": "Garlic, Oregano, Cooking Lipid",
+          "page": "one-pan-pasta.html"
+        }
+      ],
       "note": "Logged as one line item at $0.15; the ledger states no per-unit price."
     },
     {
@@ -543,6 +731,12 @@
       ],
       "ledgerLabels": [
         "Granulated Sugar / Rice Vinegar"
+      ],
+      "provenance": [
+        {
+          "label": "Granulated Sugar / Rice Vinegar",
+          "page": "crispy-tofu.html"
+        }
       ],
       "note": "Logged as one line item at $0.12; the ledger states no per-unit price."
     },
@@ -565,6 +759,12 @@
       ],
       "ledgerLabels": [
         "Grated Parmesan"
+      ],
+      "provenance": [
+        {
+          "label": "Grated Parmesan",
+          "page": "garlic-parmesan-noodles.html"
+        }
       ]
     },
     {
@@ -586,6 +786,12 @@
       ],
       "ledgerLabels": [
         "Guanciale or Pancetta Asset"
+      ],
+      "provenance": [
+        {
+          "label": "Guanciale or Pancetta Asset",
+          "page": "carbonara-hard-cheese-guanciale.html"
+        }
       ]
     },
     {
@@ -601,6 +807,12 @@
       ],
       "ledgerLabels": [
         "Kosher Salt & Water asset"
+      ],
+      "provenance": [
+        {
+          "label": "Kosher Salt & Water asset",
+          "page": "cacio-e-pepe-blueprint.html"
+        }
       ],
       "note": "Logged as one line item at $0.02; the ledger states no per-unit price."
     },
@@ -623,6 +835,12 @@
       ],
       "ledgerLabels": [
         "Lean Ground Beef (80/20)"
+      ],
+      "provenance": [
+        {
+          "label": "Lean Ground Beef (80/20)",
+          "page": "chili-con-carne-bean-ratio.html"
+        }
       ]
     },
     {
@@ -644,6 +862,12 @@
       ],
       "ledgerLabels": [
         "Low-Moisture Block Mozzarella (Shredded)"
+      ],
+      "provenance": [
+        {
+          "label": "Low-Moisture Block Mozzarella (Shredded)",
+          "page": "baked-ziti-efficiency.html"
+        }
       ]
     },
     {
@@ -667,6 +891,16 @@
       "ledgerLabels": [
         "Mirepoix Base (Onions, Carrots, Celery)",
         "Aromatic Base (Onions, Carrots, Celery)"
+      ],
+      "provenance": [
+        {
+          "label": "Mirepoix Base (Onions, Carrots, Celery)",
+          "page": "beef-and-barley-stew.html"
+        },
+        {
+          "label": "Aromatic Base (Onions, Carrots, Celery)",
+          "page": "loaded-lentil-stew.html"
+        }
       ]
     },
     {
@@ -688,6 +922,12 @@
       ],
       "ledgerLabels": [
         "Pure Olive/Neutral Oil Lipid Matrix"
+      ],
+      "provenance": [
+        {
+          "label": "Pure Olive/Neutral Oil Lipid Matrix",
+          "page": "garlic-oil-pasta.html"
+        }
       ]
     },
     {
@@ -709,6 +949,12 @@
       ],
       "ledgerLabels": [
         "Pearled Barley (Dry Grain Asset)"
+      ],
+      "provenance": [
+        {
+          "label": "Pearled Barley (Dry Grain Asset)",
+          "page": "beef-and-barley-stew.html"
+        }
       ]
     },
     {
@@ -730,6 +976,12 @@
       ],
       "ledgerLabels": [
         "Pecorino Romano (Finely Grated)"
+      ],
+      "provenance": [
+        {
+          "label": "Pecorino Romano (Finely Grated)",
+          "page": "cacio-e-pepe-blueprint.html"
+        }
       ]
     },
     {
@@ -752,6 +1004,12 @@
       "ledgerLabels": [
         "Pecorino Romano / Parmesan Mix"
       ],
+      "provenance": [
+        {
+          "label": "Pecorino Romano / Parmesan Mix",
+          "page": "carbonara-hard-cheese-guanciale.html"
+        }
+      ],
       "note": "A two-cheese blend, so it is tracked separately from pure Pecorino."
     },
     {
@@ -773,6 +1031,12 @@
       ],
       "ledgerLabels": [
         "Red Kidney Beans (Canned/Drained)"
+      ],
+      "provenance": [
+        {
+          "label": "Red Kidney Beans (Canned/Drained)",
+          "page": "chili-con-carne-bean-ratio.html"
+        }
       ]
     },
     {
@@ -794,6 +1058,12 @@
       ],
       "ledgerLabels": [
         "Russet Potato (Starch Binder)"
+      ],
+      "provenance": [
+        {
+          "label": "Russet Potato (Starch Binder)",
+          "page": "loaded-lentil-stew.html"
+        }
       ]
     },
     {
@@ -815,6 +1085,12 @@
       ],
       "ledgerLabels": [
         "Skin-On, Bone-In Chicken Thighs"
+      ],
+      "provenance": [
+        {
+          "label": "Skin-On, Bone-In Chicken Thighs",
+          "page": "lemon-pepper-chicken.html"
+        }
       ]
     },
     {
@@ -836,6 +1112,12 @@
       ],
       "ledgerLabels": [
         "Spice Substrate Matrix (Chili, Cumin, Cocoa)"
+      ],
+      "provenance": [
+        {
+          "label": "Spice Substrate Matrix (Chili, Cumin, Cocoa)",
+          "page": "chili-con-carne-bean-ratio.html"
+        }
       ],
       "note": "Derived: the chili row prices 25 g at $0.35; $0.35 ÷ 25 g = $0.014/g.",
       "derived": {
@@ -864,6 +1146,12 @@
       ],
       "ledgerLabels": [
         "Tahini (Sesame Paste Base)"
+      ],
+      "provenance": [
+        {
+          "label": "Tahini (Sesame Paste Base)",
+          "page": "homemade-hummus.html"
+        }
       ]
     },
     {
@@ -885,6 +1173,12 @@
       ],
       "ledgerLabels": [
         "Toasted Sesame Oil Drizzle"
+      ],
+      "provenance": [
+        {
+          "label": "Toasted Sesame Oil Drizzle",
+          "page": "crispy-tofu.html"
+        }
       ]
     },
     {
@@ -906,6 +1200,12 @@
       ],
       "ledgerLabels": [
         "Tomato Paste Concentrate"
+      ],
+      "provenance": [
+        {
+          "label": "Tomato Paste Concentrate",
+          "page": "loaded-lentil-stew.html"
+        }
       ]
     },
     {
@@ -921,6 +1221,12 @@
       ],
       "ledgerLabels": [
         "Tomato Paste Concentrate & Soy Sauce"
+      ],
+      "provenance": [
+        {
+          "label": "Tomato Paste Concentrate & Soy Sauce",
+          "page": "beef-and-barley-stew.html"
+        }
       ],
       "note": "Logged as one line item at $0.45; the ledger states no per-unit price."
     },
@@ -944,6 +1250,12 @@
       "ledgerLabels": [
         "Unsalted butter + vegetable oil"
       ],
+      "provenance": [
+        {
+          "label": "Unsalted butter + vegetable oil",
+          "page": "garlic-parmesan-noodles.html"
+        }
+      ],
       "note": "The ledger prices the 30 g butter + 15 ml oil line at $0.008 per unit, so the unit is the combined portion."
     },
     {
@@ -965,6 +1277,12 @@
       ],
       "ledgerLabels": [
         "Whole Milk Liquefaction Asset"
+      ],
+      "provenance": [
+        {
+          "label": "Whole Milk Liquefaction Asset",
+          "page": "creamy-tomato-pasta.html"
+        }
       ]
     },
     {
@@ -988,6 +1306,16 @@
       "ledgerLabels": [
         "Yellow Onion & Allium Base",
         "Yellow Onion (Thinly Sliced)"
+      ],
+      "provenance": [
+        {
+          "label": "Yellow Onion & Allium Base",
+          "page": "creamy-tomato-pasta.html"
+        },
+        {
+          "label": "Yellow Onion (Thinly Sliced)",
+          "page": "one-pan-pasta.html"
+        }
       ]
     },
     {
@@ -1009,6 +1337,12 @@
       ],
       "ledgerLabels": [
         "Yellow Onion & Dried Herbs"
+      ],
+      "provenance": [
+        {
+          "label": "Yellow Onion & Dried Herbs",
+          "page": "baked-ziti-efficiency.html"
+        }
       ],
       "note": "Derived: the baked-ziti row prices 150 g onion + 5 g dried herbs at $0.35, so this is the cost of one gram of the combined onion-and-herb portion, not of plain onion (yellow onion alone is listed separately at $0.0014/g); the per-lb column is per pound of that same mixture. $0.35 ÷ 155 g = $0.002258/g.",
       "derived": {
@@ -1037,6 +1371,12 @@
       ],
       "ledgerLabels": [
         "Yellow Onion & Fresh Garlic"
+      ],
+      "provenance": [
+        {
+          "label": "Yellow Onion & Fresh Garlic",
+          "page": "chili-con-carne-bean-ratio.html"
+        }
       ],
       "note": "The ledger prices the 150 g onion + 15 g garlic line at $0.003 per unit, so the unit is the combined portion."
     }

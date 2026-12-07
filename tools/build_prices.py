@@ -10,7 +10,9 @@ rebuild never wipes verified data; they stay "TODO" until then. `history`
 records the ledger price the first time it is seen and again only when it
 moves, so the first-seen date is never overwritten; `lastConfirmed` holds the
 date of the most recent check of that row, separately from the history, so a
-routine rebuild leaves prices.json byte-for-byte unchanged.
+routine rebuild leaves prices.json byte-for-byte unchanged. `provenance` names
+the recipe page and the ledger row label each price was read from, so a reader
+can open that audit and check the figure.
 
 Sightings are seeded from the ledgers' own git history: a price first appears
 on the day the commit that carried it was made, not on the day this script
@@ -401,6 +403,7 @@ def main():
             label_map[label] = entry
 
     seen = {}
+    label_pages = {}
     missing = []
     pages = []
     for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
@@ -415,6 +418,7 @@ def main():
                 missing.append("%s: %s" % (page, label))
                 continue
             seen.setdefault(id(label_map[label]), set()).add(page)
+            label_pages.setdefault(label, set()).add(page)
     if missing:
         sys.exit("unmapped ledger rows:\n  " + "\n  ".join(missing))
 
@@ -476,6 +480,16 @@ def main():
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
         }
+        # where the figure was read from: every ledger row label this entry
+        # covers, with each recipe page whose ledger prints it
+        source_labels = list(entry.get("ledgerLabels", []))
+        for conflict in entry.get("conflicts", []):
+            source_labels += conflict["labels"]
+        sources = [{"label": label, "page": source_page}
+                   for label in source_labels
+                   for source_page in sorted(label_pages.get(label, ()))]
+        if sources:
+            item["provenance"] = sources
         if entry.get("note"):
             item["note"] = entry["note"]
         if entry.get("derived"):
