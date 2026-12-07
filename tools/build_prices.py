@@ -114,7 +114,10 @@ ENTRIES = [
      "ledgerLabels": ["Yellow Onion & Dried Herbs"],
      "derived": {"page": "baked-ziti-efficiency.html", "amount": "150g / 5g",
                  "total": 0.35, "quantity": 155},
-     "note": "Derived: the baked-ziti row prices 150 g onion + 5 g herbs at $0.35; "
+     "note": "Derived: the baked-ziti row prices 150 g onion + 5 g dried herbs at $0.35, "
+             "so this is the cost of one gram of the combined onion-and-herb portion, "
+             "not of plain onion (yellow onion alone is listed separately at $0.0014/g); "
+             "the per-lb column is per pound of that same mixture. "
              "$0.35 ÷ 155 g = $0.002258/g."},
     {"name": "Yellow onion & fresh garlic", "unit": "each", "unitCost": 0.003,
      "ledgerLabels": ["Yellow Onion & Fresh Garlic"],
@@ -129,8 +132,11 @@ ENTRIES = [
      "ledgerLabels": ["All-Purpose Flour & Butter Roux"],
      "derived": {"page": "creamy-tomato-pasta.html", "amount": "15g / 15g",
                  "total": 0.20, "quantity": 30},
-     "note": "Derived: the creamy-tomato row prices 15 g flour + 15 g butter at $0.20; "
-             "$0.20 ÷ 30 g = $0.006667/g."},
+     "note": "Derived: the creamy-tomato row prices 15 g flour + 15 g butter at $0.20, "
+             "so this is the cost of one gram of the combined roux (flour and butter "
+             "together), not of plain flour (all-purpose flour alone is listed "
+             "separately at $0.001/g); the per-lb column is per pound of that same "
+             "mixture. $0.20 ÷ 30 g = $0.006667/g."},
     {"name": "Granulated sugar / rice vinegar", "unit": "each", "unitCost": None,
      "ledgerLabels": ["Granulated Sugar / Rice Vinegar"],
      "note": "Logged as one line item at $0.12; the ledger states no per-unit price."},
