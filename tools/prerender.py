@@ -15,6 +15,7 @@ import html as html_lib
 import json
 import os
 import re
+import subprocess
 import sys
 
 from url_map import DUPLICATE_RECIPES, canonical_path
@@ -69,8 +70,29 @@ stats = {"missing": set(), "pages": 0, "strings": 0, "translated": 0}
 warnings = []
 
 
+def published_copy(rel_path):
+    """The committed copy of a page: the version readers last saw.
+
+    A build rewrites every page, so "did this page change" can only be answered
+    against what is published, not against the file the rewrite just read.
+    """
+    try:
+        result = subprocess.run(
+            ["git", "show", "HEAD:" + rel_path], cwd=ROOT,
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+    except (OSError, ValueError):
+        return None
+    return result.stdout if result.returncode == 0 else None
+
+
 def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_newlines(text):
+    """Git stores LF and the working tree is CRLF, so compare the text only."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def page_files():
@@ -504,10 +526,12 @@ def main():
     for rel_path in pages:
         stats["pages"] += 1
         path = os.path.join(ROOT, rel_path)
-        before = read(path) if os.path.exists(path) else None
+        baseline = published_copy(rel_path)
+        if baseline is None:
+            baseline = read(path) if os.path.exists(path) else None
         new_html = english_page(rel_path)
         write(path, new_html)
-        if new_html != before:
+        if baseline is None or normalize_newlines(new_html) != normalize_newlines(baseline):
             changed.add(rel_path)
         for lang in TRANSLATED:
             target = os.path.join(ROOT, lang, rel_path)
