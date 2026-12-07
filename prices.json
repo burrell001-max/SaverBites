@@ -1,6 +1,6 @@
 {
   "lastUpdated": "TODO",
-  "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. Prices vary by store and region; a recipe audit is a snapshot, not a live quote.",
+  "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. Prices vary by store and region; a recipe audit is a snapshot, not a current quote.",
   "ingredients": [
     {
       "name": "All-purpose flour",

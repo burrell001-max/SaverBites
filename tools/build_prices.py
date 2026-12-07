@@ -502,7 +502,7 @@ def main():
     data = {
         "lastUpdated": last_updated,
         "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. "
-                "Prices vary by store and region; a recipe audit is a snapshot, not a live quote.",
+                "Prices vary by store and region; a recipe audit is a snapshot, not a current quote.",
         "ingredients": ingredients,
     }
     out = os.path.join(ROOT, "prices.json")

@@ -1,6 +1,6 @@
 /* Price Tracker: renders prices.json into the sortable, searchable table.
    No dependencies. Unit costs come straight from the recipe ledgers; nothing
-   is rounded up, averaged or labelled as live. */
+   is rounded up, averaged or presented as a current quote. */
 (function () {
   "use strict";
 
@@ -71,9 +71,10 @@
     if (confirmed) dates.push("last checked " + confirmed);
     var seen = dates.length ? '<span class="pt-note">' + dates.join(" · ") + "</span>" : "";
     if (!item.checked || item.checked === "TODO") {
-      return '<span class="pt-conflict">TODO</span><span class="pt-note">month not confirmed</span>' + seen;
+      return '<span class="pt-conflict">Not yet verified</span>' +
+        '<span class="pt-note">month and store not recorded</span>' + seen;
     }
-    var store = (!item.store || item.store === "TODO") ? "store TODO" : item.store;
+    var store = (!item.store || item.store === "TODO") ? "store not yet recorded" : item.store;
     return item.checked + '<span class="pt-note">' + store + "</span>" + seen;
   }
 
