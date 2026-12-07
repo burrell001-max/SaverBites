@@ -157,6 +157,57 @@ def check_prices(pages):
     return len(expected), rows_checked, derived_checked
 
 
+# --- claims and jargon in the strings a reader sees as a name ---------------
+# The cleanup removed percentage promises and "cuts ... in half" comparisons
+# that no ledger backs, and the "Audit Matrix" review vocabulary that had leaked
+# into recipe names. They are build failures now so neither can return through a
+# copy-paste; the ledgers price ingredients, they do not prove a saving.
+
+CLAIM_PERCENT = re.compile(r"\d[\d.,]*\s?%|\b\d[\d.,]*\s+percent\b", re.I)
+CLAIM_SAVING = re.compile(
+    r"\b(?:in half|halv(?:e|es|ed|ing)|undercut(?:s|ting)?|slash(?:es|ed|ing)?)\b"
+    r"|\bcut(?:s|ting)?\b[^.:]{0,30}\b(?:spend|bill|energy|cost|price|budget)\b",
+    re.I,
+)
+JARGON = re.compile(r"\b(?:audit\s+)?matrix\b", re.I)
+# the guide that is genuinely about substitutions keeps its name
+JARGON_GUIDE = re.compile(r"substitution matrix", re.I)
+
+NAME_PATTERNS = (
+    r"<title>(.*?)</title>",
+    r'<meta property="og:title" content="([^"]*)"',
+    r'<meta name="twitter:title" content="([^"]*)"',
+    r"<h1[^>]*>(.*?)</h1>",
+    r'class="card-title-link"[^>]*>(.*?)</a>',
+    r'class="blog-title"[^>]*>(.*?)</(?:a|div|h2|h3|span)>',
+)
+
+
+def visible_names(text):
+    """Each distinct string a reader reads as a page or card name."""
+    names = []
+    for pattern in NAME_PATTERNS:
+        for raw in re.findall(pattern, text, re.S):
+            name = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", raw)).strip()
+            if name and name not in names:
+                names.append(name)
+    return names
+
+
+def check_claims(path, text):
+    """A name may not assert a saving the ledgers cannot show, or use jargon."""
+    rel = str(path.relative_to(ROOT)).replace(os.sep, "/")
+    for name in visible_names(text):
+        for pattern, label in ((CLAIM_PERCENT, "an unverified percentage"),
+                               (CLAIM_SAVING, "an unverified saving claim")):
+            hit = pattern.search(name)
+            if hit:
+                problems.append("%s: name carries %s (%r): %s"
+                                % (rel, label, hit.group(0), name))
+        if JARGON.search(name) and not JARGON_GUIDE.search(name):
+            problems.append("%s: recipe name still uses review jargon: %s" % (rel, name))
+
+
 def main():
     pages = files()
     counts = {"pages": len(pages), "goat": 0, "clean": 0, "ads": 0, "ld": 0, "canonical": 0}
@@ -246,6 +297,9 @@ def main():
 
         if "sitemap.xml" in footer:
             problems.append(rel + ": footer still links to sitemap.xml")
+
+        if is_english(path):
+            check_claims(path, text)
 
         if path.name == "contact.html":
             if ('id="sb-contact-form"' not in text or "mailto:" not in text
