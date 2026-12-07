@@ -92,11 +92,20 @@
     return links.join(", ") + ' <span>(' + item.recipes.length + ")</span>";
   }
 
-  /* Which ledger row the figure came from, and the page printing it. Plain text
-     like the other notes; the Used in column links those pages. */
+  /* Which ledger row the figure came from, and the page printing it. An English
+     audit prints that row exactly as quoted, so plain text is enough there and
+     the Used in column links the page. A translated audit renames the row, so
+     its note names and links the English audit instead, where the quoted label
+     can be checked word for word. */
   function provenanceNote(item) {
+    var english = pageLang === "en";
     var parts = (item.provenance || []).map(function (pair) {
-      return "“" + pair.label + "” on " + pageLabel(pair.page);
+      var page = pageLabel(pair.page);
+      if (!english) {
+        page = '<a href="' + new URL(pair.page, root).href + '">' + page +
+          "</a> (English audit)";
+      }
+      return "“" + pair.label + "” on " + page;
     });
     return parts.length ? '<span class="pt-note">ledger: ' + parts.join(" · ") + "</span>" : "";
   }

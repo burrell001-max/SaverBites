@@ -170,6 +170,10 @@ button.category-item {
 .ledger-total-row { display: flex; justify-content: space-between; padding: 16px 0 0 0; font-weight: 600; font-size: 1rem; }
 .cost-per-serving { border-top: 1px dashed var(--border-gray); margin-top: 8px; padding-top: 8px; font-size: 1.1rem; }
 
+/* Price Tracker: the page a note points at is a link, coloured to match the
+   note so it reads as part of the sentence. */
+.pt-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
 /* Protocol Lists */
 .protocol-panel h2 { margin-bottom: 20px; }
 .protocol-list { padding-left: 20px; }
