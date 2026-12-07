@@ -402,8 +402,7 @@ def main():
                 sys.exit("duplicate ledger label mapped twice: %s" % label)
             label_map[label] = entry
 
-    seen = {}
-    label_pages = {}
+    sources = {}  # entry -> [(ledger row label, page printing it)]
     missing = []
     pages = []
     for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
@@ -417,8 +416,7 @@ def main():
             if label not in label_map:
                 missing.append("%s: %s" % (page, label))
                 continue
-            seen.setdefault(id(label_map[label]), set()).add(page)
-            label_pages.setdefault(label, set()).add(page)
+            sources.setdefault(id(label_map[label]), []).append((label, page))
     if missing:
         sys.exit("unmapped ledger rows:\n  " + "\n  ".join(missing))
 
@@ -464,7 +462,8 @@ def main():
 
     ingredients = []
     for entry in ENTRIES:
-        recipes = sorted(seen.get(id(entry), []))
+        pairs = sources.get(id(entry), [])
+        recipes = sorted({page for _label, page in pairs})
         if not recipes:
             sys.exit("entry matches no ledger row: %s" % entry["name"])
         verified = previous.get(entry["name"]) or {}
@@ -480,16 +479,8 @@ def main():
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
         }
-        # where the figure was read from: every ledger row label this entry
-        # covers, with each recipe page whose ledger prints it
-        source_labels = list(entry.get("ledgerLabels", []))
-        for conflict in entry.get("conflicts", []):
-            source_labels += conflict["labels"]
-        sources = [{"label": label, "page": source_page}
-                   for label in source_labels
-                   for source_page in sorted(label_pages.get(label, ()))]
-        if sources:
-            item["provenance"] = sources
+        # the ledger row that printed the figure and the page carrying it
+        item["provenance"] = [{"label": label, "page": page} for label, page in pairs]
         if entry.get("note"):
             item["note"] = entry["note"]
         if entry.get("derived"):
@@ -500,10 +491,7 @@ def main():
                     "unitCost": conflict["unitCost"],
                     "labels": conflict["labels"],
                     "recipes": sorted(
-                        {page for conflict_label in conflict["labels"]
-                         for page in seen.get(id(entry), [])
-                         if any(r[0] == conflict_label
-                                for r in ledger_rows(open(os.path.join(ROOT, page), encoding="utf-8").read()))}
+                        {page for label, page in pairs if label in conflict["labels"]}
                     ),
                 }
                 for conflict in entry["conflicts"]

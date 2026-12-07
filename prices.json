@@ -403,18 +403,6 @@
       "ledgerLabels": [],
       "provenance": [
         {
-          "label": "Dry Penne or Rigatoni Shapes",
-          "page": "creamy-tomato-pasta.html"
-        },
-        {
-          "label": "Dry Spaghetti Grains",
-          "page": "garlic-oil-pasta.html"
-        },
-        {
-          "label": "Dry Long Linguine Grains",
-          "page": "one-pan-pasta.html"
-        },
-        {
           "label": "Dried Ziti or Penne Pasta",
           "page": "baked-ziti-efficiency.html"
         },
@@ -427,8 +415,20 @@
           "page": "carbonara-hard-cheese-guanciale.html"
         },
         {
+          "label": "Dry Penne or Rigatoni Shapes",
+          "page": "creamy-tomato-pasta.html"
+        },
+        {
+          "label": "Dry Spaghetti Grains",
+          "page": "garlic-oil-pasta.html"
+        },
+        {
           "label": "Long pasta (spaghetti or fettuccine)",
           "page": "garlic-parmesan-noodles.html"
+        },
+        {
+          "label": "Dry Long Linguine Grains",
+          "page": "one-pan-pasta.html"
         }
       ],
       "note": "Three different unit costs are used across the audits; see the conflicts list.",

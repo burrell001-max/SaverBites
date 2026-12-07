@@ -84,28 +84,21 @@
     });
   }
 
-  function pageHref(slug) {
-    var langPrefix = pageLang === "en" ? "" : pageLang + "/";
-    return new URL(langPrefix + slug, root).href;
-  }
-
   function recipeLinks(item) {
+    var langPrefix = pageLang === "en" ? "" : pageLang + "/";
     var links = item.recipes.map(function (slug) {
-      return '<a href="' + pageHref(slug) + '">' + pageLabel(slug) + "</a>";
+      return '<a href="' + new URL(langPrefix + slug, root).href + '">' + pageLabel(slug) + "</a>";
     });
     return links.join(", ") + ' <span>(' + item.recipes.length + ")</span>";
   }
 
-  /* Where the figure was read from: the ledger row label and the recipe page
-     whose ledger prints it, so a reader can open the audit and check it. */
+  /* Which ledger row the figure came from, and the page printing it. Plain text
+     like the other notes; the Used in column links those pages. */
   function provenanceNote(item) {
-    var pairs = item.provenance || [];
-    if (!pairs.length) return "";
-    var parts = pairs.map(function (pair) {
-      return "“" + pair.label + "” on <a href=\"" + pageHref(pair.page) +
-        "\" style=\"color: inherit; text-decoration: underline;\">" + pageLabel(pair.page) + "</a>";
+    var parts = (item.provenance || []).map(function (pair) {
+      return "“" + pair.label + "” on " + pageLabel(pair.page);
     });
-    return '<span class="pt-note pt-source">ledger: ' + parts.join(" · ") + "</span>";
+    return parts.length ? '<span class="pt-note">ledger: ' + parts.join(" · ") + "</span>" : "";
   }
 
   function trendOf(item) {
