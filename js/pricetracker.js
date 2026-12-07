@@ -57,9 +57,19 @@
     return history.length && history[0].date ? String(history[0].date) : null;
   }
 
+  /* The date a human last re-checked the row; kept apart from the history so a
+     confirmation is never read as a new price. */
+  function lastChecked(item) {
+    return item.lastConfirmed ? String(item.lastConfirmed) : null;
+  }
+
   function checkedCell(item) {
+    var dates = [];
     var first = firstSeen(item);
-    var seen = first ? '<span class="pt-note">first seen ' + first + "</span>" : "";
+    var confirmed = lastChecked(item);
+    if (first) dates.push("first seen " + first);
+    if (confirmed) dates.push("last checked " + confirmed);
+    var seen = dates.length ? '<span class="pt-note">' + dates.join(" · ") + "</span>" : "";
     if (!item.checked || item.checked === "TODO") {
       return '<span class="pt-conflict">TODO</span><span class="pt-note">month not confirmed</span>' + seen;
     }
