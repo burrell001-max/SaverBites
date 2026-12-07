@@ -99,6 +99,13 @@ def check_history():
             if not re.match(r"\d{4}-\d{2}-\d{2}$", value):
                 problems.append("prices.json: %r history entry is not a YYYY-MM-DD date (%r)"
                                 % (name, value))
+        for earlier, later in zip(history, history[1:]):
+            before, after = earlier.get("unitCost"), later.get("unitCost")
+            if before is None or after is None:
+                problems.append("prices.json: %r has a history entry without a unitCost" % name)
+            elif abs(float(before) - float(after)) <= 1e-12:
+                problems.append("prices.json: %r dates an unchanged price twice (%s and %s)"
+                                % (name, earlier.get("date"), later.get("date")))
         price = item.get("unitCost")
         if price is not None and abs(float(history[-1].get("unitCost")) - price) > 1e-12:
             problems.append("prices.json: %r history ends at %s but the ledger says %s"

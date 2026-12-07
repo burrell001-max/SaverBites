@@ -231,7 +231,7 @@
     el.textContent = value;
   }
 
-  /* Earliest date on record, so the page says when tracking began rather than
+  /* Earliest date on record, so the page says when the price history begins,
      leaving a zero in the change column with nothing to explain it. */
   function trackingStart(items) {
     var dates = [];
@@ -258,7 +258,7 @@
       el.id = "pt-began";
       updated.parentNode.insertBefore(el, updated.nextSibling);
     }
-    el.textContent = "Price tracking began " + start.first + ": " + start.rows +
+    el.textContent = "Price history starts " + start.first + ": " + start.rows +
       " of " + start.total + " ingredients carry a dated observation, and a date is " +
       "added only when a ledger price changes.";
   }
