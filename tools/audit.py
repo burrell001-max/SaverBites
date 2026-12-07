@@ -70,8 +70,15 @@ def main():
             except json.JSONDecodeError as exc:
                 problems.append("%s: JSON-LD block %d does not parse (%s)" % (rel, i + 1, exc))
 
-        if re.search(r'<link[^>]+rel="canonical"', text):
+        canonical = re.search(r'<link[^>]+rel="canonical"[^>]*>', text)
+        if canonical:
             counts["canonical"] += 1
+            href = re.search(r'href="([^"]+)"', canonical.group(0))
+            # a relative canonical resolves differently in every language
+            # folder, so it has to be the absolute site URL
+            if not href or not href.group(1).startswith(SITE):
+                problems.append("%s: canonical is not an absolute site URL (%s)"
+                                % (rel, href.group(1) if href else "no href"))
         else:
             problems.append(rel + ": no canonical")
 

@@ -105,8 +105,11 @@ def main():
             footer = footer[:end_p + 4] + "\n" + row + footer[end_p + 4:]
 
         text = text[:footer_start] + footer + text[footer_end:]
-        text = re.sub(r'href="[^"]*pricetracker\.html"',
-                      'href="%spricetracker.html"' % prefix, text)
+        # only anchors are rewritten: matching every href also caught the
+        # absolute <link rel="canonical"> in the head and made it relative
+        text = re.sub(r'(<a\b[^>]*?\bhref=")(?:[^"]*?)pricetracker\.html"',
+                      lambda m: m.group(1) + prefix + 'pricetracker.html"',
+                      text, flags=re.I)
 
         if text != original:
             with open(path, "w", encoding="utf-8", newline="") as handle:
