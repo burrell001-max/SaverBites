@@ -16,7 +16,10 @@ The steps run in this order and the run stops at the first one that fails:
 
 Steps 6 and 7 are read-only checks, so a broken footer, canonical or price stops
 the run instead of shipping quietly. Verified fields in prices.json (checked,
-store, history, lastUpdated) survive step 1.
+store, history, lastConfirmed, lastUpdated) survive step 1. A rebuild records a
+price only when the ledger price differs from the last one seen, so an unchanged
+site leaves prices.json untouched; pass --confirm to build_prices.py for a
+manual re-check at the same price.
 
 Run it from anywhere:  python tools/build.py
 """

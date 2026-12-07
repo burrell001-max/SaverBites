@@ -5,12 +5,15 @@ Every ledger row on a recipe page must map to exactly one entry below; the
 script fails loudly if a recipe gains a row that is not mapped, so the tracker
 cannot quietly drift out of date. Unit costs are copied verbatim -- nothing is
 averaged, rounded or guessed. `checked`, `store` and `lastUpdated` are carried
-over from the prices.json already on disk once a human has filled them in, so a
-rebuild never wipes verified data; they stay "TODO" until then. `history` gets
-a dated entry on each repricing pass, holding the ledger price as it stands that
-day, so the tracker's trend column has real observations to draw.
+over from the prices.json already on disk once a human has filled them in, so a rebuild never wipes verified data; they stay "TODO" until then. `history`
+records the ledger price the first time it is seen and again only when it
+moves, so the first-seen date is never overwritten; `lastConfirmed` holds the
+date of the most recent check of that row, separately from the history, so a
+routine rebuild leaves prices.json byte-for-byte unchanged.
 
     python tools/build_prices.py
+    python tools/build_prices.py --confirm             # checked today
+    python tools/build_prices.py --confirm 2026-12-04  # checked that day
 """
 
 import datetime
@@ -189,30 +192,57 @@ def slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def record_history(item, today=None):
-    """Append this pass's dated observation of the ledger price.
+def record_history(item, today=None, confirm=None):
+    """Record this pass's observation of the ledger price without rewriting it.
 
-    A pass records the price the ledgers hold today and nothing else: the first
-    pass seeds one entry, a later pass appends only when the price has moved,
-    and a re-check at the same price just moves the last entry's date forward.
-    That keeps one observation per day and stops a routine rebuild from being
-    counted as a price change. Rows with no per-unit price (the conflicted dry
-    pasta line) record nothing.
+    History is append-only: the first pass that sees a price seeds one entry
+    dated the day it was first seen, and a later pass appends an entry only
+    when the ledger price has moved. Re-checking an unchanged price touches no
+    history entry, so a first-seen date stays a first-seen date and a routine
+    rebuild leaves prices.json alone.
+
+    The date of the latest check is kept apart from the history in
+    `lastConfirmed`, so a confirmation is never mistaken for a new price. It is
+    set when an observation is recorded, or from the `--confirm` date when a
+    human re-checked the ledgers and found the same price. Rows with no
+    per-unit price (the conflicted dry pasta line) record no observation.
     """
     today = today or datetime.date.today().isoformat()
     price = item.get("unitCost")
     history = [dict(entry) for entry in item.get("history") or []
                if entry.get("unitCost") is not None]
-    if price is None:
-        item["history"] = history
-        return
-    if not history:
-        history.append({"date": today, "unitCost": price})
-    elif abs(history[-1]["unitCost"] - price) > 1e-12:
-        history.append({"date": today, "unitCost": price})
-    elif history[-1].get("date") != today:
-        history[-1]["date"] = today
+    confirmed = item.get("lastConfirmed")
+    if price is not None:
+        if not history or abs(history[-1]["unitCost"] - price) > 1e-12:
+            history.append({"date": today, "unitCost": price})
+            confirmed = today
+        elif not confirmed:
+            # seeded before confirmations were tracked: the seed date is when
+            # that price was last seen
+            confirmed = history[-1].get("date")
+    if confirm:
+        if history and confirm < str(history[-1].get("date")):
+            sys.exit("--confirm %s is before the last recorded price date %s"
+                     % (confirm, history[-1].get("date")))
+        confirmed = confirm
     item["history"] = history
+    if confirmed:
+        item["lastConfirmed"] = confirmed
+    else:
+        item.pop("lastConfirmed", None)
+
+
+def parse_confirm(argv):
+    """`--confirm [YYYY-MM-DD]` marks a manual re-check; no date means today."""
+    if "--confirm" not in argv:
+        return None
+    index = argv.index("--confirm")
+    value = argv[index + 1] if index + 1 < len(argv) else ""
+    if not value or value.startswith("-"):
+        return datetime.date.today().isoformat()
+    if not re.match(r"\d{4}-\d{2}-\d{2}$", value):
+        sys.exit("--confirm wants a YYYY-MM-DD date, got %r" % value)
+    return value
 
 
 def main():
@@ -255,6 +285,7 @@ def main():
         last_updated = old.get("lastUpdated") or "TODO"
         previous = {item.get("name"): item for item in old.get("ingredients", [])}
 
+    confirm = parse_confirm(sys.argv[1:])
     ingredients = []
     for entry in ENTRIES:
         recipes = sorted(seen.get(id(entry), []))
@@ -268,6 +299,7 @@ def main():
             "unitCost": entry["unitCost"],
             "checked": verified.get("checked") or "TODO",
             "store": verified.get("store") or "TODO",
+            "lastConfirmed": verified.get("lastConfirmed"),
             "history": verified.get("history") or [],
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
@@ -290,7 +322,7 @@ def main():
                 }
                 for conflict in entry["conflicts"]
             ]
-        record_history(item)
+        record_history(item, confirm=confirm)
         ingredients.append(item)
 
     ingredients.sort(key=lambda item: item["name"].lower())
@@ -309,8 +341,11 @@ def main():
     dated = sum(1 for item in ingredients if item.get("history"))
     changes = sum(len(item.get("history") or []) - 1
                   for item in ingredients if item.get("history"))
-    print("history: %d rows carry a dated observation, %d recorded price changes"
+    confirmed = sum(1 for item in ingredients if item.get("lastConfirmed"))
+    print("history: %d rows carry a first-seen date, %d recorded price changes"
           % (dated, changes))
+    print("last confirmed: %d rows carry the date of their latest check%s"
+          % (confirmed, " (set to %s by --confirm)" % confirm if confirm else ""))
 
 
 if __name__ == "__main__":
