@@ -1,23 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Move the site links out of the Tools menu and into the footer.
+"""Move the site pages out of the Tools menu and into the primary header nav.
 
 Run from the repository root, then regenerate the language pages:
 
     python tools/nav_footer_pass.py
+    python tools/fix_tracker_paths.py
     python tools/prerender.py
     python tools/enhance_site.py
     python tools/audit.py
 
-Header: the Blog link moves out of Tools and becomes a primary nav item next to
-the Recipes menu and the language switcher; the Tools dropdown, which only held
-site pages, is removed. Contact keeps its own primary link.
+The Blog link moves out of Tools and becomes a primary nav item next to the
+Recipes menu; the Tools dropdown, which only held site pages, is removed.
+Contact keeps its own primary link and the Price Tracker gets one beside it.
 
-Footer: every page gets the same link row -- About, Blog, Contact, Privacy
-Policy, Terms, Price Tracker -- reusing the styling the footer already uses. Pages
-built from the recipe template had no link row at all, so they gain one.
+This pass writes the header only. The footer link row -- About, Blog, Contact,
+Privacy Policy, Terms, Price Tracker -- is owned by tools/fix_tracker_paths.py,
+which rebuilds it from each page's own labels so translated footers stay
+translated.
 
-Only English sources are touched; tools/prerender.py translates the rows for the
-other nine languages from i18n/<lang>.json.
+Only English sources are touched; tools/prerender.py translates the header for
+the other nine languages from i18n/<lang>.json.
 """
 
 import glob
@@ -25,17 +27,6 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-FOOTER_LINKS = [
-    ("about.html", "About"),
-    ("blog.html", "Blog"),
-    ("contact.html", "Contact"),
-    ("privacy.html", "Privacy Policy"),
-    ("terms.html", "Terms"),
-    ("pricetracker.html", "Price Tracker"),
-]
-
-ROW_START = '<div style="margin-top: 15px; font-size: 0.9rem;">'
 
 
 def match_div(text, start):
@@ -50,47 +41,6 @@ def match_div(text, start):
         else:
             depth += 1
     return -1
-
-
-def footer_row(prefix):
-    lines = []
-    for index, (href, label) in enumerate(FOOTER_LINKS):
-        separator = "" if index == len(FOOTER_LINKS) - 1 else " |"
-        lines.append(
-            '            <a href="%s%s" style="color: var(--accent-color); margin: 0 10px; '
-            'text-decoration: none;">%s</a>%s' % (prefix, href, label, separator)
-        )
-    return "        " + ROW_START + "\n" + "\n".join(lines) + "\n        </div>"
-
-
-def update_footer(text, prefix):
-    footer_match = re.search(r"<footer\b.*?</footer>", text, re.S | re.I)
-    if not footer_match:
-        return text, False
-    footer = footer_match.group(0)
-
-    start = footer.find(ROW_START)
-    if start != -1:
-        # swallow the existing indentation so the row is normalised, not doubled
-        line_start = start
-        while line_start > 0 and footer[line_start - 1] in " \t":
-            line_start -= 1
-        end = match_div(footer, start)
-        if end == -1:
-            return text, False
-        new_footer = footer[:line_start] + footer_row(prefix) + footer[end:]
-    else:
-        # recipe pages: the copyright line is the only paragraph in the footer
-        para = re.search(r"<p>[^<]*&copy;[^<]*</p>", footer)
-        if not para:
-            return text, False
-        new_footer = (
-            footer[:para.end()] + "\n" + footer_row(prefix) + footer[para.end():]
-        )
-
-    if new_footer == footer:
-        return text, False
-    return text[:footer_match.start()] + new_footer + text[footer_match.end():], True
 
 
 def update_header(text, prefix, active):
@@ -149,16 +99,15 @@ def main():
         original = text
 
         text, did_header = update_header(text, prefix, active)
-        text, did_footer = update_footer(text, prefix)
 
         if text != original:
             with open(path, "w", encoding="utf-8", newline="") as handle:
                 handle.write(text)
             changed += 1
-            if not (did_header and did_footer):
-                print("  %s: header=%s footer=%s" % (name, did_header, did_footer))
+            if not did_header:
+                print("  %s: header not found" % name)
 
-    print("pages updated: %d of %d" % (changed, len(files)))
+    print("headers updated: %d of %d" % (changed, len(files)))
 
 
 if __name__ == "__main__":
