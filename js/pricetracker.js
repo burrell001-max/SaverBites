@@ -51,12 +51,20 @@
     return '<span class="pt-money">' + money(item.unitCost) + unitLabel(item) + "</span>";
   }
 
+  /* The date a row's price was first recorded, before any change exists. */
+  function firstSeen(item) {
+    var history = item.history || [];
+    return history.length && history[0].date ? String(history[0].date) : null;
+  }
+
   function checkedCell(item) {
+    var first = firstSeen(item);
+    var seen = first ? '<span class="pt-note">first seen ' + first + "</span>" : "";
     if (!item.checked || item.checked === "TODO") {
-      return '<span class="pt-conflict">TODO</span><span class="pt-note">month not confirmed</span>';
+      return '<span class="pt-conflict">TODO</span><span class="pt-note">month not confirmed</span>' + seen;
     }
     var store = (!item.store || item.store === "TODO") ? "store TODO" : item.store;
-    return item.checked + '<span class="pt-note">' + store + "</span>";
+    return item.checked + '<span class="pt-note">' + store + "</span>" + seen;
   }
 
   function recipeLinks(item) {
@@ -223,6 +231,38 @@
     el.textContent = value;
   }
 
+  /* Earliest date on record, so the page says when tracking began rather than
+     leaving a zero in the change column with nothing to explain it. */
+  function trackingStart(items) {
+    var dates = [];
+    var rows = 0;
+    items.forEach(function (item) {
+      var history = item.history || [];
+      if (!history.length) return;
+      rows += 1;
+      if (history[0] && history[0].date) dates.push(String(history[0].date));
+    });
+    if (!dates.length) return null;
+    dates.sort();
+    return { first: dates[0], rows: rows, total: items.length };
+  }
+
+  function setTrackingStart(items) {
+    var start = trackingStart(items);
+    var updated = document.getElementById("pt-updated");
+    if (!start || !updated || !updated.parentNode) return;
+    var el = document.getElementById("pt-began");
+    if (!el) {
+      el = document.createElement("p");
+      el.className = "pt-updated";
+      el.id = "pt-began";
+      updated.parentNode.insertBefore(el, updated.nextSibling);
+    }
+    el.textContent = "Price tracking began " + start.first + ": " + start.rows +
+      " of " + start.total + " ingredients carry a dated observation, and a date is " +
+      "added only when a ledger price changes.";
+  }
+
   document.getElementById("pt-search").addEventListener("input", function (event) {
     state.query = event.target.value;
     render();
@@ -236,6 +276,7 @@
     .then(function (data) {
       state.items = data.ingredients || [];
       setUpdated(data.lastUpdated);
+      setTrackingStart(state.items);
       summary(state.items);
       wireSorting();
       render();
