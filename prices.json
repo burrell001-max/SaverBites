@@ -9,7 +9,12 @@
       "unitCost": 0.001,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.001
+        }
+      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -24,7 +29,12 @@
       "unitCost": 0.006667,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.006667
+        }
+      ],
       "recipes": [
         "creamy-tomato-pasta.html"
       ],
@@ -46,7 +56,12 @@
       "unitCost": 0.002,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.002
+        }
+      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -68,7 +83,12 @@
       "unitCost": 0.014,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.014
+        }
+      ],
       "recipes": [
         "beef-and-barley-stew.html"
       ],
@@ -83,7 +103,12 @@
       "unitCost": 0.015,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.015
+        }
+      ],
       "recipes": [
         "cacio-e-pepe-blueprint.html",
         "carbonara-hard-cheese-guanciale.html",
@@ -121,7 +146,12 @@
       "unitCost": 0.0015,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.0015
+        }
+      ],
       "recipes": [
         "baked-ziti-efficiency.html",
         "chili-con-carne-bean-ratio.html",
@@ -142,7 +172,12 @@
       "unitCost": 0.005,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.005
+        }
+      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -157,7 +192,12 @@
       "unitCost": 0.016667,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.016667
+        }
+      ],
       "recipes": [
         "garlic-oil-pasta.html"
       ],
@@ -179,7 +219,12 @@
       "unitCost": 0.008,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.008
+        }
+      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -194,7 +239,12 @@
       "unitCost": 0.002,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.002
+        }
+      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -209,7 +259,12 @@
       "unitCost": 0.003,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.003
+        }
+      ],
       "recipes": [
         "loaded-lentil-stew.html"
       ],
@@ -281,7 +336,12 @@
       "unitCost": 0.004,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.004
+        }
+      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -296,7 +356,12 @@
       "unitCost": 0.006,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.006
+        }
+      ],
       "recipes": [
         "garlic-oil-pasta.html",
         "garlic-parmesan-noodles.html"
@@ -329,7 +394,12 @@
       "unitCost": 0.45,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.45
+        }
+      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -344,7 +414,12 @@
       "unitCost": 0.4,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.4
+        }
+      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -359,7 +434,12 @@
       "unitCost": 0.01,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.01
+        }
+      ],
       "recipes": [
         "garlic-oil-pasta.html"
       ],
@@ -397,7 +477,12 @@
       "unitCost": 0.01,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.01
+        }
+      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -451,7 +536,12 @@
       "unitCost": 0.018,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.018
+        }
+      ],
       "recipes": [
         "garlic-parmesan-noodles.html"
       ],
@@ -466,7 +556,12 @@
       "unitCost": 0.028,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.028
+        }
+      ],
       "recipes": [
         "carbonara-hard-cheese-guanciale.html"
       ],
@@ -497,7 +592,12 @@
       "unitCost": 0.011,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.011
+        }
+      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],
@@ -512,7 +612,12 @@
       "unitCost": 0.0095,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.0095
+        }
+      ],
       "recipes": [
         "baked-ziti-efficiency.html"
       ],
@@ -527,7 +632,12 @@
       "unitCost": 0.002,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.002
+        }
+      ],
       "recipes": [
         "beef-and-barley-stew.html",
         "loaded-lentil-stew.html"
@@ -544,7 +654,12 @@
       "unitCost": 0.008,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.008
+        }
+      ],
       "recipes": [
         "garlic-oil-pasta.html"
       ],
@@ -559,7 +674,12 @@
       "unitCost": 0.002,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.002
+        }
+      ],
       "recipes": [
         "beef-and-barley-stew.html"
       ],
@@ -574,7 +694,12 @@
       "unitCost": 0.021,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.021
+        }
+      ],
       "recipes": [
         "cacio-e-pepe-blueprint.html"
       ],
@@ -589,7 +714,12 @@
       "unitCost": 0.02,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.02
+        }
+      ],
       "recipes": [
         "carbonara-hard-cheese-guanciale.html"
       ],
@@ -605,7 +735,12 @@
       "unitCost": 0.0016,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.0016
+        }
+      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],
@@ -620,7 +755,12 @@
       "unitCost": 0.0016,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.0016
+        }
+      ],
       "recipes": [
         "loaded-lentil-stew.html"
       ],
@@ -635,7 +775,12 @@
       "unitCost": 0.005,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.005
+        }
+      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -650,7 +795,12 @@
       "unitCost": 0.014,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.014
+        }
+      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],
@@ -672,7 +822,12 @@
       "unitCost": 0.014,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.014
+        }
+      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -687,7 +842,12 @@
       "unitCost": 0.024,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.024
+        }
+      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -702,7 +862,12 @@
       "unitCost": 0.011,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.011
+        }
+      ],
       "recipes": [
         "loaded-lentil-stew.html"
       ],
@@ -733,7 +898,12 @@
       "unitCost": 0.008,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.008
+        }
+      ],
       "recipes": [
         "garlic-parmesan-noodles.html"
       ],
@@ -749,7 +919,12 @@
       "unitCost": 0.0012,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.0012
+        }
+      ],
       "recipes": [
         "creamy-tomato-pasta.html"
       ],
@@ -764,7 +939,12 @@
       "unitCost": 0.0014,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.0014
+        }
+      ],
       "recipes": [
         "creamy-tomato-pasta.html",
         "one-pan-pasta.html"
@@ -781,7 +961,12 @@
       "unitCost": 0.002258,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.002258
+        }
+      ],
       "recipes": [
         "baked-ziti-efficiency.html"
       ],
@@ -803,7 +988,12 @@
       "unitCost": 0.003,
       "checked": "TODO",
       "store": "TODO",
-      "history": [],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "unitCost": 0.003
+        }
+      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],

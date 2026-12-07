@@ -76,6 +76,31 @@ def ledger_unit_rows(text):
     return rows
 
 
+def check_history():
+    """The dated history has to be dated, ordered, and end at the ledger price."""
+    data = json.loads((ROOT / "prices.json").read_text(encoding="utf-8"))
+    dated = changes = 0
+    for item in data.get("ingredients", []):
+        history = item.get("history") or []
+        if not history:
+            continue
+        dated += 1
+        changes += len(history) - 1
+        name = item.get("name")
+        dates = [str(entry.get("date")) for entry in history]
+        if dates != sorted(dates):
+            problems.append("prices.json: %r history is not in date order" % name)
+        for value in dates:
+            if not re.match(r"\d{4}-\d{2}-\d{2}$", value):
+                problems.append("prices.json: %r history entry is not a YYYY-MM-DD date (%r)"
+                                % (name, value))
+        price = item.get("unitCost")
+        if price is not None and abs(float(history[-1].get("unitCost")) - price) > 1e-12:
+            problems.append("prices.json: %r history ends at %s but the ledger says %s"
+                            % (name, history[-1].get("unitCost"), price))
+    return dated, changes
+
+
 def check_prices(pages):
     """Every ledger row on an English page must agree with prices.json."""
     data = json.loads((ROOT / "prices.json").read_text(encoding="utf-8"))
@@ -309,6 +334,7 @@ def main():
         check_links(path, text)
 
     priced_entries, priced_rows, derived_rows = check_prices([p for p in pages if is_english(p)])
+    dated_rows, recorded_changes = check_history()
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
@@ -350,6 +376,8 @@ def main():
     print("html lang:", dict(sorted(langs_seen.items())))
     print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
           % (priced_entries, priced_rows, derived_rows))
+    print("history: %d rows carry a dated observation, %d recorded price changes"
+          % (dated_rows, recorded_changes))
     print("sitemap urls:", len(locs))
 
     if problems:

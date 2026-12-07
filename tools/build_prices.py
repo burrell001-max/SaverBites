@@ -4,13 +4,16 @@
 Every ledger row on a recipe page must map to exactly one entry below; the
 script fails loudly if a recipe gains a row that is not mapped, so the tracker
 cannot quietly drift out of date. Unit costs are copied verbatim -- nothing is
-averaged, rounded or guessed. `checked`, `store`, `history` and `lastUpdated` are
-carried over from the prices.json already on disk once a human has filled them
-in, so a rebuild never wipes verified data; they stay "TODO" until then.
+averaged, rounded or guessed. `checked`, `store` and `lastUpdated` are carried
+over from the prices.json already on disk once a human has filled them in, so a
+rebuild never wipes verified data; they stay "TODO" until then. `history` gets
+a dated entry on each repricing pass, holding the ledger price as it stands that
+day, so the tracker's trend column has real observations to draw.
 
     python tools/build_prices.py
 """
 
+import datetime
 import glob
 import json
 import os
@@ -186,6 +189,32 @@ def slugify(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def record_history(item, today=None):
+    """Append this pass's dated observation of the ledger price.
+
+    A pass records the price the ledgers hold today and nothing else: the first
+    pass seeds one entry, a later pass appends only when the price has moved,
+    and a re-check at the same price just moves the last entry's date forward.
+    That keeps one observation per day and stops a routine rebuild from being
+    counted as a price change. Rows with no per-unit price (the conflicted dry
+    pasta line) record nothing.
+    """
+    today = today or datetime.date.today().isoformat()
+    price = item.get("unitCost")
+    history = [dict(entry) for entry in item.get("history") or []
+               if entry.get("unitCost") is not None]
+    if price is None:
+        item["history"] = history
+        return
+    if not history:
+        history.append({"date": today, "unitCost": price})
+    elif abs(history[-1]["unitCost"] - price) > 1e-12:
+        history.append({"date": today, "unitCost": price})
+    elif history[-1].get("date") != today:
+        history[-1]["date"] = today
+    item["history"] = history
+
+
 def main():
     label_map = {}
     for entry in ENTRIES:
@@ -261,6 +290,7 @@ def main():
                 }
                 for conflict in entry["conflicts"]
             ]
+        record_history(item)
         ingredients.append(item)
 
     ingredients.sort(key=lambda item: item["name"].lower())
@@ -276,6 +306,11 @@ def main():
         handle.write("\n")
     print("wrote prices.json: %d ingredients covering %d recipe pages"
           % (len(ingredients), len({p for item in ingredients for p in item["recipes"]})))
+    dated = sum(1 for item in ingredients if item.get("history"))
+    changes = sum(len(item.get("history") or []) - 1
+                  for item in ingredients if item.get("history"))
+    print("history: %d rows carry a dated observation, %d recorded price changes"
+          % (dated, changes))
 
 
 if __name__ == "__main__":
