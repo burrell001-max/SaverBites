@@ -49,7 +49,7 @@ MONEY_UNIT = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*/\s*(g|ml|unit|each)", re.I)
 
 
 def ledger_unit_rows(text):
-    """(label, cost per unit, unit, printed amount, printed total) per ledger row."""
+    """(label, cost per unit, unit, amount, total, row id) per ledger row."""
     start = text.find("TOTAL COST")
     if start == -1:
         return []
@@ -58,7 +58,8 @@ def ledger_unit_rows(text):
     if table_start == -1 or table_end == -1:
         return []
     rows = []
-    for row in re.findall(r"<tr\b.*?</tr>", text[table_start:table_end], re.S):
+    for attrs, row in re.findall(r"<tr\b([^>]*)>(.*?)</tr>",
+                                 text[table_start:table_end], re.S):
         cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
         if len(cells) < 4:
             continue
@@ -75,7 +76,8 @@ def ledger_unit_rows(text):
         unit = match.group(2).lower() if match else None
         if unit == "unit":
             unit = "each"  # the ledgers write "per unit" for a single item
-        rows.append((label, value, unit, amount, total))
+        anchor = re.search(r'\bid\s*=\s*"([^"]*)"', attrs)
+        rows.append((label, value, unit, amount, total, anchor.group(1) if anchor else None))
     return rows
 
 
@@ -146,12 +148,22 @@ def check_prices(pages):
     covered = set()
     rows_checked = 0
     derived_checked = 0
+    id_rows = 0
     for path in pages:
         rel = str(path.relative_to(ROOT)).replace(os.sep, "/")
         text = open(path, encoding="utf-8").read()
         if "$[" in text:
             continue  # unfilled template placeholder
-        for label, value, unit, amount, total in ledger_unit_rows(text):
+        for label, value, unit, amount, total, anchor in ledger_unit_rows(text):
+            # every priced row carries the id its tracker note links to, so a
+            # row without one (or with a stale one) is a build failure
+            want_id = ledger_row_id(label)
+            if anchor == want_id:
+                id_rows += 1
+            else:
+                problems.append("%s: ledger row %r carries %s, expected id %r"
+                                % (rel, label,
+                                   "no id" if anchor is None else "id %r" % anchor, want_id))
             entry = expected.get(label)
             if entry is None:
                 problems.append("%s: ledger row %r is not in prices.json" % (rel, label))
@@ -228,7 +240,7 @@ def check_prices(pages):
                                 % (page, want, label))
             else:
                 provenance_checked += 1
-    return len(expected), rows_checked, derived_checked, provenance_checked
+    return len(expected), rows_checked, derived_checked, provenance_checked, id_rows
 
 
 # --- claims and jargon in the strings a reader sees as a name ---------------
@@ -382,8 +394,8 @@ def main():
 
         check_links(path, text)
 
-    priced_entries, priced_rows, derived_rows, provenance_rows = check_prices(
-        [p for p in pages if is_english(p)])
+    (priced_entries, priced_rows, derived_rows, provenance_rows,
+     id_rows) = check_prices([p for p in pages if is_english(p)])
     dated_rows, recorded_changes, confirmed_rows = check_history()
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -427,6 +439,7 @@ def main():
     print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
           % (priced_entries, priced_rows, derived_rows))
     print("provenance: %d notes link to the ledger row they cite" % provenance_rows)
+    print("ledger ids: %d priced rows carry the id their note links to" % id_rows)
     print("history: %d rows carry a first-seen date, %d recorded price changes, "
           "%d with a lastConfirmed date" % (dated_rows, recorded_changes, confirmed_rows))
     print("sitemap urls:", len(locs))

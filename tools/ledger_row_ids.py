@@ -10,6 +10,10 @@ keeps a matching anchor rather than a stale one, and a whole rebuild leaves the
 pages unchanged. tools/prerender.py copies the ids into the translated pages
 when it rebuilds them from these files.
 
+The walk covers every page tools/audit.py prices a ledger on: the root pages
+and the recipes/ copies. An unfilled template (`$[` placeholders) is skipped
+just as the audit skips it, so the two never disagree about which rows exist.
+
 Run from anywhere:  python tools/ledger_row_ids.py
 """
 
@@ -19,7 +23,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from price_audit import LIST_PAGES, MONEY, ledger_row_id  # noqa: E402
+from price_audit import MONEY, ledger_row_id  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -73,12 +77,14 @@ def with_ids(text, page):
 def main():
     rows = 0
     pages = 0
-    for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
-        name = os.path.basename(path)
-        if name in LIST_PAGES:
-            continue
+    paths = sorted(glob.glob(os.path.join(ROOT, "*.html")))
+    paths += sorted(glob.glob(os.path.join(ROOT, "recipes", "*.html")))
+    for path in paths:
+        name = os.path.relpath(path, ROOT).replace(os.sep, "/")
         with open(path, encoding="utf-8", newline="") as handle:
             text = handle.read()
+        if "$[" in text:
+            continue  # unfilled template: the audit skips it too
         updated, count = with_ids(text, name)
         if not count:
             continue
