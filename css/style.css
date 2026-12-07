@@ -280,6 +280,9 @@ html[dir="rtl"] #sb-langbar { justify-content:flex-start; }
 .post-meta-sep::before { content: "\00b7"; margin: 0 .45em; }
 
 /* --- Reserved ad space: fixed height, so an ad can never shift the layout --- */
+/* The placeholder box is hidden until a real unit is dropped in: the markup and
+   its AdSense comment stay on every page, only the empty box stops showing. */
+.ad-wrap { display: none; }
 .ad-wrap { padding:8px 24px 40px; }
 .ad-slot { display:flex; align-items:center; justify-content:center; margin:0 auto; background:#F5F4F0;
     border:1px dashed #C9C6BE; color:#7B776D; font-family:var(--font-mono); font-size:0.7rem;
