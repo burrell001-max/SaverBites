@@ -4,8 +4,9 @@
 Every ledger row on a recipe page must map to exactly one entry below; the
 script fails loudly if a recipe gains a row that is not mapped, so the tracker
 cannot quietly drift out of date. Unit costs are copied verbatim -- nothing is
-averaged, rounded or guessed. `checked` and `store` stay "TODO" until a human
-confirms them, and `history` starts empty.
+averaged, rounded or guessed. `checked`, `store`, `history` and `lastUpdated` are
+carried over from the prices.json already on disk once a human has filled them
+in, so a rebuild never wipes verified data; they stay "TODO" until then.
 
     python tools/build_prices.py
 """
@@ -189,19 +190,33 @@ def main():
     if missing:
         sys.exit("unmapped ledger rows:\n  " + "\n  ".join(missing))
 
+    # verified fields are human input, not generated data: keep them
+    previous = {}
+    last_updated = "TODO"
+    out = os.path.join(ROOT, "prices.json")
+    if os.path.exists(out):
+        try:
+            with open(out, encoding="utf-8") as handle:
+                old = json.load(handle)
+        except ValueError:
+            sys.exit("prices.json does not parse; fix or delete it before rebuilding")
+        last_updated = old.get("lastUpdated") or "TODO"
+        previous = {item.get("name"): item for item in old.get("ingredients", [])}
+
     ingredients = []
     for entry in ENTRIES:
         recipes = sorted(seen.get(id(entry), []))
         if not recipes:
             sys.exit("entry matches no ledger row: %s" % entry["name"])
+        verified = previous.get(entry["name"]) or {}
         item = {
             "name": entry["name"],
             "slug": slugify(entry["name"]),
             "unit": entry["unit"],
             "unitCost": entry["unitCost"],
-            "checked": "TODO",
-            "store": "TODO",
-            "history": [],
+            "checked": verified.get("checked") or "TODO",
+            "store": verified.get("store") or "TODO",
+            "history": verified.get("history") or [],
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
         }
@@ -225,7 +240,7 @@ def main():
 
     ingredients.sort(key=lambda item: item["name"].lower())
     data = {
-        "lastUpdated": "TODO",
+        "lastUpdated": last_updated,
         "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. "
                 "Prices vary by store and region; a recipe audit is a snapshot, not a live quote.",
         "ingredients": ingredients,

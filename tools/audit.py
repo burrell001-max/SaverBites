@@ -21,9 +21,15 @@ problems = []
 
 def files():
     out = list(ROOT.glob("*.html"))
+    out += list((ROOT / "recipes").glob("*.html"))
     for lang in LANGS:
         out += list((ROOT / lang).glob("*.html"))
     return out
+
+
+def is_english(path):
+    """English sources: the root pages and the canonicalised recipes/ copies."""
+    return not str(path.relative_to(ROOT)).replace(os.sep, "/").split("/")[0] in LANGS
 
 
 def check_links(path, text):
@@ -34,6 +40,97 @@ def check_links(path, text):
         target = (base / href).resolve()
         if not target.exists():
             problems.append("%s: broken link %s" % (path.relative_to(ROOT), href))
+
+
+MONEY_UNIT = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*/\s*(g|ml|unit|each)", re.I)
+
+
+def ledger_unit_rows(text):
+    """(label, per-unit cost or None, unit or None) from a recipe's ledger table."""
+    start = text.find("TOTAL COST")
+    if start == -1:
+        return []
+    table_start = text.rfind("<table", 0, start)
+    table_end = text.find("</table>", start)
+    if table_start == -1 or table_end == -1:
+        return []
+    rows = []
+    for row in re.findall(r"<tr\b.*?</tr>", text[table_start:table_end], re.S):
+        cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
+        if len(cells) < 4:
+            continue
+        cells = [re.sub(r"<[^>]+>", "", cells[0]),
+                 re.sub(r"<[^>]+>", "", cells[2]),
+                 re.sub(r"<[^>]+>", "", cells[3])]
+        if "$" not in cells[2]:
+            continue  # header row
+        match = MONEY_UNIT.search(cells[1])
+        value = float(match.group(1)) if match else None
+        unit = match.group(2).lower() if match else None
+        if unit == "unit":
+            unit = "each"  # the ledgers write "per unit" for a single item
+        rows.append((cells[0].strip(), value, unit))
+    return rows
+
+
+def check_prices(pages):
+    """Every ledger row on an English page must agree with prices.json."""
+    data = json.loads((ROOT / "prices.json").read_text(encoding="utf-8"))
+    expected = {}
+    for item in data.get("ingredients", []):
+        values = {}
+        for conflict in item.get("conflicts") or []:
+            for label in conflict["labels"]:
+                values[label] = conflict["unitCost"]
+        for label in item.get("ledgerLabels") or []:
+            values.setdefault(label, item.get("unitCost"))
+        for label, value in values.items():
+            if label in expected:
+                problems.append("prices.json: %r is mapped to two entries" % label)
+            expected[label] = (item, value)
+
+    covered = set()
+    rows_checked = 0
+    for path in pages:
+        rel = str(path.relative_to(ROOT)).replace(os.sep, "/")
+        text = open(path, encoding="utf-8").read()
+        if "$[" in text:
+            continue  # unfilled template placeholder
+        for label, value, unit in ledger_unit_rows(text):
+            entry = expected.get(label)
+            if entry is None:
+                problems.append("%s: ledger row %r is not in prices.json" % (rel, label))
+                continue
+            covered.add(label)
+            item, want = entry
+            if want is None:
+                if value is not None:
+                    problems.append("%s: %r shows $%s/%s but prices.json records no per-unit price"
+                                    % (rel, label, value, unit))
+                continue
+            rows_checked += 1
+            if value is None:
+                problems.append("%s: %r has no per-unit price in the ledger, prices.json says %s/%s"
+                                % (rel, label, want, item.get("unit")))
+            elif abs(value - want) > 1e-9:
+                problems.append("%s: %r ledger %s/%s vs prices.json %s/%s"
+                                % (rel, label, value, unit, want, item.get("unit")))
+            elif unit != item.get("unit"):
+                problems.append("%s: %r ledger unit %r vs prices.json %r"
+                                % (rel, label, unit, item.get("unit")))
+            elif path.name not in (item.get("recipes") or []):
+                problems.append("%s: %r matches prices.json but %s is missing from its recipes list"
+                                % (rel, label, path.name))
+
+    for label in expected:
+        if label not in covered:
+            problems.append("prices.json: %r matches no ledger row" % label)
+
+    for label, (item, _value) in expected.items():
+        for recipe in item.get("recipes") or []:
+            if not (ROOT / recipe).exists():
+                problems.append("prices.json: %r lists missing page %s" % (label, recipe))
+    return len(expected), rows_checked
 
 
 def main():
@@ -94,7 +191,8 @@ def main():
         lang = re.search(r'<html[^>]*\blang="([^"]+)"', text)
         code = lang.group(1) if lang else "missing"
         langs_seen[code] = langs_seen.get(code, 0) + 1
-        expected = rel.split("/")[0] if "/" in rel else "en"
+        head = rel.split("/")[0]
+        expected = head if head in LANGS else "en"
         if code != expected:
             problems.append("%s: html lang=%s (expected %s)" % (rel, code, expected))
         if code == "ar" and 'dir="rtl"' not in text:
@@ -131,6 +229,8 @@ def main():
                 problems.append(rel + ": contact form is not wired to a working address")
 
         check_links(path, text)
+
+    priced_entries, priced_rows = check_prices([p for p in pages if is_english(p)])
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
@@ -170,6 +270,8 @@ def main():
     print("goatcounter:", counts["goat"], "| no switcher/hreflang:", counts["clean"],
           "| ad slots:", counts["ads"], "| canonical:", counts["canonical"])
     print("html lang:", dict(sorted(langs_seen.items())))
+    print("prices: %d ingredient labels, %d priced ledger rows agree"
+          % (priced_entries, priced_rows))
     print("sitemap urls:", len(locs))
 
     if problems:
