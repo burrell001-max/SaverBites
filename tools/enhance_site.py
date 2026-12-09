@@ -24,7 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://burrell001-max.github.io/SaverBites/"
-GOAT = '<script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+GOAT = ('<script data-goatcounter="https://saverbites.goatcounter.com/count"\n'
+        '        async src="//gc.zgo.at/count.js"></script>')
+GOAT_TAG = re.compile(r'[ \t]*<script[^>]*data-goatcounter="[^"]*"[^>]*src="//gc\.zgo\.at/count\.js"[^>]*>\s*</script>[ \t]*\r?\n?', re.I)
 
 LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 
@@ -254,13 +256,20 @@ def reorder_navutil(text):
 
 
 def add_goatcounter(text):
-    if "data-goatcounter" in text:
-        return text, False
+    """Keep one SaverBites GoatCounter tag, on its own line before </head>."""
     eol = eol_of(text)
-    tag = '    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
-    if "</body>" in text:
-        return text.replace("</body>", tag + eol + "</body>", 1), True
-    return text + eol + tag, True
+    tag = GOAT.replace("\n", eol)
+    new = GOAT_TAG.sub("", text)
+    if "</head>" not in new:
+        new = new.rstrip("\r\n") + eol + tag + eol
+    else:
+        idx = new.find("</head>")
+        line_start = new.rfind("\n", 0, idx) + 1
+        if new[line_start:idx].strip():
+            new = new[:idx] + tag + eol + new[idx:]
+        else:
+            new = new[:line_start] + tag + eol + new[idx:]
+    return (new, True) if new != text else (text, False)
 
 
 def drop_duplicate_blog_ld(text):

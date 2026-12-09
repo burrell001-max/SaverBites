@@ -285,6 +285,8 @@ def recipe_page(recipe):
     <script type="application/ld+json">
 %(jsonld)s
     </script>
+<script data-goatcounter="https://saverbites.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -509,6 +511,8 @@ def post_page(post):
     <script type="application/ld+json">
 %(jsonld)s
     </script>
+<script data-goatcounter="https://saverbites.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 

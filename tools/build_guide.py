@@ -523,6 +523,8 @@ def render():
     <script type="application/ld+json">
 %(jsonld)s
     </script>
+<script data-goatcounter="https://saverbites.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -555,7 +557,6 @@ def render():
 
 %(footer)s
 
-    <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """ % {
