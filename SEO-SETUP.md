@@ -13,7 +13,8 @@ Every page, in all ten languages, is pre-rendered with:
 - JSON-LD: `WebSite` + `WebPage` sitewide, `Article` on the fourteen guides,
   `CollectionPage` + `ItemList` on `blog.html`, and the `Recipe` block every
   recipe already had;
-- the GoatCounter pageview script before `</body>`;
+- the GoatCounter pageview script in `<head>`, just before `</head>`, for
+  the `saverbites.goatcounter.com` account;
 - a fixed-height ad slot at the end of `<main>` (728×90, 320×100 on phones),
   so an ad can never shift the layout.
 
