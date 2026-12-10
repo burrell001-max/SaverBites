@@ -237,11 +237,7 @@ button.category-item {
 
 /* Right-to-left layout for Arabic */
 html[dir="rtl"] body { direction:rtl; text-align:right; }
-html[dir="rtl"] .header-container,
-html[dir="rtl"] .nav,
-html[dir="rtl"] .receipt-line,
-html[dir="rtl"] .mini-row,
-html[dir="rtl"] .ledger-total-row { flex-direction:row-reverse; }
+/* Flex rows flip on their own in RTL, so no row-reverse here. */
 html[dir="rtl"] .audit-table th,
 html[dir="rtl"] .audit-table td { text-align:right; }
 html[dir="rtl"] .guide-toc { border-left:none; border-right:4px solid var(--accent-color); }
@@ -252,6 +248,25 @@ html[dir="rtl"] .step-num { margin-right:0; margin-left:10px; }
 html[dir="rtl"] .card-title-link,
 html[dir="rtl"] .post-wrap { text-align:right; }
 html[dir="rtl"] #sb-langbar { justify-content:flex-start; }
+
+/* --- CJK (Japanese, Korean): the Latin display face has no glyphs for these
+   scripts, so name the system fonts and give the tall glyphs more line box. --- */
+html[lang="ja"] body,
+html[lang="ko"] body {
+    font-family:'Inter','Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo','Noto Sans JP',
+        'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+}
+html[lang="ja"] .hero-section h1,
+html[lang="ko"] .hero-section h1 {
+    font-size:clamp(1.9rem, 3.2vw, 2.7rem);
+    line-height:1.35;
+}
+html[lang="ja"] .section-heading,
+html[lang="ko"] .section-heading,
+html[lang="ja"] .recipe-card h3,
+html[lang="ko"] .recipe-card h3,
+html[lang="ja"] .guide-wrap h2,
+html[lang="ko"] .guide-wrap h2 { line-height:1.4; }
 
 /* --- Header navigation: category links, Tools dropdown, Guides, language --- */
 .nav { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
@@ -295,9 +310,9 @@ html[dir="rtl"] #sb-langbar { justify-content:flex-start; }
 
 @media (max-width: 780px) {
     .header-container { flex-wrap:wrap; gap:12px; }
-    .navtog { display:inline-block; order:3; margin-inline-start:auto; background:#1F1E1B; color:#FFFFFF;
+    .navtog { display:inline-block; order:2; margin-inline-start:auto; background:#1F1E1B; color:#FFFFFF;
         border:1px solid #3A3936; border-radius:4px; padding:8px 12px; font:inherit; font-size:0.9rem; cursor:pointer; }
-    .nav { display:none; width:100%; flex-direction:column; align-items:stretch; gap:6px; padding-top:8px; }
+    .nav { display:none; order:3; width:100%; flex-direction:column; align-items:stretch; gap:6px; padding-top:8px; }
     .nav.open { display:flex; }
     .nav .nav-link { padding:10px 4px; border-bottom:1px solid #2A2926; }
     .navutil { flex-direction:column; align-items:stretch; gap:8px; margin-inline-start:0; padding-top:4px; }
