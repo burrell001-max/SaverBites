@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaverBites Price Tracker</title>
+    <title>SaverBites 가격 추적기</title>
     <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/ko/pricetracker.html">
-    <meta name="description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked. Prices vary by store and region.">
-    <meta property="og:title" content="SaverBites Price Tracker">
+    <meta name="description" content="모든 SaverBites 레시피 감사에서 사용된 단가: 그램, 밀리리터 또는 항목당 비용, 어떤 레시피가 각 재료를 사용하는지, 마지막으로 가격이 확인된 시점. 가격은 매장과 지역에 따라 다릅니다.">
+    <meta property="og:title" content="SaverBites 가격 추적기">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked.">
+    <meta property="og:description" content="모든 SaverBites 레시피 감사 뒤에 있는 단가: 그램, 밀리리터 또는 항목당 비용, 어떤 레시피에서 각 재료를 사용하는지, 그리고 가격이 마지막으로 확인된 시점.">
     <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/ko/pricetracker.html">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="SaverBites Price Tracker">
-    <meta name="twitter:description" content="The unit prices behind every SaverBites recipe audit, ingredient by ingredient.">
+    <meta name="twitter:title" content="SaverBites 가격 추적기">
+    <meta name="twitter:description" content="SaverBites 레시피 감사 뒤에 있는 모든 단위 가격, 재료별로.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,8 +23,8 @@
     "@type": "WebPage",
     "@id": "https://burrell001-max.github.io/SaverBites/ko/pricetracker.html#webpage",
     "url": "https://burrell001-max.github.io/SaverBites/ko/pricetracker.html",
-    "name": "SaverBites Price Tracker",
-    "description": "The unit prices behind every SaverBites recipe audit, ingredient by ingredient.",
+    "name": "SaverBites 가격 추적기",
+    "description": "SaverBites 레시피 감사 뒤에 있는 모든 단위 가격, 재료별로.",
     "inLanguage": "ko",
     "isPartOf": {
         "@id": "https://burrell001-max.github.io/SaverBites/#website"
@@ -94,11 +94,11 @@
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
             <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">메뉴</button>
-            <nav class="nav" id="sb-nav" aria-label="Main">
+            <nav class="nav" id="sb-nav" aria-label="메인">
                 <a href="index.html" class="nav-link">홈</a>
                 <div class="navutil">
                     <div class="dd">
-                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>레시피</span> <span aria-hidden="true">&#9662;</span></button>
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>레시피</span> <span aria-hidden="true">▾</span></button>
                         <div class="ddmenu" id="sb-recipesmenu" role="menu">
                             <div class="ddgroup" role="none">
                                 <div class="grp">카테고리</div>
@@ -122,49 +122,49 @@
 
     <main>
         <div class="pt-wrap">
-            <span class="pt-tag">Ingredient Price Ledger</span>
-            <h1 class="pt-title">SaverBites Price Tracker</h1>
-            <p class="pt-updated">Last updated: <span id="pt-updated">Loading&hellip;</span></p>
+            <span class="pt-tag">재료 가격 장부</span>
+            <h1 class="pt-title">SaverBites 가격 추적기</h1>
+            <p class="pt-updated">마지막 업데이트: <span id="pt-updated">불러오는 중…</span></p>
 
-            <p class="pt-lead">Prices are the amounts used in our recipe audits. Your local prices may differ.</p>
-            <p class="pt-lead">These are the ingredient prices used in our recipe audits &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
-            <p class="pt-lead">They are audit snapshots: a price is whatever was paid or recorded when the audit was written, and it will move with the store, the season and the region you shop in. Where a price line has not been confirmed yet, the table says <b>Not yet verified</b> rather than guessing. Ingredients are only marked as checked once a person has written down the month and the store.</p>
+            <p class="pt-lead">가격은 레시피 감사에서 사용된 금액입니다. 지역에 따라 가격이 다를 수 있습니다.</p>
+            <p class="pt-lead">이것들은 저희 레시피 감사에서 사용된 재료 가격입니다 — 각 레시피 페이지의 장부 표에 인쇄된 동일한 수치로, 그램, 밀리리터 또는 개별 항목 단위로 나누어져 있습니다.</p>
+            <p class="pt-lead">이것들은 감사 스냅샷입니다: 가격은 감사가 작성될 때 지불되거나 기록된 가격이며, 매장, 계절, 쇼핑 지역에 따라 변동될 수 있습니다. 가격 항목이 아직 확인되지 않은 경우, 표에는 추측하지 않고 <b>아직 확인되지 않음</b> 이라고 표시됩니다. 재료는 사람이 월과 매장을 기록한 후에만 확인된 것으로 표시됩니다.</p>
 
-            <div class="pt-stats" aria-label="Tracker summary">
-                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredients</span></div>
-                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Recipes covered</span></div>
-                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Per-unit prices</span></div>
-                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Recorded changes</span></div>
+            <div class="pt-stats" aria-label="트래커 요약">
+                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>재료</span></div>
+                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>포함된 레시피</span></div>
+                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>단위당 가격</span></div>
+                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>기록된 변경 사항</span></div>
             </div>
 
             <div class="pt-controls">
-                <label class="pt-hint" for="pt-search">Search</label>
-                <input class="pt-search" id="pt-search" type="search" placeholder="Ingredient, recipe or store&hellip;" autocomplete="off">
+                <label class="pt-hint" for="pt-search">검색</label>
+                <input class="pt-search" id="pt-search" type="search" placeholder="재료, 레시피 또는 매장…" autocomplete="off">
                 <span class="pt-hint" id="pt-result-count" role="status" aria-live="polite"></span>
             </div>
 
             <div class="pt-tablewrap">
                 <table class="pt-table" id="pt-table">
-                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">Click a column heading to sort. Unit costs are copied from the recipe ledgers.</caption>
+                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">열 제목을 클릭하여 정렬합니다. 단위 비용은 레시피 장부에서 복사됩니다.</caption>
                     <thead>
                         <tr>
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">재료</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Unit cost</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">Common unit</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Last checked</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Used in</button></th>
-                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Change</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">단위 비용</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">일반 단위</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">마지막 확인</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">사용된 곳</button></th>
+                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">변경</button></th>
                         </tr>
                     </thead>
                     <tbody id="pt-rows">
-                        <tr><td colspan="6" class="pt-empty">Loading ingredient prices&hellip;</td></tr>
+                        <tr><td colspan="6" class="pt-empty">재료 가격 불러오는 중…</td></tr>
                     </tbody>
                 </table>
             </div>
-            <noscript><p class="pt-foot">This table is built from <code>prices.json</code> with JavaScript. Enable it to see the ingredient list, or open <code>prices.json</code> directly.</p></noscript>
+            <noscript><p class="pt-foot">이 표는 다음으로 만들어졌습니다 <code>prices.json</code> 자바스크립트와 함께. 재료 목록을 보려면 활성화하거나 열기 <code>prices.json</code> 직접적으로.</p></noscript>
 
             <div class="pt-foot">
-                <b>Where these numbers come from.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger. Nothing here is averaged, rounded or estimated. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one &mdash; the dry pasta line is the current example. Change indicators appear only after at least two dated history entries exist for an ingredient, so an empty table never looks like a trend.
+                <b>이 숫자들이 어디서 나왔는지</b> 각 단위 비용은 레시피 재료 장부의 '단위당 가격' 열에서 복사됩니다. 여기에는 평균, 반올림 또는 추정치가 없습니다. 동일한 재료가 다른 레시피 페이지에서 다른 단위 비용을 가질 경우, 하나를 선택하지 않고 모든 값을 행에 표시합니다 — 마른 파스타 항목이 현재 예시입니다. 변화 표시기는 재료에 대해 두 개 이상의 날짜별 기록 항목이 존재할 때만 나타나므로, 비어 있는 표는 결코 추세처럼 보이지 않습니다.
             </div>
         </div>
             <div class="ad-wrap" aria-label="광고">
@@ -180,7 +180,7 @@
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">블로그</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">문의하기</a> |
             <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">개인정보 처리방침</a> |
-            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">이용약관</a> |
+            <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">이용 약관</a> |
             <a href="pricetracker.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">가격 추적기</a>
         </div>
     </footer>

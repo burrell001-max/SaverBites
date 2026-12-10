@@ -277,6 +277,10 @@ def translate_tag_attrs(dicts, lang, tag):
         if replacement is None:
             return match.group(0)
         quote = '"' if match.group(3) is not None else "'"
+        # a translated value carries raw quotes ("recetas econ\u00f3micas") that
+        # would close the attribute early, so escape them for the markup only
+        replacement = replacement.replace("&", "&amp;").replace('"', "&quot;")
+        replacement = replacement.replace("&amp;quot;", "&quot;").replace("&amp;amp;", "&amp;")
         return match.group(1) + quote + replacement + quote
 
     return TEXT_ATTR_RE.sub(replace, tag)
@@ -494,6 +498,9 @@ def rebuild_sitemap(pages, changed):
         previous_path.setdefault(new_path, old_path)
     for rel_path in pages:
         if rel_path in DUPLICATE_RECIPES:
+            continue
+        # the 404 page is served as an error, not as a search result
+        if os.path.basename(rel_path) == "404.html":
             continue
         url = site_url(rel_path)
         old_lastmod, priority = existing.get(url, (None, None))

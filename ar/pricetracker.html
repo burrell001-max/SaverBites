@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaverBites Price Tracker</title>
+    <title>متعقب أسعار سيفربايتس</title>
     <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/ar/pricetracker.html">
-    <meta name="description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked. Prices vary by store and region.">
-    <meta property="og:title" content="SaverBites Price Tracker">
+    <meta name="description" content="أسعار الوحدات وراء كل تدقيق لوصفات SaverBites: التكلفة لكل جرام أو مليلتر أو قطعة، الوصفات التي تستخدم كل مكون، ومتى تم التحقق من السعر آخر مرة. تختلف الأسعار حسب المتجر والمنطقة.">
+    <meta property="og:title" content="متعقب أسعار سيفربايتس">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked.">
+    <meta property="og:description" content="أسعار الوحدات وراء كل تدقيق لوصفة SaverBites: التكلفة لكل جرام أو مليلتر أو قطعة، وكذلك الوصفات التي تستخدم كل مكون، وتاريخ آخر مراجعة للسعر.">
     <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/ar/pricetracker.html">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="SaverBites Price Tracker">
-    <meta name="twitter:description" content="The unit prices behind every SaverBites recipe audit, ingredient by ingredient.">
+    <meta name="twitter:title" content="متعقب أسعار سيفربايتس">
+    <meta name="twitter:description" content="أسعار الوحدات وراء كل تدقيق لوصفة SaverBites، مكونًا بمكون.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,8 +23,8 @@
     "@type": "WebPage",
     "@id": "https://burrell001-max.github.io/SaverBites/ar/pricetracker.html#webpage",
     "url": "https://burrell001-max.github.io/SaverBites/ar/pricetracker.html",
-    "name": "SaverBites Price Tracker",
-    "description": "The unit prices behind every SaverBites recipe audit, ingredient by ingredient.",
+    "name": "متعقب أسعار سيفربايتس",
+    "description": "أسعار الوحدات وراء كل تدقيق لوصفة SaverBites، مكونًا بمكون.",
     "inLanguage": "ar",
     "isPartOf": {
         "@id": "https://burrell001-max.github.io/SaverBites/#website"
@@ -94,11 +94,11 @@
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
             <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">القائمة</button>
-            <nav class="nav" id="sb-nav" aria-label="Main">
+            <nav class="nav" id="sb-nav" aria-label="الرئيسية">
                 <a href="index.html" class="nav-link">الرئيسية</a>
                 <div class="navutil">
                     <div class="dd">
-                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>وصفات</span> <span aria-hidden="true">&#9662;</span></button>
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>الوصفات</span> <span aria-hidden="true">▾</span></button>
                         <div class="ddmenu" id="sb-recipesmenu" role="menu">
                             <div class="ddgroup" role="none">
                                 <div class="grp">الفئات</div>
@@ -112,8 +112,8 @@
                     </div>
 
                     <a class="nav-link nav-blog" href="blog.html">المدونة</a>
-                    <a class="nav-link nav-guide" href="guide.html">دليل</a>
-                    <a class="nav-link nav-price active" href="pricetracker.html">متابعة الأسعار</a>
+                    <a class="nav-link nav-guide" href="guide.html">الدليل</a>
+                    <a class="nav-link nav-price active" href="pricetracker.html">متتبع الأسعار</a>
                     <a class="nav-link nav-contact" href="contact.html">اتصل بنا</a>
                 </div>
             </nav>
@@ -122,49 +122,49 @@
 
     <main>
         <div class="pt-wrap">
-            <span class="pt-tag">Ingredient Price Ledger</span>
-            <h1 class="pt-title">SaverBites Price Tracker</h1>
-            <p class="pt-updated">Last updated: <span id="pt-updated">Loading&hellip;</span></p>
+            <span class="pt-tag">دفتر أسعار المكونات</span>
+            <h1 class="pt-title">متعقب أسعار سيفربايتس</h1>
+            <p class="pt-updated">آخر تحديث: <span id="pt-updated">جارٍ التحميل…</span></p>
 
-            <p class="pt-lead">Prices are the amounts used in our recipe audits. Your local prices may differ.</p>
-            <p class="pt-lead">These are the ingredient prices used in our recipe audits &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
-            <p class="pt-lead">They are audit snapshots: a price is whatever was paid or recorded when the audit was written, and it will move with the store, the season and the region you shop in. Where a price line has not been confirmed yet, the table says <b>Not yet verified</b> rather than guessing. Ingredients are only marked as checked once a person has written down the month and the store.</p>
+            <p class="pt-lead">الأسعار هي كميات مستخدمة في مراجعات وصفاتنا. قد تختلف أسعارك المحلية.</p>
+            <p class="pt-lead">هذه هي أسعار المكونات المستخدمة في مراجعات وصفاتنا — نفس الأرقام المطبوعة في جدول الدفتر في كل صفحة وصفة، مُقسمة حسب الغرام، المليلتر أو القطعة.</p>
+            <p class="pt-lead">إنها لقطات للمراجعة: السعر هو ما تم دفعه أو تسجيله عندما كُتبت المراجعة، وسوف يتغير حسب المتجر والموسم والمنطقة التي تتسوق فيها. عندما لم يتم تأكيد خط السعر بعد، يقول الجدول <b>لم يتم التحقق بعد</b> بدلاً من التخمين. يتم تعليم المكونات على أنها مُراجعة فقط بعد أن يقوم شخص ما بكتابة الشهر والمتجر.</p>
 
-            <div class="pt-stats" aria-label="Tracker summary">
-                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredients</span></div>
-                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Recipes covered</span></div>
-                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Per-unit prices</span></div>
-                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Recorded changes</span></div>
+            <div class="pt-stats" aria-label="ملخص المتتبع">
+                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>المكونات</span></div>
+                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>الوصفات المشمولة</span></div>
+                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>أسعار الوحدة</span></div>
+                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>التغييرات المسجَّلة</span></div>
             </div>
 
             <div class="pt-controls">
-                <label class="pt-hint" for="pt-search">Search</label>
-                <input class="pt-search" id="pt-search" type="search" placeholder="Ingredient, recipe or store&hellip;" autocomplete="off">
+                <label class="pt-hint" for="pt-search">بحث</label>
+                <input class="pt-search" id="pt-search" type="search" placeholder="مكون، وصفة أو متجر…" autocomplete="off">
                 <span class="pt-hint" id="pt-result-count" role="status" aria-live="polite"></span>
             </div>
 
             <div class="pt-tablewrap">
                 <table class="pt-table" id="pt-table">
-                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">Click a column heading to sort. Unit costs are copied from the recipe ledgers.</caption>
+                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">انقر على عنوان العمود للفرز. تُنسخ تكاليف الوحدة من دفاتر الوصفات.</caption>
                     <thead>
                         <tr>
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">المكوّن</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Unit cost</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">Common unit</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Last checked</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Used in</button></th>
-                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Change</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">تكلفة الوحدة</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">الوحدة الشائعة</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">آخر مرة تم التحقق فيها</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">مُستخدمة في</button></th>
+                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">تغيير</button></th>
                         </tr>
                     </thead>
                     <tbody id="pt-rows">
-                        <tr><td colspan="6" class="pt-empty">Loading ingredient prices&hellip;</td></tr>
+                        <tr><td colspan="6" class="pt-empty">جاري تحميل أسعار المكونات…</td></tr>
                     </tbody>
                 </table>
             </div>
-            <noscript><p class="pt-foot">This table is built from <code>prices.json</code> with JavaScript. Enable it to see the ingredient list, or open <code>prices.json</code> directly.</p></noscript>
+            <noscript><p class="pt-foot">هذا الجدول مبني من <code>prices.json</code> مع جافا سكريبت. فعّله لرؤية قائمة المكونات، أو افتحه <code>prices.json</code> مباشرةً.</p></noscript>
 
             <div class="pt-foot">
-                <b>Where these numbers come from.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger. Nothing here is averaged, rounded or estimated. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one &mdash; the dry pasta line is the current example. Change indicators appear only after at least two dated history entries exist for an ingredient, so an empty table never looks like a trend.
+                <b>من أين تأتي هذه الأرقام.</b> يتم نسخ تكلفة كل وحدة من عمود "السعر لكل وحدة" في سجل مكونات الوصفة. لا يتم هنا التوسيط أو التقريب أو التقدير. عندما يكون للمكون نفسه تكاليف وحدة مختلفة في صفحات وصفات مختلفة، يظهر الصف كل قيمة بدلاً من اختيار واحدة — خط المعكرونة الجافة هو المثال الحالي. تظهر مؤشرات التغيير فقط بعد وجود إدخالين تاريخيين على الأقل للمكون، لذا لا يبدو الجدول الفارغ أبدًا كاتجاه.
             </div>
         </div>
             <div class="ad-wrap" aria-label="إعلان">
@@ -181,7 +181,7 @@
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">اتصل بنا</a> |
             <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">سياسة الخصوصية</a> |
             <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">الشروط</a> |
-            <a href="pricetracker.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">متابعة الأسعار</a>
+            <a href="pricetracker.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">متتبع الأسعار</a>
         </div>
     </footer>
 

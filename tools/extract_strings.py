@@ -7,9 +7,14 @@ import re
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {".git", "tools", "i18n", "js", "css", "images", "fonts", "ai"}
-SKIP_TAGS = {"script", "style", "noscript", "textarea", "code", "pre", "option"}
+SKIP_DIRS = {".git", "tools", "i18n", "js", "css", "images", "fonts", "ai",
+             "es", "fr", "de", "pt", "it", "nl", "ja", "ko", "ar"}
+# noscript text is shown whenever the reader has JavaScript off, so it is
+# translated like the rest of the page
+SKIP_TAGS = {"script", "style", "textarea", "code", "pre", "option"}
 ATTRS = ("title", "alt", "placeholder", "aria-label")
+META_KEYS = {"description", "og:description", "og:title", "twitter:title",
+             "twitter:description"}
 
 
 def normalize(text):
@@ -35,6 +40,14 @@ class Collector(HTMLParser):
             value = attr_map.get(attr)
             if value and value.strip():
                 self.strings.append(value)
+        # the description and social cards are read by search engines and by
+        # link previews, so they are translated with the page body
+        if tag == "meta":
+            kind = (attr_map.get("name") or attr_map.get("property") or "").lower()
+            if kind in META_KEYS:
+                content = attr_map.get("content")
+                if content and content.strip():
+                    self.strings.append(content)
 
     def handle_startendtag(self, tag, attrs):
         attr_map = dict(attrs)

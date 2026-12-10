@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaverBites Price Tracker</title>
+    <title>SaverBites Prijsvolger</title>
     <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/nl/pricetracker.html">
-    <meta name="description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked. Prices vary by store and region.">
-    <meta property="og:title" content="SaverBites Price Tracker">
+    <meta name="description" content="De eenheidsprijzen achter elk SaverBites-receptenonderzoek: kosten per gram, milliliter of stuk, welke recepten elk ingrediënt gebruiken, en wanneer de prijs voor het laatst werd gecontroleerd. Prijzen variëren per winkel en regio.">
+    <meta property="og:title" content="SaverBites Prijsvolger">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked.">
+    <meta property="og:description" content="De eenheidsprijzen achter elk SaverBites-receptenonderzoek: kosten per gram, milliliter of stuk, welke recepten elk ingrediënt gebruiken, en wanneer de prijs voor het laatst werd gecontroleerd.">
     <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/nl/pricetracker.html">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="SaverBites Price Tracker">
-    <meta name="twitter:description" content="The unit prices behind every SaverBites recipe audit, ingredient by ingredient.">
+    <meta name="twitter:title" content="SaverBites Prijsvolger">
+    <meta name="twitter:description" content="De eenheidsprijzen achter elke SaverBites-receptcontrole, ingrediënt voor ingrediënt.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,8 +23,8 @@
     "@type": "WebPage",
     "@id": "https://burrell001-max.github.io/SaverBites/nl/pricetracker.html#webpage",
     "url": "https://burrell001-max.github.io/SaverBites/nl/pricetracker.html",
-    "name": "SaverBites Price Tracker",
-    "description": "The unit prices behind every SaverBites recipe audit, ingredient by ingredient.",
+    "name": "SaverBites Prijsvolger",
+    "description": "De eenheidsprijzen achter elke SaverBites-receptcontrole, ingrediënt voor ingrediënt.",
     "inLanguage": "nl",
     "isPartOf": {
         "@id": "https://burrell001-max.github.io/SaverBites/#website"
@@ -94,11 +94,11 @@
         <div class="header-container">
             <a href="index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
             <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menu</button>
-            <nav class="nav" id="sb-nav" aria-label="Main">
+            <nav class="nav" id="sb-nav" aria-label="Hoofdmenu">
                 <a href="index.html" class="nav-link">Home</a>
                 <div class="navutil">
                     <div class="dd">
-                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recepten</span> <span aria-hidden="true">&#9662;</span></button>
+                        <button class="ddbtn" id="sb-recipesbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sb-recipesmenu"><span>Recepten</span> <span aria-hidden="true">▾</span></button>
                         <div class="ddmenu" id="sb-recipesmenu" role="menu">
                             <div class="ddgroup" role="none">
                                 <div class="grp">Categorieën</div>
@@ -113,7 +113,7 @@
 
                     <a class="nav-link nav-blog" href="blog.html">Blog</a>
                     <a class="nav-link nav-guide" href="guide.html">Gids</a>
-                    <a class="nav-link nav-price active" href="pricetracker.html">Prijsmonitor</a>
+                    <a class="nav-link nav-price active" href="pricetracker.html">Prijs Tracker</a>
                     <a class="nav-link nav-contact" href="contact.html">Contact</a>
                 </div>
             </nav>
@@ -122,49 +122,49 @@
 
     <main>
         <div class="pt-wrap">
-            <span class="pt-tag">Ingredient Price Ledger</span>
-            <h1 class="pt-title">SaverBites Price Tracker</h1>
-            <p class="pt-updated">Last updated: <span id="pt-updated">Loading&hellip;</span></p>
+            <span class="pt-tag">Ingrediënt Prijsboek</span>
+            <h1 class="pt-title">SaverBites Prijsvolger</h1>
+            <p class="pt-updated">Laatst bijgewerkt: <span id="pt-updated">Bezig met laden…</span></p>
 
-            <p class="pt-lead">Prices are the amounts used in our recipe audits. Your local prices may differ.</p>
-            <p class="pt-lead">These are the ingredient prices used in our recipe audits &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
-            <p class="pt-lead">They are audit snapshots: a price is whatever was paid or recorded when the audit was written, and it will move with the store, the season and the region you shop in. Where a price line has not been confirmed yet, the table says <b>Not yet verified</b> rather than guessing. Ingredients are only marked as checked once a person has written down the month and the store.</p>
+            <p class="pt-lead">Prijzen zijn de hoeveelheden die in onze receptcontroles zijn gebruikt. De lokale prijzen kunnen verschillen.</p>
+            <p class="pt-lead">Dit zijn de ingrediëntprijzen die worden gebruikt in onze receptcontroles — dezelfde cijfers die in de grootboektafel op elke receptpagina staan afgedrukt, uitgesplitst per gram, milliliter of stuk.</p>
+            <p class="pt-lead">Ze zijn auditmomentopnames: een prijs is wat er betaald of genoteerd werd toen de audit werd geschreven, en deze zal meeveranderen met de winkel, het seizoen en de regio waarin je winkelt. Waar een prijslijn nog niet is bevestigd, zegt de tabel <b>Nog niet geverifieerd</b> in plaats van te gokken. Ingrediënten worden pas als gecontroleerd gemarkeerd zodra iemand de maand en de winkel heeft opgeschreven.</p>
 
-            <div class="pt-stats" aria-label="Tracker summary">
-                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredients</span></div>
-                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Recipes covered</span></div>
-                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Per-unit prices</span></div>
-                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Recorded changes</span></div>
+            <div class="pt-stats" aria-label="Samenvatting van de tracker">
+                <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingrediënten</span></div>
+                <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Gedekte recepten</span></div>
+                <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Prijs per eenheid</span></div>
+                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Geregistreerde wijzigingen</span></div>
             </div>
 
             <div class="pt-controls">
-                <label class="pt-hint" for="pt-search">Search</label>
-                <input class="pt-search" id="pt-search" type="search" placeholder="Ingredient, recipe or store&hellip;" autocomplete="off">
+                <label class="pt-hint" for="pt-search">Zoeken</label>
+                <input class="pt-search" id="pt-search" type="search" placeholder="Ingrediënt, recept of winkel…" autocomplete="off">
                 <span class="pt-hint" id="pt-result-count" role="status" aria-live="polite"></span>
             </div>
 
             <div class="pt-tablewrap">
                 <table class="pt-table" id="pt-table">
-                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">Click a column heading to sort. Unit costs are copied from the recipe ledgers.</caption>
+                    <caption class="pt-hint" style="text-align:left; padding: 10px 14px;">Klik op een kolomkop om te sorteren. Eenheidskosten zijn overgenomen uit de receptgrootboeken.</caption>
                     <thead>
                         <tr>
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Ingrediënt</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Unit cost</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">Common unit</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Last checked</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Used in</button></th>
-                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Change</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Eenheidsprijs</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="common">Gebruikelijke eenheid</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Laatst gecontroleerd</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Gebruikt in</button></th>
+                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Wijziging</button></th>
                         </tr>
                     </thead>
                     <tbody id="pt-rows">
-                        <tr><td colspan="6" class="pt-empty">Loading ingredient prices&hellip;</td></tr>
+                        <tr><td colspan="6" class="pt-empty">Ingrediëntprijzen laden…</td></tr>
                     </tbody>
                 </table>
             </div>
-            <noscript><p class="pt-foot">This table is built from <code>prices.json</code> with JavaScript. Enable it to see the ingredient list, or open <code>prices.json</code> directly.</p></noscript>
+            <noscript><p class="pt-foot">Deze tafel is gemaakt van <code>prices.json</code> met JavaScript. Schakel het in om de ingrediëntenlijst te zien, of open <code>prices.json</code> direct.</p></noscript>
 
             <div class="pt-foot">
-                <b>Where these numbers come from.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger. Nothing here is averaged, rounded or estimated. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one &mdash; the dry pasta line is the current example. Change indicators appear only after at least two dated history entries exist for an ingredient, so an empty table never looks like a trend.
+                <b>Waar deze cijfers vandaan komen.</b> Elke eenheidsprijs wordt gekopieerd uit de kolom 'prijs per eenheid' van het ingrediëntenboek van een recept. Hier wordt niets gemiddeld, afgerond of geschat. Wanneer hetzelfde ingrediënt verschillende eenheidsprijzen heeft op verschillende receptpagina's, toont de rij elke waarde in plaats van er één te kiezen — de droge pasta-lijn is het huidige voorbeeld. Wijzigingsindicatoren verschijnen pas nadat er minstens twee gedateerde historische vermeldingen voor een ingrediënt bestaan, dus een lege tabel ziet er nooit uit als een trend.
             </div>
         </div>
             <div class="ad-wrap" aria-label="Advertentie">
@@ -181,7 +181,7 @@
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
             <a href="privacy.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Privacybeleid</a> |
             <a href="terms.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Voorwaarden</a> |
-            <a href="pricetracker.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Prijsmonitor</a>
+            <a href="pricetracker.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Prijs Tracker</a>
         </div>
     </footer>
 
