@@ -327,3 +327,10 @@ html[lang="ko"] .guide-wrap h2 { line-height:1.4; }
     .guide-toc { padding:14px 16px; }
 
 }
+
+/* --- Language menu: beside the nav on desktop, beside the Menu button on phones --- */
+@media (max-width: 780px) {
+    .header-container > .sb-lang-mount { order:2; width:auto; margin-inline-start:auto; }
+    .header-container > .navtog { order:3; }
+    .header-container > .sb-lang-mount .sb-lang-select { flex:0 0 auto; }
+}

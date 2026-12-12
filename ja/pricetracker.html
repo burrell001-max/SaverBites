@@ -5,12 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaverBites 価格トラッカー</title>
     <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/ja/pricetracker.html">
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/pricetracker.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/pricetracker.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/pricetracker.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/SaverBites/de/pricetracker.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/SaverBites/pt/pricetracker.html">
+    <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/SaverBites/it/pricetracker.html">
+    <link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/SaverBites/nl/pricetracker.html">
+    <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/SaverBites/ja/pricetracker.html">
+    <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/SaverBites/ko/pricetracker.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/SaverBites/ar/pricetracker.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/SaverBites/pricetracker.html">
     <meta name="description" content="SaverBitesの各レシピ監査の単価:グラム、ミリリットル、またはアイテムあたりのコスト、どのレシピが各材料を使用しているか、そして価格が最後に確認された日時。価格は店舗や地域によって異なります。">
     <meta property="og:title" content="SaverBites 価格トラッカー">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
     <meta property="og:description" content="すべてのSaverBitesレシピ監査の背後にある単価：グラム、ミリリットル、またはアイテムごとのコスト、どのレシピが各材料を使用しているか、そして価格が最後に確認された日時。">
     <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/ja/pricetracker.html">
+    <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="SaverBites 価格トラッカー">
     <meta name="twitter:description" content="すべてのSaverBitesレシピ監査の背後にある、材料ごとの単価です。">
@@ -117,7 +129,18 @@
                     <a class="nav-link nav-contact" href="contact.html">お問い合わせ</a>
                 </div>
             </nav>
-        </div>
+            <div class="sb-lang-mount">
+                <select id="langSelect" class="sb-lang-select" aria-label="言語">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="pt">Português</option>
+                    <option value="it">Italiano</option>
+                    <option value="ja">日本語</option>
+                </select>
+            </div>
+</div>
     </header>
 
     <main>
@@ -187,5 +210,6 @@
 
     <script src="../js/pricetracker.js" defer></script>
     <script src="../js/nav.js" defer></script>
+    <script src="../js/lang-switch.js" defer></script>
 </body>
 </html>

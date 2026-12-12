@@ -18,21 +18,32 @@ LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from price_audit import ledger_row_id  # noqa: E402
+from url_map import canonical_path  # noqa: E402
 
 problems = []
 
 
 def files():
-    out = list(ROOT.glob("*.html"))
-    out += list((ROOT / "recipes").glob("*.html"))
+    """Every page the build writes. The stray "recipes *.html" uploads are not
+    part of the site, so tools/prerender.py skips them and so does this audit."""
+    out = [p for p in ROOT.glob("*.html") if not p.name.startswith("recipes ")]
+    out += [p for p in (ROOT / "recipes").glob("*.html")
+            if not p.name.startswith("recipes ")]
     for lang in LANGS:
-        out += list((ROOT / lang).glob("*.html"))
+        out += [p for p in (ROOT / lang).glob("*.html")
+                if not p.name.startswith("recipes ")]
     return out
 
 
 def is_english(path):
     """English sources: the root pages and the canonicalised recipes/ copies."""
     return not str(path.relative_to(ROOT)).replace(os.sep, "/").split("/")[0] in LANGS
+
+
+def attr(tag, name):
+    """The value of one attribute in a tag, or an empty string."""
+    m = re.search(r'%s="([^"]*)"' % name, tag)
+    return m.group(1) if m else ""
 
 
 def check_links(path, text):
@@ -296,7 +307,9 @@ def check_claims(path, text):
 
 def main():
     pages = files()
-    counts = {"pages": len(pages), "goat": 0, "clean": 0, "ads": 0, "ld": 0, "canonical": 0}
+    counts = {"pages": len(pages), "goat": 0, "menu": 0, "hreflang": 0, "ads": 0,
+              "ld": 0, "canonical": 0}
+    notes = []
     langs_seen = {}
 
     for path in pages:
@@ -308,9 +321,13 @@ def main():
         else:
             problems.append(rel + ": no GoatCounter tag")
 
-        # translations are parked: no switcher, no i18n script, no alternates
-        if 'id="sb-lang-mount"' in text or "saverbites-i18n.js" in text:
-            problems.append(rel + ": language switcher is still on the page")
+        # every page carries the language menu and the script behind it
+        if 'id="langSelect"' not in text:
+            problems.append(rel + ": no language menu in the header")
+        else:
+            counts["menu"] += 1
+        if "js/lang-switch.js" not in text:
+            problems.append(rel + ": missing the js/lang-switch.js script tag")
 
         if path.name != "404.html":
             if 'class="ad-slot ad-leaderboard"' in text:
@@ -340,10 +357,35 @@ def main():
         else:
             problems.append(rel + ": no canonical")
 
-        if "hreflang" in text:
-            problems.append(rel + ": still carries hreflang alternates")
+        # one full hreflang set per page: every language, itself included, plus
+        # x-default pointing at the English page
+        canon_href = ""
+        canon_tag = re.search(r'<link[^>]+rel="canonical"[^>]*>', text)
+        if canon_tag:
+            canon_href = attr(canon_tag.group(0), "href")
+        alternates = {}
+        for hl, href in re.findall(
+                r'<link\b[^>]*\bhreflang="([^"]+)"[^>]*\bhref="([^"]+)"', text):
+            alternates.setdefault(hl.lower(), href)
+        page_lang = re.search(r'<html[^>]*\blang="([^"]+)"', text)
+        page_lang = page_lang.group(1).lower().split("-")[0] if page_lang else "en"
+        if not alternates:
+            problems.append(rel + ": no hreflang alternates")
         else:
-            counts["clean"] += 1
+            counts["hreflang"] += 1
+            missing = sorted((set(LANGS) | {"en", "x-default"}) - set(alternates))
+            if missing:
+                problems.append("%s: hreflang set is missing %s"
+                                % (rel, ", ".join(missing)))
+            if canon_href and alternates.get(page_lang) != canon_href:
+                problems.append("%s: hreflang %s is %r, not the page's own canonical %r"
+                                % (rel, page_lang, alternates.get(page_lang), canon_href))
+            english_rel = rel.split("/", 1)[1] if page_lang in LANGS else rel
+            # a /recipes/ duplicate advertises the root page as its English URL
+            english_rel = canonical_path(english_rel)
+            if alternates.get("x-default") != SITE + english_rel:
+                problems.append("%s: x-default is %r, expected %r"
+                                % (rel, alternates.get("x-default"), SITE + english_rel))
 
         if rel.split("/")[0] not in LANGS and re.search(
                 r'href="(?:\.\./)?(?:%s)/' % "|".join(LANGS), text):
@@ -366,6 +408,9 @@ def main():
 
         if 'id="sb-nav"' not in text:
             problems.append(rel + ": header nav was not upgraded")
+
+        if 'js/nav.js' not in text:
+            problems.append(rel + ": missing js/nav.js script tag")
 
         if 'nav-link nav-blog' not in text:
             problems.append(rel + ": Blog is not a primary header link")
@@ -403,13 +448,14 @@ def main():
     if any(loc.endswith("/404.html") for loc in locs):
         problems.append("sitemap.xml: 404.html is listed")
     for lang in LANGS:
-        if "/SaverBites/%s/" % lang in sitemap:
-            problems.append("sitemap.xml: still lists /%s/ URLs" % lang)
+        if "/SaverBites/%s/" % lang not in sitemap:
+            problems.append("sitemap.xml: no /%s/ URLs" % lang)
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     for lang in LANGS:
-        if "Disallow: /SaverBites/%s/" % lang not in robots:
-            problems.append("robots.txt: no Disallow line for /%s/" % lang)
+        if "Disallow: /SaverBites/%s/" % lang in robots:
+            notes.append("robots.txt still disallows /SaverBites/%s/, so search "
+                         "engines cannot index its pages" % lang)
     if "Sitemap:" not in robots:
         problems.append("robots.txt: no Sitemap line")
 
@@ -433,7 +479,8 @@ def main():
                             % (cards - dated, cards))
 
     print("pages:", counts["pages"], "| ld blocks:", counts["ld"])
-    print("goatcounter:", counts["goat"], "| no switcher/hreflang:", counts["clean"],
+    print("goatcounter:", counts["goat"], "| language menu:", counts["menu"],
+          "| hreflang set:", counts["hreflang"],
           "| ad slots:", counts["ads"], "| canonical:", counts["canonical"])
     print("html lang:", dict(sorted(langs_seen.items())))
     print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
@@ -443,6 +490,11 @@ def main():
     print("history: %d rows carry a first-seen date, %d recorded price changes, "
           "%d with a lastConfirmed date" % (dated_rows, recorded_changes, confirmed_rows))
     print("sitemap urls:", len(locs))
+
+    if notes:
+        print()
+        for note in notes:
+            print("  NOTE: " + note)
 
     if problems:
         print("\n%d problem(s):" % len(problems))

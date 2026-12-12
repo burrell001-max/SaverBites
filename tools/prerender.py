@@ -2,9 +2,9 @@
 """Pre-renders every page into the nine additional languages.
 
 Each translated page is real static HTML served from /<lang>/... instead of
-English HTML translated at runtime by JavaScript. The script also writes
-canonical links on every page and rebuilds the sitemap with
-per-language alternates.
+English HTML translated at runtime by JavaScript. The script also writes the
+canonical link, the hreflang alternates, og:url/og:locale and the language menu
+on every page, and rebuilds the sitemap with one URL per page and language.
 
 Run from anywhere:  python tools/prerender.py
 """
@@ -57,6 +57,37 @@ TEXT_ATTR_RE = re.compile(
 )
 CANONICAL_RE = re.compile(r"<link\b[^>]*\brel=\"canonical\"[^>]*>", re.I)
 OG_URL_RE = re.compile(r"<meta\b[^>]*\bproperty=\"og:url\"[^>]*>", re.I)
+OG_LOCALE_RE = re.compile(r"<meta\b[^>]*\bproperty=\"og:locale\"[^>]*>", re.I)
+ALTERNATE_RE = re.compile(r"[ \t]*<link\b[^>]*\brel=\"alternate\"[^>]*>\r?\n?", re.I)
+
+OG_LOCALE = {
+    "en": "en_US", "es": "es_ES", "fr": "fr_FR", "de": "de_DE",
+    "pt": "pt_PT", "it": "it_IT", "nl": "nl_NL", "ja": "ja_JP",
+    "ko": "ko_KR", "ar": "ar_AR",
+}
+
+# The language menu lists the five requested translations plus English. A page
+# that lives in one of the older folders keeps its own language in the list, so
+# the menu can never show a language the page is not in.
+MENU_LANGS = ["en", "es", "fr", "de", "pt", "it"]
+MENU_NAMES = {
+    "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch",
+    "pt": "Português", "it": "Italiano", "nl": "Nederlands",
+    "ja": "日本語", "ko": "한국어", "ar": "العربية",
+}
+MENU_ARIA = {
+    "en": "Language", "es": "Idioma", "fr": "Langue", "de": "Sprache",
+    "pt": "Idioma", "it": "Lingua", "nl": "Taal", "ja": "言語",
+    "ko": "언어", "ar": "اللغة",
+}
+SCRIPT_TAG = "js/lang-switch.js"
+LANG_MENU_RE = re.compile(
+    r'[ \t]*<div class="sb-lang-mount">.*?</div>\r?\n?', re.S
+)
+LANG_SCRIPT_RE = re.compile(
+    r'[ \t]*<script[^>]*src="(?:\.\./)*js/lang-switch\.js"[^>]*>\s*</script>[ \t]*\r?\n?',
+    re.I,
+)
 HTML_TAG_RE = re.compile(r"(<html\b[^>]*\blang=\")([^\"]*)(\")", re.I)
 
 LD_TEXT_KEYS = {
@@ -114,10 +145,9 @@ def site_url(rel_path, lang="en"):
     return SITE_URL + prefix + rel_path
 
 
-BRAND_FIXES = {
-    "es": {"SaverBites": "SaverBites", "SAVER": "SAVER", "BITES": "BITES"},
-    "ja": {"SaverBites": "SaverBites"},
-}
+# The brand is a name: it stays as written in every language, including the two
+# halves of the logo, which the dictionary may have turned into words.
+BRAND_KEYS = ("SaverBites", "SAVER", "BITES")
 BRAND_WORDS = {
     "es": ("Mordeduras de ahorro", "AHORRADOR", "MORDIDOS"),
     "ja": ("セイバーバイツ",),
@@ -131,9 +161,9 @@ def load_dicts():
         with open(path, encoding="utf-8") as handle:
             data = json.load(handle)
         # the brand name stays in English on every locale
-        for key, value in BRAND_FIXES.get(code, {}).items():
+        for key in BRAND_KEYS:
             if key in data:
-                data[key] = value
+                data[key] = key
         for wrong in BRAND_WORDS.get(code, ()):
             for key, value in list(data.items()):
                 if isinstance(value, str) and wrong in value:
@@ -377,6 +407,21 @@ def process_ld(dicts, lang, html):
     return pattern.sub(replace, html)
 
 
+def alternate_block(rel_path, newline):
+    """The hreflang set: every language plus the English page as x-default."""
+    lines = []
+    for code, _, _ in LANGS:
+        lines.append(
+            '    <link rel="alternate" hreflang="%s" href="%s">'
+            % (code, site_url(rel_path, code))
+        )
+    lines.append(
+        '    <link rel="alternate" hreflang="x-default" href="%s">'
+        % site_url(rel_path, "en")
+    )
+    return newline.join(lines) + newline
+
+
 def set_head(html, rel_path, lang):
     newline = "\r\n" if "\r\n" in html else "\n"
     # a duplicated /recipes/ page advertises its root page instead of itself
@@ -399,11 +444,99 @@ def set_head(html, rel_path, lang):
 
     html = OG_URL_RE.sub(og_replace, html, count=1)
 
-    # translations are parked, so no hreflang block is written; strip any that
-    # an older build left in the page
-    html = re.sub(
-        r"[ \t]*<link\b[^>]*\brel=\"alternate\"[^>]*>\r?\n?", "", html, flags=re.I
-    )
+    # One hreflang set per page, written after the canonical link.
+    html = ALTERNATE_RE.sub("", html)
+    rel_path_escaped = rel_path.replace("\\", "/")
+    canon = re.search(r'<link\b[^>]*\brel="canonical"[^>]*>[ \t]*\r?\n?', html, re.I)
+    if canon:
+        html = html[: canon.end()] + alternate_block(rel_path_escaped, newline) + html[canon.end():]
+    else:
+        warnings.append("no canonical to hang the hreflang set on in " + rel_path)
+
+    # og:locale follows og:url, and is replaced when the page already has one.
+    meta = '<meta property="og:locale" content="%s">' % OG_LOCALE.get(lang, "en_US")
+    if OG_LOCALE_RE.search(html):
+        html = OG_LOCALE_RE.sub(lambda m: meta, html, count=1)
+    else:
+        og = re.search(r'<meta\b[^>]*\bproperty="og:url"[^>]*>[ \t]*\r?\n?', html, re.I)
+        if og:
+            html = html[: og.end()] + "    " + meta + newline + html[og.end():]
+        else:
+            html = html.replace("</head>", "    " + meta + newline + "</head>", 1)
+    return html
+
+
+def strip_lang_menu(html):
+    """Drop the menu a previous build left, so it is never run through the
+    dictionary: the option names and the aria-label stay as written."""
+    html = LANG_MENU_RE.sub("", html)
+    return LANG_SCRIPT_RE.sub("", html)
+
+
+HEADER_CONTAINER_RE = re.compile(r'<div class="header-container"[^>]*>', re.I)
+
+
+def header_container_close(html):
+    """Index of the </div> that closes .header-container, or -1.
+
+    The menu goes in that row, so it sits beside the nav instead of on a row of
+    its own below the header.
+    """
+    m = HEADER_CONTAINER_RE.search(html)
+    if not m:
+        return -1
+    depth = 1
+    for hit in re.finditer(r"<div\b[^>]*>|</div>", html[m.end():], re.I):
+        if hit.group(0).lower().startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return m.end() + hit.start()
+        else:
+            depth += 1
+    return -1
+
+
+def add_lang_menu(html, lang, depth):
+    """The language dropdown in the header, and its script.
+
+    Added after the text is translated, so the option names stay in their own
+    language. Re-running leaves a page that already has the menu alone.
+    """
+    newline = "\r\n" if "\r\n" in html else "\n"
+    if 'id="langSelect"' not in html:
+        insert_at = header_container_close(html)
+        if insert_at == -1 and "</header>" in html:
+            insert_at = html.index("</header>")
+        if insert_at == -1:
+            warnings.append("no header for the language menu (lang %s)" % lang)
+        else:
+            codes = list(MENU_LANGS)
+            if lang not in codes:
+                codes.append(lang)
+            options = newline.join(
+                '                    <option value="%s">%s</option>'
+                % (code, MENU_NAMES.get(code, code))
+                for code in codes
+            )
+            block = (
+                '            <div class="sb-lang-mount">' + newline
+                + '                <select id="langSelect" class="sb-lang-select" aria-label="%s">'
+                  % MENU_ARIA.get(lang, "Language") + newline
+                + options + newline
+                + '                </select>' + newline
+                + '            </div>' + newline
+            )
+            html = html[:insert_at] + block + html[insert_at:]
+
+    if SCRIPT_TAG not in html:
+        prefix = "" if lang == "en" else "../" * (depth + 1)
+        if lang == "en" and depth:
+            prefix = "../" * depth
+        tag = '<script src="%s%s" defer></script>' % (prefix, SCRIPT_TAG)
+        if "</body>" in html:
+            html = html.replace("</body>", "    " + tag + newline + "</body>", 1)
+        else:
+            html += newline + tag + newline
     return html
 
 
@@ -453,15 +586,16 @@ def canonicalize_links(html, rel_path):
 
 
 def english_page(rel_path):
-    html = read(os.path.join(ROOT, rel_path))
+    html = strip_lang_menu(read(os.path.join(ROOT, rel_path)))
     html = canonicalize_links(html, rel_path)
     html = HTML_TAG_RE.sub(lambda m: m.group(1) + "en" + m.group(3), html, count=1)
+    html = add_lang_menu(html, "en", rel_path.count("/"))
     return set_head(html, rel_path, "en")
 
 
 def translated_page(dicts, rel_path, lang):
     depth = rel_path.count("/")
-    html = read(os.path.join(ROOT, rel_path))
+    html = strip_lang_menu(read(os.path.join(ROOT, rel_path)))
     html = process_ld(dicts, lang, html)
     html = process_tokens(dicts, lang, html, depth)
     html = HTML_TAG_RE.sub(
@@ -469,6 +603,7 @@ def translated_page(dicts, rel_path, lang):
     )
     if lang == "ar":
         html = re.sub(r"<html\b", '<html dir="rtl"', html, count=1)
+    html = add_lang_menu(html, lang, depth)
     return set_head(html, rel_path, lang)
 
 
@@ -492,6 +627,14 @@ def rebuild_sitemap(pages, changed):
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
+
+    def emit(lines, loc, lastmod, priority):
+        lines.append("  <url>")
+        lines.append("    <loc>%s</loc>" % loc)
+        lines.append("    <lastmod>%s</lastmod>" % lastmod)
+        lines.append("    <priority>%s</priority>" % priority)
+        lines.append("  </url>")
+
     # a page that moved to its canonical URL keeps the sitemap age of the copy
     previous_path = {}
     for old_path, new_path in DUPLICATE_RECIPES.items():
@@ -514,11 +657,15 @@ def rebuild_sitemap(pages, changed):
         lastmod = TODAY if rel_path in changed else (old_lastmod or TODAY)
         if rel_path == "index.html":
             priority = "1.0"
-        lines.append("  <url>")
-        lines.append("    <loc>%s</loc>" % url)
-        lines.append("    <lastmod>%s</lastmod>" % lastmod)
-        lines.append("    <priority>%s</priority>" % priority)
-        lines.append("  </url>")
+        emit(lines, url, lastmod, priority)
+        # every translated copy is its own indexable URL, so each one is listed
+        for code in TRANSLATED:
+            loc = site_url(rel_path, code)
+            old_mod = existing.get(loc, (None,))[0]
+            # a new translation is dated today; an existing one follows its
+            # English page, because the build regenerates it from that page
+            mod = TODAY if (rel_path in changed or old_mod is None) else old_mod
+            emit(lines, loc, mod, priority)
     lines.append("</urlset>")
     write(path, "\n".join(lines) + "\n")
 
