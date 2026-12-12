@@ -454,8 +454,8 @@ def main():
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     for lang in LANGS:
         if "Disallow: /SaverBites/%s/" % lang in robots:
-            notes.append("robots.txt still disallows /SaverBites/%s/, so search "
-                         "engines cannot index its pages" % lang)
+            problems.append("robots.txt disallows /SaverBites/%s/, so search "
+                            "engines cannot index its pages" % lang)
     if "Sitemap:" not in robots:
         problems.append("robots.txt: no Sitemap line")
 

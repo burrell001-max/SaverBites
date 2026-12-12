@@ -1,13 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /SaverBites/es/
-Disallow: /SaverBites/fr/
-Disallow: /SaverBites/de/
-Disallow: /SaverBites/pt/
-Disallow: /SaverBites/it/
-Disallow: /SaverBites/nl/
-Disallow: /SaverBites/ja/
-Disallow: /SaverBites/ko/
-Disallow: /SaverBites/ar/
 
 Sitemap: https://burrell001-max.github.io/SaverBites/sitemap.xml
