@@ -14,12 +14,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Budget Jambalaya: Andouille auf acht Portionen verteilen – SaverBites</title>
     <link rel="canonical" href="https://burrell001-max.github.io/SaverBites/de/budget-jambalaya.html">
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/SaverBites/budget-jambalaya.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/SaverBites/es/budget-jambalaya.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/SaverBites/fr/budget-jambalaya.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/SaverBites/de/budget-jambalaya.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/SaverBites/pt/budget-jambalaya.html">
+    <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/SaverBites/it/budget-jambalaya.html">
+    <link rel="alternate" hreflang="nl" href="https://burrell001-max.github.io/SaverBites/nl/budget-jambalaya.html">
+    <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/SaverBites/ja/budget-jambalaya.html">
+    <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/SaverBites/ko/budget-jambalaya.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/SaverBites/ar/budget-jambalaya.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/SaverBites/budget-jambalaya.html">
     <meta name="description" content="Ein einzelner Ring Andouille-Wurst, klein gewürfelt, gibt jedem Bissen Reis einen Hauch von Rauch. Loser Langkornreis schlägt vorgesalzene Fertigmischungen in diesem...">
     <meta property="og:title" content="Budget Jambalaya: Andouille auf acht Portionen verteilen – SaverBites">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="SaverBites">
     <meta property="og:description" content="Ein einzelner Ring Andouille-Wurst, klein gewürfelt, gibt jedem Bissen Reis einen Hauch von Rauch. Loser Langkornreis schlägt vorgesalzene Fertigmischungen in diesem...">
     <meta property="og:url" content="https://burrell001-max.github.io/SaverBites/de/budget-jambalaya.html">
+    <meta property="og:locale" content="de_DE">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Budget Jambalaya: Andouille auf acht Portionen verteilen – SaverBites">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +45,7 @@
 
     <header class="site-header">
         <div class="header-container">
-            <a href="../index.html" class="logo">SPAREN<span class="logo-accent" style="color: var(--accent-color);">BISSE</span></a>
+            <a href="../index.html" class="logo">SAVER<span class="logo-accent" style="color: var(--accent-color);">BITES</span></a>
             <button class="navtog" id="sb-navtog" type="button" aria-expanded="false" aria-controls="sb-nav">Menü</button>
             <nav class="nav" id="sb-nav" aria-label="Haupt">
                 <a href="../index.html" class="nav-link">Startseite</a>
@@ -59,7 +71,17 @@
                     <a class="nav-link nav-contact" href="../contact.html">Kontakt</a>
                 </div>
             </nav>
-        </div>
+            <div class="sb-lang-mount">
+                <select id="langSelect" class="sb-lang-select" aria-label="Sprache">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="pt">Português</option>
+                    <option value="it">Italiano</option>
+                </select>
+            </div>
+</div>
     </header>
 
     <main class="container section">
@@ -218,5 +240,6 @@
         minusBtn.addEventListener('click', () => { if (currentServings > 1) { currentServings -= 1; updateLedger(); } });
     </script>
     <script src="../../js/nav.js" defer></script>
+    <script src="../../js/lang-switch.js" defer></script>
 </body>
 </html>
