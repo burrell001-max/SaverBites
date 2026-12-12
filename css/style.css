@@ -280,6 +280,10 @@ html[lang="ko"] .guide-wrap h2 { line-height:1.4; }
     max-height:min(70vh,520px); overflow:auto; background:#FFFFFF; color:#141312; border:1px solid #DAD6CC;
     border-radius:6px; box-shadow:0 14px 32px rgba(0,0,0,0.18); padding:8px 0; z-index:120; }
 .dd.open .ddmenu { display:block; }
+/* The menu box starts 8px below the button. This invisible strip fills that gap
+   while the menu is open, so a pointer on its way down to the menu stays inside
+   .dd and the menu does not close before the items can be reached. */
+.dd.open::after { content:""; position:absolute; top:100%; inset-inline:0; height:8px; }
 .ddmenu a { display:block; padding:9px 16px; color:#141312 !important; text-decoration:none; font-size:0.92rem; }
 .ddmenu a:hover, .ddmenu a:focus-visible { background:#F5F4F0; }
 .ddmenu a.ok::after { content:" \2713"; color:#007A2A; font-weight:700; }

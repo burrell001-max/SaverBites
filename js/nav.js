@@ -4,7 +4,13 @@
  *   2. The phone "Menu" button (#sb-navtog / #sb-nav), shown below 780px.
  * The CSS does the showing and hiding: .dd.open .ddmenu and .nav.open.
  * This file only adds and removes those classes, and keeps aria-expanded true
- * and false to match. No text is changed, so it works in every language. */
+ * and false to match. No text is changed, so it works in every language.
+ *
+ * The menu box starts a few pixels below the button (css/style.css:
+ * top:calc(100% + 8px)), so a pointer that moves from the button down to the
+ * menu leaves the .dd wrapper on the way. A mouseleave there must not close the
+ * menu at once, or the items can never be reached. The close waits 160ms and is
+ * cancelled as soon as the pointer is back over the button or the menu. */
 (function () {
   'use strict';
 
@@ -38,9 +44,29 @@
     /* True while the menu is open only because the pointer is over it. */
     var byHover = false;
 
+    /* The pending hover close, so a pointer that comes back can cancel it. */
+    var closeTimer = null;
+
+    function cancelClose() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    }
+
+    function closeAfterPointerLeaves() {
+      cancelClose();
+      closeTimer = setTimeout(function () {
+        closeTimer = null;
+        byHover = false;
+        setDropdown(false);
+      }, 160);
+    }
+
     if (ddBtn && ddWrap) {
       ddBtn.addEventListener('click', function (e) {
         e.preventDefault();
+        cancelClose();
         if (!dropdownOpen()) {
           byHover = false;
           setDropdown(true);
@@ -54,18 +80,35 @@
         setDropdown(false);
       });
 
-      /* On a desktop screen, opening on hover matches the pointer. */
+      /* On a desktop screen, opening on hover matches the pointer. A touch
+         pointer is ignored here, so a tap only ever toggles the menu. */
       var wide = window.matchMedia('(hover:hover) and (min-width:781px)');
-      ddWrap.addEventListener('mouseenter', function () {
-        if (!wide.matches) return;
+      var enterEvent = window.PointerEvent ? 'pointerenter' : 'mouseenter';
+      var leaveEvent = window.PointerEvent ? 'pointerleave' : 'mouseleave';
+
+      function fromMouse(e) {
+        return !e.pointerType || e.pointerType === 'mouse';
+      }
+
+      ddWrap.addEventListener(enterEvent, function (e) {
+        if (!fromMouse(e) || !wide.matches) return;
+        cancelClose();
         if (!dropdownOpen()) {
           byHover = true;
           setDropdown(true);
         }
       });
-      ddWrap.addEventListener('mouseleave', function () {
-        if (!wide.matches) return;
-        byHover = false;
+
+      ddWrap.addEventListener(leaveEvent, function (e) {
+        if (!fromMouse(e) || !wide.matches) return;
+        closeAfterPointerLeaves();
+      });
+
+      /* Tabbing out of the menu closes it. */
+      ddWrap.addEventListener('focusout', function (e) {
+        if (!dropdownOpen()) return;
+        var next = e.relatedTarget;
+        if (!next || ddWrap.contains(next)) return;
         setDropdown(false);
       });
     }
@@ -83,12 +126,14 @@
     document.addEventListener('click', function (e) {
       if (!dropdownOpen()) return;
       if (ddWrap && ddWrap.contains(e.target)) return;
+      cancelClose();
       setDropdown(false);
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (dropdownOpen()) {
+        cancelClose();
         setDropdown(false);
         if (ddBtn) ddBtn.focus();
       }
