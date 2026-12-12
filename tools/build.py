@@ -12,10 +12,11 @@ The steps run in this order and the run stops at the first one that fails:
     4 ledger_row_ids.py    id on every ledger row
     5 prerender.py         language pages, canonicals, sitemap
     6 enhance_site.py      shared chrome and JSON-LD
-    7 price_audit.py       every ticket and listing card vs its ledger
-    8 audit.py             metadata, chrome, links and prices on every page
+    7 asset_versions.py    ?v= token on the style sheet and the two scripts
+    8 price_audit.py       every ticket and listing card vs its ledger
+    9 audit.py             metadata, chrome, links and prices on every page
 
-Steps 7 and 8 are read-only checks, so a broken footer, canonical or price stops
+Steps 8 and 9 are read-only checks, so a broken footer, canonical or price stops
 the run instead of shipping quietly. Verified fields in prices.json (checked,
 store, history, lastConfirmed, lastUpdated) survive step 1. A rebuild records a
 price only when the ledger price differs from the last one seen, so an unchanged
@@ -40,6 +41,7 @@ BUILD_STEPS = [
     ("ledger row ids", "ledger_row_ids.py"),
     ("language pages, canonicals, sitemap", "prerender.py"),
     ("shared chrome and JSON-LD", "enhance_site.py"),
+    ("version tokens on the shared files", "asset_versions.py"),
 ]
 
 CHECK_STEPS = [
