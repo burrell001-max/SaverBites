@@ -66,10 +66,10 @@ OG_LOCALE = {
     "ko": "ko_KR", "ar": "ar_AR",
 }
 
-# The language menu lists the five requested translations plus English. A page
-# that lives in one of the older folders keeps its own language in the list, so
-# the menu can never show a language the page is not in.
-MENU_LANGS = ["en", "es", "fr", "de", "pt", "it"]
+# The language menu lists every language the site has a folder for. A page that
+# lives in one of the older folders keeps its own language in the list, so the
+# menu can never show a language the page is not in.
+MENU_LANGS = ["en", "es", "fr", "de", "pt", "it", "nl", "ja", "ko", "ar"]
 MENU_NAMES = {
     "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch",
     "pt": "Português", "it": "Italiano", "nl": "Nederlands",
