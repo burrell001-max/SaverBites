@@ -85,7 +85,8 @@ LANG_MENU_RE = re.compile(
     r'[ \t]*<div class="sb-lang-mount">.*?</div>\r?\n?', re.S
 )
 LANG_SCRIPT_RE = re.compile(
-    r'[ \t]*<script[^>]*src="(?:\.\./)*js/lang-switch\.js"[^>]*>\s*</script>[ \t]*\r?\n?',
+    # the ?v= token that tools/asset_versions.py adds is part of the tag too
+    r'[ \t]*<script[^>]*src="(?:\.\./)*js/lang-switch\.js(?:\?[^"]*)?"[^>]*>\s*</script>[ \t]*\r?\n?',
     re.I,
 )
 HTML_TAG_RE = re.compile(r"(<html\b[^>]*\blang=\")([^\"]*)(\")", re.I)
