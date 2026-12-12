@@ -7,11 +7,10 @@ each of the 790 generated files. Re-running the script is safe: every step has
 a guard and a page that already carries the change is left alone.
 
 What it does, per page:
-  * replaces the four plain nav links with the Tools dropdown, a Guides link,
-    a Contact link and a mount point for the language switcher, keeping the
-    already-translated labels of the existing links;
-  * adds a Terms link to the footer navigation and links the language switcher
-    from the header;
+  * replaces the four plain nav links with the Recipes dropdown, Blog, Guide,
+    Price Tracker and Contact links, keeping the already-translated labels of
+    the existing links;
+  * adds a Terms link to the footer navigation;
   * adds the GoatCounter pageview script before </body>;
   * reserves a fixed-size leaderboard ad slot at the end of <main>;
   * adds WebSite/WebPage/Article/CollectionPage JSON-LD when the page has none;
@@ -30,49 +29,29 @@ GOAT_TAG = re.compile(r'[ \t]*<script[^>]*data-goatcounter="[^"]*"[^>]*src="//gc
 
 LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 
-# Short chrome strings that did not exist before this pass. The pages are
-# pre-rendered per language, so these are baked in like everything else.
+# The six header and footer words this pass writes, per language. The pages are
+# pre-rendered, so these are baked in like everything else.
 LABELS = {
-    "en": {"tools": "Tools", "guides": "Guides", "menu": "Menu", "ads": "Advertisement",
-           "terms": "Terms", "recipes": "Recipes", "site": "Site", "language": "Language",
-           "categories": "Categories", "recipes_guides": "Recipes & Guides",
-           "blog": "Blog", "sitemap": "Site Map"},
-    "es": {"tools": "Herramientas", "guides": "Guías", "menu": "Menú", "ads": "Publicidad",
-           "terms": "Términos", "recipes": "Recetas", "site": "Sitio", "language": "Idioma",
-           "categories": "Categorías", "recipes_guides": "Recetas y guías",
-           "blog": "Blog", "sitemap": "Mapa del sitio"},
-    "fr": {"tools": "Outils", "guides": "Guides", "menu": "Menu", "ads": "Publicité",
-           "terms": "Conditions", "recipes": "Recettes", "site": "Site", "language": "Langue",
-           "categories": "Catégories", "recipes_guides": "Recettes et guides",
-           "blog": "Blog", "sitemap": "Plan du site"},
-    "de": {"tools": "Werkzeuge", "guides": "Ratgeber", "menu": "Menü", "ads": "Anzeige",
-           "terms": "AGB", "recipes": "Rezepte", "site": "Website", "language": "Sprache",
-           "categories": "Kategorien", "recipes_guides": "Rezepte & Ratgeber",
-           "blog": "Blog", "sitemap": "Sitemap"},
-    "pt": {"tools": "Ferramentas", "guides": "Guias", "menu": "Menu", "ads": "Publicidade",
-           "terms": "Termos", "recipes": "Receitas", "site": "Site", "language": "Idioma",
-           "categories": "Categorias", "recipes_guides": "Receitas e guias",
-           "blog": "Blog", "sitemap": "Mapa do site"},
-    "it": {"tools": "Strumenti", "guides": "Guide", "menu": "Menu", "ads": "Pubblicità",
-           "terms": "Termini", "recipes": "Ricette", "site": "Sito", "language": "Lingua",
-           "categories": "Categorie", "recipes_guides": "Ricette e guide",
-           "blog": "Blog", "sitemap": "Mappa del sito"},
-    "nl": {"tools": "Hulpmiddelen", "guides": "Gidsen", "menu": "Menu", "ads": "Advertentie",
-           "terms": "Voorwaarden", "recipes": "Recepten", "site": "Site", "language": "Taal",
-           "categories": "Categorieën", "recipes_guides": "Recepten & gidsen",
-           "blog": "Blog", "sitemap": "Sitemap"},
-    "ja": {"tools": "ツール", "guides": "ガイド", "menu": "メニュー", "ads": "広告",
-           "terms": "利用規約", "recipes": "レシピ", "site": "サイト", "language": "言語",
-           "categories": "カテゴリー", "recipes_guides": "レシピとガイド",
-           "blog": "ブログ", "sitemap": "サイトマップ"},
-    "ko": {"tools": "도구", "guides": "가이드", "menu": "메뉴", "ads": "광고",
-           "terms": "이용약관", "recipes": "레시피", "site": "사이트", "language": "언어",
-           "categories": "카테고리", "recipes_guides": "레시피와 가이드",
-           "blog": "블로그", "sitemap": "사이트맵"},
-    "ar": {"tools": "أدوات", "guides": "أدلة", "menu": "القائمة", "ads": "إعلان",
-           "terms": "الشروط", "recipes": "وصفات", "site": "الموقع", "language": "اللغة",
-           "categories": "الفئات", "recipes_guides": "الوصفات والأدلة",
-           "blog": "المدونة", "sitemap": "خريطة الموقع"},
+    "en": {"menu": "Menu", "recipes": "Recipes", "categories": "Categories",
+           "blog": "Blog", "terms": "Terms", "ads": "Advertisement"},
+    "es": {"menu": "Menú", "recipes": "Recetas", "categories": "Categorías",
+           "blog": "Blog", "terms": "Términos", "ads": "Publicidad"},
+    "fr": {"menu": "Menu", "recipes": "Recettes", "categories": "Catégories",
+           "blog": "Blog", "terms": "Conditions", "ads": "Publicité"},
+    "de": {"menu": "Menü", "recipes": "Rezepte", "categories": "Kategorien",
+           "blog": "Blog", "terms": "AGB", "ads": "Anzeige"},
+    "pt": {"menu": "Menu", "recipes": "Receitas", "categories": "Categorias",
+           "blog": "Blog", "terms": "Termos", "ads": "Publicidade"},
+    "it": {"menu": "Menu", "recipes": "Ricette", "categories": "Categorie",
+           "blog": "Blog", "terms": "Termini", "ads": "Pubblicità"},
+    "nl": {"menu": "Menu", "recipes": "Recepten", "categories": "Categorieën",
+           "blog": "Blog", "terms": "Voorwaarden", "ads": "Advertentie"},
+    "ja": {"menu": "メニュー", "recipes": "レシピ", "categories": "カテゴリー",
+           "blog": "ブログ", "terms": "利用規約", "ads": "広告"},
+    "ko": {"menu": "메뉴", "recipes": "레시피", "categories": "카테고리",
+           "blog": "블로그", "terms": "이용약관", "ads": "광고"},
+    "ar": {"menu": "القائمة", "recipes": "وصفات", "categories": "الفئات",
+           "blog": "المدونة", "terms": "الشروط", "ads": "إعلان"},
 }
 
 
@@ -230,31 +209,6 @@ def add_footer_terms(text, lang):
     return text[:start] + footer + text[end:], True
 
 
-def reorder_navutil(text):
-    """Contact goes ahead of the Tools menu, so Tools and Guides sit next to the
-    language switcher. Idempotent: a navutil that already starts with Contact is
-    left alone."""
-    # Only the old Tools layout needed reordering; the current header has no
-    # Tools menu, so leave its order exactly as written.
-    if 'id="sb-toolsbtn"' not in text:
-        return text, False
-    start = text.find('<div class="navutil">')
-    if start == -1:
-        return text, False
-    dd = text.find('<div class="dd">', start)
-    if dd == -1 or "nav-contact" in text[start:dd]:
-        return text, False
-    m = re.search(r'\n[ \t]*<a class="nav-link nav-contact"[^>]*>.*?</a>', text[dd:], re.S)
-    if not m:
-        return text, False
-    anchor_start = dd + m.start()
-    anchor_end = dd + m.end()
-    anchor = text[anchor_start:anchor_end].strip()
-    text = text[:anchor_start] + text[anchor_end:]
-    dd = text.find('<div class="dd">', start)
-    return text[:dd] + anchor + "\n                    " + text[dd:], True
-
-
 def add_goatcounter(text):
     """Keep one SaverBites GoatCounter tag, on its own line before </head>."""
     eol = eol_of(text)
@@ -397,7 +351,7 @@ def run():
         p for lang in LANGS for p in (ROOT / lang).glob("*.html")
     )
 
-    changed = {"nav": 0, "order": 0, "terms": 0, "goat": 0, "ads": 0, "ld": 0,
+    changed = {"nav": 0, "terms": 0, "goat": 0, "ads": 0, "ld": 0,
                "dedupe": 0, "noindex": 0}
     for path in files:
         text = read(path)
@@ -406,8 +360,6 @@ def run():
 
         text, did = transform_nav(text, lang)
         changed["nav"] += did
-        text, did = reorder_navutil(text)
-        changed["order"] += did
         text, did = add_footer_terms(text, lang)
         changed["terms"] += did
         if path.name != "404.html":
