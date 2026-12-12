@@ -84,10 +84,20 @@
     });
   }
 
+  /* The id of the row that prices this ingredient on that page, when the
+     provenance names one, so the audit opens at the row rather than its top. */
+  function rowAnchor(item, slug) {
+    var match = (item.provenance || []).filter(function (pair) {
+      return pair.page === slug;
+    })[0];
+    return match && match.id ? "#" + match.id : "";
+  }
+
   function recipeLinks(item) {
     var langPrefix = pageLang === "en" ? "" : pageLang + "/";
     var links = item.recipes.map(function (slug) {
-      return '<a href="' + new URL(langPrefix + slug, root).href + '">' + pageLabel(slug) + "</a>";
+      return '<a href="' + new URL(langPrefix + slug, root).href + rowAnchor(item, slug) +
+        '">' + pageLabel(slug) + "</a>";
     });
     return links.join(", ") + ' <span>(' + item.recipes.length + ")</span>";
   }
