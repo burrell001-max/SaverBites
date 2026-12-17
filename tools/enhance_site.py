@@ -245,9 +245,22 @@ def add_ad_slot(text, lang):
         return text, False
     eol = eol_of(text)
     block = (
-        '        <div class="ad-wrap" aria-label="%s">' % labels_for(lang)["ads"] + eol
-        + '            <!-- AdSense: paste the 728x90 unit here. The slot height is reserved, so ads cannot shift the page. -->' + eol
-        + '            <div class="ad-slot ad-leaderboard"><span>%s</span></div>' % labels_for(lang)["ads"] + eol
+        '        <div class="ad-wrap" aria-label="Advertisement">' + eol
+        + '            <div class="ad-slot ad-leaderboard">' + eol
+        + '                <div class="ad-slot-label">ADVERTISEMENT</div>' + eol
+        + '                <div class="ad-box">' + eol
+        + '<script>' + eol
+        + '  atOptions = {' + eol
+        + "    'key' : '5a616e6bc64b3fbf7bc273b4a230b5af'," + eol
+        + "    'format' : 'iframe'," + eol
+        + "    'height' : 250," + eol
+        + "    'width' : 300," + eol
+        + "    'params' : {}" + eol
+        + '  };' + eol
+        + '</script>' + eol
+        + '<script data-cfasync="false" src="https://bicea.org/22/5a616e6bc64b3fbf7bc273b4a230b5af"></script>' + eol
+        + '                </div>' + eol
+        + '            </div>' + eol
         + '        </div>' + eol
     )
     return text.replace("</main>", block + "    </main>", 1), True
