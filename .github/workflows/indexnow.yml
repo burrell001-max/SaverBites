@@ -1,0 +1,19 @@
+name: Submit Sitemap URLs to IndexNow
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+jobs:
+  submit-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v2
+        with:
+          host: your-domain.com
+          api_key: ${{ secrets.INDEX_NOW_API_KEY }}
+          api_key_location: https://your-domain.com/${{ secrets.INDEX_NOW_API_KEY }}.txt
+          endpoint: bing, naver, seznam, yep
+          sitemap_locations: https://your-domain.com/sitemap.xml
