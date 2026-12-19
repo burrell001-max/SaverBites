@@ -43,7 +43,7 @@ File: `recipes/aglio-e-olio-pantry-staples.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/aglio-e-olio-pantry-staples.jpg"
+    "https://saverbites.xyz/images/aglio-e-olio-pantry-staples.jpg"
   ]
 }
 </script>
@@ -84,7 +84,7 @@ File: `recipes/baked-ziti-efficiency.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/baked-ziti-efficiency.jpg"
+    "https://saverbites.xyz/images/baked-ziti-efficiency.jpg"
   ]
 }
 </script>
@@ -125,7 +125,7 @@ File: `recipes/beef-and-barley-stew.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/beef-and-barley-stew.jpg"
+    "https://saverbites.xyz/images/beef-and-barley-stew.jpg"
   ]
 }
 </script>
@@ -169,7 +169,7 @@ File: `recipes/brown-butter-sage-matrix.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/brown-butter-sage-matrix.jpg"
+    "https://saverbites.xyz/images/brown-butter-sage-matrix.jpg"
   ]
 }
 </script>
@@ -216,7 +216,7 @@ File: `recipes/budget-jambalaya.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/budget-jambalaya.jpg"
+    "https://saverbites.xyz/images/budget-jambalaya.jpg"
   ]
 }
 </script>
@@ -262,7 +262,7 @@ File: `recipes/budget-pasta-salad-matrix.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/budget-pasta-salad-matrix.jpg"
+    "https://saverbites.xyz/images/budget-pasta-salad-matrix.jpg"
   ]
 }
 </script>
@@ -310,7 +310,7 @@ File: `recipes/bulk-pasta-boxed-vs-fresh.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/bulk-pasta-boxed-vs-fresh.jpg"
+    "https://saverbites.xyz/images/bulk-pasta-boxed-vs-fresh.jpg"
   ]
 }
 </script>
@@ -350,7 +350,7 @@ File: `recipes/cacio-e-pepe-blueprint.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/cacio-e-pepe-blueprint.webp"
+    "https://saverbites.xyz/images/cacio-e-pepe-blueprint.webp"
   ]
 }
 </script>
@@ -391,7 +391,7 @@ File: `recipes/carbonara-hard-cheese-guanciale.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/carbonara-hard-cheese-guanciale.jpg"
+    "https://saverbites.xyz/images/carbonara-hard-cheese-guanciale.jpg"
   ]
 }
 </script>
@@ -470,7 +470,7 @@ File: `recipes/chili-con-carne-bean-ratio.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/chili-con-carne-bean-ratio.jpg"
+    "https://saverbites.xyz/images/chili-con-carne-bean-ratio.jpg"
   ]
 }
 </script>
@@ -516,7 +516,7 @@ File: `recipes/coconut-curry-chickpeas.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/coconut-curry-chickpeas.jpg"
+    "https://saverbites.xyz/images/coconut-curry-chickpeas.jpg"
   ]
 }
 </script>
@@ -595,7 +595,7 @@ File: `recipes/crispy-tofu.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/crispy-tofu.jpg"
+    "https://saverbites.xyz/images/crispy-tofu.jpg"
   ]
 }
 </script>
@@ -640,7 +640,7 @@ File: `recipes/dry-vs-canned-black-beans.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/dry-vs-canned-black-beans.jpg"
+    "https://saverbites.xyz/images/dry-vs-canned-black-beans.jpg"
   ]
 }
 </script>
@@ -686,7 +686,7 @@ File: `recipes/egg-fried-rice-economics.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/egg-fried-rice-economics.jpg"
+    "https://saverbites.xyz/images/egg-fried-rice-economics.jpg"
   ]
 }
 </script>
@@ -802,7 +802,7 @@ File: `recipes/homemade-hummus.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/homemade-hummus.jpg"
+    "https://saverbites.xyz/images/homemade-hummus.jpg"
   ]
 }
 </script>
@@ -847,7 +847,7 @@ File: `recipes/lentil-and-sausage-stew.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/lentil-and-sausage-stew.jpg"
+    "https://saverbites.xyz/images/lentil-and-sausage-stew.jpg"
   ]
 }
 </script>
@@ -892,7 +892,7 @@ File: `recipes/lentil-bolognese.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/lentil-bolognese.jpg"
+    "https://saverbites.xyz/images/lentil-bolognese.jpg"
   ]
 }
 </script>
@@ -1013,7 +1013,7 @@ File: `recipes/one-pot-chicken-and-rice.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/one-pot-chicken-and-rice.jpg"
+    "https://saverbites.xyz/images/one-pot-chicken-and-rice.jpg"
   ]
 }
 </script>
@@ -1059,7 +1059,7 @@ File: `recipes/peanut-butter-noodle-sauce.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/peanut-butter-noodle-sauce.jpg"
+    "https://saverbites.xyz/images/peanut-butter-noodle-sauce.jpg"
   ]
 }
 </script>
@@ -1142,7 +1142,7 @@ File: `recipes/red-sauce-audit-whole-tomatoes.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/red-sauce-audit-whole-tomatoes.jpg"
+    "https://saverbites.xyz/images/red-sauce-audit-whole-tomatoes.jpg"
   ]
 }
 </script>
@@ -1187,7 +1187,7 @@ File: `recipes/roasted-chickpea-audit.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/roasted-chickpea-audit.jpg"
+    "https://saverbites.xyz/images/roasted-chickpea-audit.jpg"
   ]
 }
 </script>
@@ -1269,7 +1269,7 @@ File: `recipes/sheet-pan-seasonal-audit.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/sheet-pan-seasonal-audit.jpg"
+    "https://saverbites.xyz/images/sheet-pan-seasonal-audit.jpg"
   ]
 }
 </script>
@@ -1314,7 +1314,7 @@ File: `recipes/skillet-fajita-rice.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/skillet-fajita-rice.jpg"
+    "https://saverbites.xyz/images/skillet-fajita-rice.jpg"
   ]
 }
 </script>
@@ -1359,7 +1359,7 @@ File: `recipes/stovetop-mac-and-cheese.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/stovetop-mac-and-cheese.jpg"
+    "https://saverbites.xyz/images/stovetop-mac-and-cheese.jpg"
   ]
 }
 </script>
@@ -1409,7 +1409,7 @@ File: `recipes/stretching-the-protein-bolognese.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/stretching-the-protein-bolognese.jpg"
+    "https://saverbites.xyz/images/stretching-the-protein-bolognese.jpg"
   ]
 }
 </script>
@@ -1456,7 +1456,7 @@ File: `recipes/zero-waste-pesto.html`
     }
   ],
   "image": [
-    "https://burrell001-max.github.io/SaverBites/images/zero-waste-pesto.jpg"
+    "https://saverbites.xyz/images/zero-waste-pesto.jpg"
   ]
 }
 </script>

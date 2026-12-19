@@ -29,7 +29,7 @@ python3 tools/audit.py
 
 ## 2. Google Search Console
 
-1. Add the URL-prefix property `https://burrell001-max.github.io/SaverBites/`.
+1. Add the URL-prefix property `https://saverbites.xyz/`.
 2. Verify with the HTML file method and commit the file to the repository root.
 3. Submit `sitemap.xml` (one URL per page per language, with `priority`).
 4. Use URL Inspection on `index.html`, `blog.html` and one recipe page, and

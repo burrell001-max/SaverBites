@@ -21,7 +21,7 @@ import sys
 from url_map import DUPLICATE_RECIPES, canonical_path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_URL = "https://burrell001-max.github.io/SaverBites/"
+SITE_URL = "https://saverbites.xyz/"
 TODAY = datetime.date.today().isoformat()
 
 LANGS = [

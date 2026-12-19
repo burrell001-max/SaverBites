@@ -22,8 +22,8 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = "9f2c7b41d8a35e6c04b7f19d2a6c8e53"
-HOST = "burrell001-max.github.io"
-SITE = "https://%s/SaverBites/" % HOST
+HOST = "saverbites.xyz"
+SITE = "https://%s/" % HOST
 KEY_LOCATION = SITE + KEY + ".txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 

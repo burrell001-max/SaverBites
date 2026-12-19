@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://burrell001-max.github.io/SaverBites/"
+SITE = "https://saverbites.xyz/"
 GOAT = ('<script data-goatcounter="https://saverbites.goatcounter.com/count"\n'
         '        async src="//gc.zgo.at/count.js"></script>')
 GOAT_TAG = re.compile(r'[ \t]*<script[^>]*data-goatcounter="[^"]*"[^>]*src="//gc\.zgo\.at/count\.js"[^>]*>\s*</script>[ \t]*\r?\n?', re.I)

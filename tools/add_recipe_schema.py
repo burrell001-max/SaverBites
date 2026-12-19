@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_URL = "https://burrell001-max.github.io/SaverBites/"
+SITE_URL = "https://saverbites.xyz/"
 
 # Recipes whose card image is hosted on Unsplash instead of images/.
 EXTERNAL_IMAGES = {

@@ -1,7 +1,7 @@
 # SaverBites
 
 Static recipe site served from GitHub Pages at
-<https://burrell001-max.github.io/SaverBites/>. Plain HTML, one shared
+<https://saverbites.xyz/>. Plain HTML, one shared
 `css/style.css`, two small scripts (`js/nav.js`, `js/lang-switch.js`) and no
 build framework. English pages live at the repository root; every translation
 is a real page under `/es/`, `/fr/`, `/de/`, `/pt/`, `/it/`, `/nl/`, `/ja/`,

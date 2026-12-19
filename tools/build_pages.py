@@ -13,7 +13,7 @@ from add_recipe_dates import dates_for, first_seen, last_content_change
 from sb_content import RECIPES, POSTS, UNSPLASH
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://burrell001-max.github.io/SaverBites/"
+SITE = "https://saverbites.xyz/"
 
 
 def history_dates(root_path, copy_path=None):

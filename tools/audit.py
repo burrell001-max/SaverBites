@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://burrell001-max.github.io/SaverBites/"
+SITE = "https://saverbites.xyz/"
 LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

@@ -17,7 +17,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://burrell001-max.github.io/SaverBites/"
+SITE = "https://saverbites.xyz/"
 
 # English string -> {lang: translation}. A string missing here would silently
 # stay English on the other nine sites, so `t()` below refuses unknown text.
