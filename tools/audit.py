@@ -307,7 +307,7 @@ def check_claims(path, text):
 
 def main():
     pages = files()
-    counts = {"pages": len(pages), "goat": 0, "menu": 0, "hreflang": 0, "ads": 0,
+    counts = {"pages": len(pages), "goat": 0, "menu": 0, "hreflang": 0,
               "ld": 0, "canonical": 0}
     notes = []
     langs_seen = {}
@@ -329,11 +329,6 @@ def main():
         if "js/lang-switch.js" not in text:
             problems.append(rel + ": missing the js/lang-switch.js script tag")
 
-        if path.name != "404.html":
-            if 'class="ad-slot ad-leaderboard"' in text:
-                counts["ads"] += 1
-            else:
-                problems.append(rel + ": no reserved ad slot")
         if path.name == "404.html" and 'name="robots"' not in text:
             problems.append(rel + ": 404 page is not noindex")
 
@@ -480,8 +475,7 @@ def main():
 
     print("pages:", counts["pages"], "| ld blocks:", counts["ld"])
     print("goatcounter:", counts["goat"], "| language menu:", counts["menu"],
-          "| hreflang set:", counts["hreflang"],
-          "| ad slots:", counts["ads"], "| canonical:", counts["canonical"])
+          "| hreflang set:", counts["hreflang"], "| canonical:", counts["canonical"])
     print("html lang:", dict(sorted(langs_seen.items())))
     print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
           % (priced_entries, priced_rows, derived_rows))

@@ -33,25 +33,25 @@ LANGS = ["ar", "de", "es", "fr", "it", "ja", "ko", "nl", "pt"]
 # pre-rendered, so these are baked in like everything else.
 LABELS = {
     "en": {"menu": "Menu", "recipes": "Recipes", "categories": "Categories",
-           "blog": "Blog", "terms": "Terms", "ads": "Advertisement"},
+           "blog": "Blog", "terms": "Terms"},
     "es": {"menu": "Menú", "recipes": "Recetas", "categories": "Categorías",
-           "blog": "Blog", "terms": "Términos", "ads": "Publicidad"},
+           "blog": "Blog", "terms": "Términos"},
     "fr": {"menu": "Menu", "recipes": "Recettes", "categories": "Catégories",
-           "blog": "Blog", "terms": "Conditions", "ads": "Publicité"},
+           "blog": "Blog", "terms": "Conditions"},
     "de": {"menu": "Menü", "recipes": "Rezepte", "categories": "Kategorien",
-           "blog": "Blog", "terms": "AGB", "ads": "Anzeige"},
+           "blog": "Blog", "terms": "AGB"},
     "pt": {"menu": "Menu", "recipes": "Receitas", "categories": "Categorias",
-           "blog": "Blog", "terms": "Termos", "ads": "Publicidade"},
+           "blog": "Blog", "terms": "Termos"},
     "it": {"menu": "Menu", "recipes": "Ricette", "categories": "Categorie",
-           "blog": "Blog", "terms": "Termini", "ads": "Pubblicità"},
+           "blog": "Blog", "terms": "Termini"},
     "nl": {"menu": "Menu", "recipes": "Recepten", "categories": "Categorieën",
-           "blog": "Blog", "terms": "Voorwaarden", "ads": "Advertentie"},
+           "blog": "Blog", "terms": "Voorwaarden"},
     "ja": {"menu": "メニュー", "recipes": "レシピ", "categories": "カテゴリー",
-           "blog": "ブログ", "terms": "利用規約", "ads": "広告"},
+           "blog": "ブログ", "terms": "利用規約"},
     "ko": {"menu": "메뉴", "recipes": "레시피", "categories": "카테고리",
-           "blog": "블로그", "terms": "이용약관", "ads": "광고"},
+           "blog": "블로그", "terms": "이용약관"},
     "ar": {"menu": "القائمة", "recipes": "وصفات", "categories": "الفئات",
-           "blog": "المدونة", "terms": "الشروط", "ads": "إعلان"},
+           "blog": "المدونة", "terms": "الشروط"},
 }
 
 
@@ -238,33 +238,6 @@ def drop_duplicate_blog_ld(text):
     return (new, True) if n else (text, False)
 
 
-def add_ad_slot(text, lang):
-    if 'class="ad-slot' in text:
-        return text, False
-    if "</main>" not in text:
-        return text, False
-    eol = eol_of(text)
-    block = (
-        '        <div class="ad-wrap" aria-label="Advertisement">' + eol
-        + '            <div class="ad-slot ad-leaderboard">' + eol
-        + '                <div class="ad-slot-label">ADVERTISEMENT</div>' + eol
-        + '                <div class="ad-box">' + eol
-        + '<script>' + eol
-        + '  atOptions = {' + eol
-        + "    'key' : '5a616e6bc64b3fbf7bc273b4a230b5af'," + eol
-        + "    'format' : 'iframe'," + eol
-        + "    'height' : 250," + eol
-        + "    'width' : 300," + eol
-        + "    'params' : {}" + eol
-        + '  };' + eol
-        + '</script>' + eol
-        + '<script data-cfasync="false" src="https://bicea.org/22/5a616e6bc64b3fbf7bc273b4a230b5af"></script>' + eol
-        + '                </div>' + eol
-        + '            </div>' + eol
-        + '        </div>' + eol
-    )
-    return text.replace("</main>", block + "    </main>", 1), True
-
 
 def ld_script(obj, indent="    "):
     body = json.dumps(obj, indent=2, ensure_ascii=False)
@@ -364,7 +337,7 @@ def run():
         p for lang in LANGS for p in (ROOT / lang).glob("*.html")
     )
 
-    changed = {"nav": 0, "terms": 0, "goat": 0, "ads": 0, "ld": 0,
+    changed = {"nav": 0, "terms": 0, "goat": 0, "ld": 0,
                "dedupe": 0, "noindex": 0}
     for path in files:
         text = read(path)
@@ -375,9 +348,6 @@ def run():
         changed["nav"] += did
         text, did = add_footer_terms(text, lang)
         changed["terms"] += did
-        if path.name != "404.html":
-            text, did = add_ad_slot(text, lang)
-            changed["ads"] += did
         text, did = add_jsonld(text, lang, canonical, article_slugs, lastmods)
         changed["ld"] += did
         text, did = drop_duplicate_blog_ld(text)

@@ -550,23 +550,6 @@ def render():
             <p class="guide-cta"><a href="index.html">%(cta)s</a> <span aria-hidden="true">&rarr;</span></p>
         </div>
 
-        <div class="ad-wrap" aria-label="Advertisement">
-            <div class="ad-slot ad-leaderboard">
-                <div class="ad-slot-label">ADVERTISEMENT</div>
-                <div class="ad-box">
-<script>
-  atOptions = {
-    'key' : '5a616e6bc64b3fbf7bc273b4a230b5af',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/5a616e6bc64b3fbf7bc273b4a230b5af"></script>
-                </div>
-            </div>
-        </div>
     </main>
 
 %(footer)s
