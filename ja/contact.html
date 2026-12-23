@@ -143,10 +143,10 @@
 
             <div class="direct-email">
                 <div class="label">直接メール</div>
-                <a href="mailto:williamsconsultingsolutions68@gmail.com">williamsconsultingsolutions68@gmail.com</a>
+                <a href="mailto:info@saverbites.xyz">info@saverbites.xyz</a>
             </div>
 
-            <form id="sb-contact-form" action="mailto:williamsconsultingsolutions68@gmail.com" method="post" enctype="text/plain">
+            <form id="sb-contact-form" action="mailto:info@saverbites.xyz" method="post" enctype="text/plain">
                 <div>
                     <label for="name">名前</label>
                     <input type="text" id="name" name="name" autocomplete="name" required>
@@ -191,7 +191,7 @@
         event.preventDefault();
         var subject = 'SaverBites contact: ' + name;
         var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
-        window.location.href = 'mailto:williamsconsultingsolutions68@gmail.com'
+        window.location.href = 'mailto:info@saverbites.xyz'
           + '?subject=' + encodeURIComponent(subject)
           + '&body=' + encodeURIComponent(body);
       });
