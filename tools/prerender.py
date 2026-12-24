@@ -476,6 +476,16 @@ def set_head(html, rel_path, lang):
     return html
 
 
+def lang_script_token(html):
+    """The ?v= token asset_versions.py put on the language script, if any.
+
+    The script tag is removed and re-added on every build; keeping the token
+    makes that rewrite byte-identical, so an unchanged page stays unchanged.
+    """
+    m = re.search(r'js/lang-switch\.js(\?v=[0-9a-f]+)', html)
+    return m.group(1) if m else ""
+
+
 def strip_lang_menu(html):
     """Drop the menu a previous build left, so it is never run through the
     dictionary: the option names and the aria-label stay as written."""
@@ -506,7 +516,7 @@ def header_container_close(html):
     return -1
 
 
-def add_lang_menu(html, lang, depth):
+def add_lang_menu(html, lang, depth, script_token=""):
     """The language dropdown in the header, and its script.
 
     Added after the text is translated, so the option names stay in their own
@@ -542,7 +552,7 @@ def add_lang_menu(html, lang, depth):
         prefix = "" if lang == "en" else "../" * (depth + 1)
         if lang == "en" and depth:
             prefix = "../" * depth
-        tag = '<script src="%s%s" defer></script>' % (prefix, SCRIPT_TAG)
+        tag = '<script src="%s%s%s" defer></script>' % (prefix, SCRIPT_TAG, script_token)
         if "</body>" in html:
             html = html.replace("</body>", "    " + tag + newline + "</body>", 1)
         else:
@@ -596,16 +606,20 @@ def canonicalize_links(html, rel_path):
 
 
 def english_page(rel_path):
-    html = strip_lang_menu(read(os.path.join(ROOT, rel_path)))
+    raw = read(os.path.join(ROOT, rel_path))
+    token = lang_script_token(raw)
+    html = strip_lang_menu(raw)
     html = canonicalize_links(html, rel_path)
     html = HTML_TAG_RE.sub(lambda m: m.group(1) + "en" + m.group(3), html, count=1)
-    html = add_lang_menu(html, "en", rel_path.count("/"))
+    html = add_lang_menu(html, "en", rel_path.count("/"), token)
     return set_head(html, rel_path, "en")
 
 
 def translated_page(dicts, rel_path, lang):
     depth = rel_path.count("/")
-    html = strip_lang_menu(read(os.path.join(ROOT, rel_path)))
+    raw = read(os.path.join(ROOT, rel_path))
+    token = lang_script_token(raw)
+    html = strip_lang_menu(raw)
     html = process_ld(dicts, lang, html)
     html = process_tokens(dicts, lang, html, depth)
     html = HTML_TAG_RE.sub(
@@ -613,7 +627,7 @@ def translated_page(dicts, rel_path, lang):
     )
     if lang == "ar":
         html = re.sub(r"<html\b", '<html dir="rtl"', html, count=1)
-    html = add_lang_menu(html, lang, depth)
+    html = add_lang_menu(html, lang, depth, token)
     return set_head(html, rel_path, lang)
 
 
