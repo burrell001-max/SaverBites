@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/gfc-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W69QJRZX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -162,7 +163,7 @@
 
             <p class="pt-lead">Prices are the amounts used in our recipe audits. Your local prices may differ.</p>
             <p class="pt-lead">These are the ingredient prices used in our recipe audits &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
-            <p class="pt-lead">They are audit snapshots: a price is whatever was paid or recorded when the audit was written, and it will move with the store, the season and the region you shop in. Where a price line has not been confirmed yet, the table says <b>Not yet verified</b> rather than guessing. Ingredients are only marked as checked once a person has written down the month and the store.</p>
+            <p class="pt-lead">These figures are estimates taken from the ingredient ledgers on our recipe pages. They are not store-checked prices; prices vary by store, season and region. Each row is labelled Estimate until someone records a real store check.</p>
 
             <div class="pt-stats" aria-label="Tracker summary">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredients</span></div>
@@ -198,7 +199,7 @@
             <noscript><p class="pt-foot">This table is built from <code>prices.json</code> with JavaScript. Enable it to see the ingredient list, or open <code>prices.json</code> directly.</p></noscript>
 
             <div class="pt-foot">
-                <b>Where these numbers come from.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger. Nothing here is averaged, rounded or estimated. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one &mdash; the dry pasta line is the current example. Change indicators appear only after at least two dated history entries exist for an ingredient, so an empty table never looks like a trend.
+                <b>Where these numbers come from.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger and treated as an estimate, not a current store quote. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one. Change indicators appear only after at least two dated history entries exist for an ingredient.
             </div>
         </div>
     </main>

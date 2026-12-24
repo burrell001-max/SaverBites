@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+<script src="/gfc-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W69QJRZX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -162,7 +163,7 @@
 
             <p class="pt-lead">Os preços são os valores usados em nossas auditorias de receita. Os preços locais podem variar.</p>
             <p class="pt-lead">Estes são os preços dos ingredientes usados em nossas auditorias de receitas — os mesmos números impressos na tabela do livro razão em cada página de receita, detalhados por grama, mililitro ou item.</p>
-            <p class="pt-lead">Eles são instantâneos de auditoria: um preço é o que foi pago ou registrado quando a auditoria foi feita, e ele irá variar com a loja, a estação e a região em que você compra. Quando uma linha de preço ainda não foi confirmada, a tabela diz <b>Ainda não verificado</b> em vez de adivinhar. Os ingredientes só são marcados como verificados quando uma pessoa anotou o mês e a loja.</p>
+            <p class="pt-lead">Estes valores são estimativas retiradas das listas de ingredientes das nossas páginas de receitas. Não são preços verificados em loja; os preços variam por loja, estação e região. Cada linha é marcada como Estimativa até alguém registrar uma verificação real em loja.</p>
 
             <div class="pt-stats" aria-label="Resumo do rastreador">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredientes</span></div>
@@ -198,7 +199,7 @@
             <noscript><p class="pt-foot">Esta tabela é construída a partir de <code>prices.json</code> com JavaScript. Ative-o para ver a lista de ingredientes, ou abra <code>prices.json</code> diretamente.</p></noscript>
 
             <div class="pt-foot">
-                <b>De onde vêm esses números.</b> O custo de cada unidade é copiado da coluna “preço por unidade” do registro de ingredientes de uma receita. Nada aqui é calculado por média, arredondado ou estimado. Quando o mesmo ingrediente apresenta diferentes custos unitários em páginas de receitas diferentes, a linha mostra todos os valores em vez de escolher apenas um — a linha da massa seca é o exemplo atual. Indicadores de alteração aparecem somente após existirem pelo menos duas entradas históricas datadas para um ingrediente, então uma tabela vazia nunca se parece com uma tendência.
+                <b>De onde vêm estes números.</b> Cada custo por unidade é copiado da coluna «preço por unidade» da lista de ingredientes de uma receita e tratado como estimativa, não como preço atual de loja. Quando o mesmo ingrediente tem custos diferentes em páginas de receitas diferentes, a linha mostra todos os valores em vez de escolher um. Indicadores de mudança só aparecem depois de pelo menos duas entradas datadas para um ingrediente.
             </div>
         </div>
     </main>

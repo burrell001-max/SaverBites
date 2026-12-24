@@ -1,14 +1,14 @@
 {
-  "lastUpdated": "TODO",
-  "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. Prices vary by store and region; a recipe audit is a snapshot, not a current quote.",
+  "lastUpdated": null,
+  "note": "All unit costs are estimates based on the ingredient ledgers on the recipe pages. They are not store-checked prices; prices vary by store, region and season.",
   "ingredients": [
     {
       "name": "All-purpose flour",
       "slug": "all-purpose-flour",
       "unit": "g",
       "unitCost": 0.001,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -35,8 +35,8 @@
       "slug": "all-purpose-flour-butter-roux",
       "unit": "g",
       "unitCost": 0.006667,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -70,8 +70,8 @@
       "slug": "baking-soda",
       "unit": "g",
       "unitCost": 0.002,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -105,8 +105,8 @@
       "slug": "beef-chuck-stew-meat",
       "unit": "g",
       "unitCost": 0.014,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -133,8 +133,8 @@
       "slug": "black-pepper",
       "unit": "g",
       "unitCost": 0.015,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -174,8 +174,8 @@
       "slug": "bouillon-aromatics",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "beef-and-barley-stew.html",
@@ -211,8 +211,8 @@
       "slug": "canned-crushed-tomatoes",
       "unit": "g",
       "unitCost": 0.0015,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -260,8 +260,8 @@
       "slug": "cornstarch",
       "unit": "g",
       "unitCost": 0.005,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -288,8 +288,8 @@
       "slug": "crushed-red-pepper-flakes",
       "unit": "g",
       "unitCost": 0.016667,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -323,8 +323,8 @@
       "slug": "dark-soy-sauce",
       "unit": "ml",
       "unitCost": 0.008,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -351,8 +351,8 @@
       "slug": "dried-chickpeas",
       "unit": "g",
       "unitCost": 0.002,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -379,8 +379,8 @@
       "slug": "dry-brown-green-lentils",
       "unit": "g",
       "unitCost": 0.003,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -407,8 +407,8 @@
       "slug": "dry-pasta",
       "unit": "g",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "baked-ziti-efficiency.html",
@@ -501,8 +501,8 @@
       "slug": "extra-firm-tofu",
       "unit": "g",
       "unitCost": 0.004,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -529,8 +529,8 @@
       "slug": "fresh-garlic",
       "unit": "g",
       "unitCost": 0.006,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -564,8 +564,8 @@
       "slug": "fresh-garlic-olive-oil-drizzle",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "homemade-hummus.html"
@@ -587,8 +587,8 @@
       "slug": "fresh-lemon-juice-1-large-lemon",
       "unit": "each",
       "unitCost": 0.45,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -615,8 +615,8 @@
       "slug": "fresh-lemons",
       "unit": "each",
       "unitCost": 0.4,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -643,8 +643,8 @@
       "slug": "fresh-parsley",
       "unit": "g",
       "unitCost": 0.01,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -678,8 +678,8 @@
       "slug": "garlic-vegetable-cooking-oil",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "baked-ziti-efficiency.html"
@@ -701,8 +701,8 @@
       "slug": "garlic-powder-sea-salt",
       "unit": "g",
       "unitCost": 0.01,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -736,8 +736,8 @@
       "slug": "garlic-oregano-cooking-oil",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "one-pan-pasta.html"
@@ -759,8 +759,8 @@
       "slug": "granulated-sugar-rice-vinegar",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "crispy-tofu.html"
@@ -782,8 +782,8 @@
       "slug": "grated-parmesan",
       "unit": "g",
       "unitCost": 0.018,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -810,8 +810,8 @@
       "slug": "guanciale-or-pancetta",
       "unit": "g",
       "unitCost": 0.028,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -838,8 +838,8 @@
       "slug": "kosher-salt-water",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "cacio-e-pepe-blueprint.html"
@@ -861,8 +861,8 @@
       "slug": "lean-ground-beef-80-20",
       "unit": "g",
       "unitCost": 0.011,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -889,8 +889,8 @@
       "slug": "low-moisture-mozzarella",
       "unit": "g",
       "unitCost": 0.0095,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -917,8 +917,8 @@
       "slug": "mirepoix-base-onion-carrot-celery",
       "unit": "g",
       "unitCost": 0.002,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -952,8 +952,8 @@
       "slug": "olive-or-neutral-cooking-oil",
       "unit": "ml",
       "unitCost": 0.008,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -980,8 +980,8 @@
       "slug": "pearled-barley",
       "unit": "g",
       "unitCost": 0.002,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1008,8 +1008,8 @@
       "slug": "pecorino-romano",
       "unit": "g",
       "unitCost": 0.021,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1036,8 +1036,8 @@
       "slug": "pecorino-romano-parmesan-blend",
       "unit": "g",
       "unitCost": 0.02,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1065,8 +1065,8 @@
       "slug": "red-kidney-beans-canned-drained",
       "unit": "g",
       "unitCost": 0.0016,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1093,8 +1093,8 @@
       "slug": "russet-potato",
       "unit": "g",
       "unitCost": 0.0016,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1121,8 +1121,8 @@
       "slug": "skin-on-bone-in-chicken-thighs",
       "unit": "g",
       "unitCost": 0.005,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1149,8 +1149,8 @@
       "slug": "spice-mix-chili-cumin-cocoa",
       "unit": "g",
       "unitCost": 0.014,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1184,8 +1184,8 @@
       "slug": "tahini",
       "unit": "g",
       "unitCost": 0.014,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1212,8 +1212,8 @@
       "slug": "toasted-sesame-oil",
       "unit": "ml",
       "unitCost": 0.024,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1240,8 +1240,8 @@
       "slug": "tomato-paste",
       "unit": "g",
       "unitCost": 0.011,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1268,8 +1268,8 @@
       "slug": "tomato-paste-soy-sauce",
       "unit": "each",
       "unitCost": null,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
         "beef-and-barley-stew.html"
@@ -1291,8 +1291,8 @@
       "slug": "unsalted-butter-vegetable-oil",
       "unit": "each",
       "unitCost": 0.008,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1320,8 +1320,8 @@
       "slug": "whole-milk",
       "unit": "ml",
       "unitCost": 0.0012,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1348,8 +1348,8 @@
       "slug": "yellow-onion",
       "unit": "g",
       "unitCost": 0.0014,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1383,8 +1383,8 @@
       "slug": "yellow-onion-dried-herbs",
       "unit": "g",
       "unitCost": 0.002258,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1418,8 +1418,8 @@
       "slug": "yellow-onion-fresh-garlic",
       "unit": "each",
       "unitCost": 0.003,
-      "checked": "TODO",
-      "store": "TODO",
+      "checked": "Estimate",
+      "store": "recipe ledger estimate",
       "lastConfirmed": "2026-12-06",
       "history": [
         {

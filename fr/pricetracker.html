@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script src="/gfc-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W69QJRZX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -162,7 +163,7 @@
 
             <p class="pt-lead">Les prix correspondent aux quantités utilisées lors de nos audits de recette. Les prix locaux peuvent varier.</p>
             <p class="pt-lead">Voici les prix des ingrédients utilisés dans nos audits de recettes — les mêmes chiffres imprimés dans le tableau du grand livre sur chaque page de recette, décomposés par gramme, millilitre ou article.</p>
-            <p class="pt-lead">Ce sont des instantanés d'audit : un prix est ce qui a été payé ou enregistré lorsque l'audit a été réalisé, et il évoluera en fonction du magasin, de la saison et de la région où vous faites vos courses. Lorsqu'une ligne de prix n'a pas encore été confirmée, le tableau indique <b>Pas encore vérifié</b> plutôt que de deviner. Les ingrédients ne sont marqués comme vérifiés qu'une fois qu'une personne a noté le mois et le magasin.</p>
+            <p class="pt-lead">Ces chiffres sont des estimations tirées des listes d’ingrédients de nos pages de recettes. Ce ne sont pas des prix vérifiés en magasin ; les prix varient selon le magasin, la saison et la région. Chaque ligne porte la mention Estimation jusqu’à ce qu’une vraie vérification en magasin soit enregistrée.</p>
 
             <div class="pt-stats" aria-label="Résumé du suivi">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingrédients</span></div>
@@ -198,7 +199,7 @@
             <noscript><p class="pt-foot">Cette table est construite à partir de <code>prices.json</code> avec JavaScript. Activez-le pour voir la liste des ingrédients, ou ouvrez <code>prices.json</code> directement.</p></noscript>
 
             <div class="pt-foot">
-                <b>À l'origine de ces chiffres.</b> Chaque coût unitaire est copié depuis la colonne « prix par unité » du registre des ingrédients d'une recette. Rien ici n'est moyenné, arrondi ou estimé. Lorsque le même ingrédient a des coûts unitaires différents sur différentes pages de recettes, la ligne montre toutes les valeurs au lieu de n'en choisir qu'une — la ligne des pâtes sèches est l'exemple actuel. Les indicateurs de changement apparaissent seulement après qu'au moins deux entrées historiques datées existent pour un ingrédient, donc une table vide ne ressemble jamais à une tendance.
+                <b>D’où viennent ces chiffres.</b> Chaque coût unitaire est copié de la colonne « prix par unité » de la liste d’ingrédients d’une recette et traité comme une estimation, pas comme un prix actuel en magasin. Lorsque le même ingrédient a des coûts différents sur plusieurs pages de recettes, la ligne affiche toutes les valeurs au lieu d’en choisir une. Les indicateurs de variation n’apparaissent qu’après au moins deux entrées datées pour un ingrédient.
             </div>
         </div>
     </main>

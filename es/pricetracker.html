@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="/gfc-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W69QJRZX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -162,7 +163,7 @@
 
             <p class="pt-lead">Los precios corresponden a las cantidades usadas en nuestras auditorías de recetas. Los precios locales pueden variar.</p>
             <p class="pt-lead">Estos son los precios de los ingredientes utilizados en nuestras auditorías de recetas: los mismos números impresos en la tabla del libro mayor en cada página de receta, desglosados por gramo, mililitro o unidad.</p>
-            <p class="pt-lead">Son capturas de auditoría: un precio es lo que se pagó o registró cuando se realizó la auditoría, y cambiará según la tienda, la temporada y la región en la que compres. Donde una línea de precio aún no ha sido confirmada, la tabla dice <b>Aún no verificado</b> en lugar de adivinar. Los ingredientes solo se marcan como verificados una vez que una persona ha anotado el mes y la tienda.</p>
+            <p class="pt-lead">Estos valores son estimaciones tomadas de las listas de ingredientes de nuestras páginas de recetas. No son precios comprobados en tienda; los precios varían según la tienda, la temporada y la región. Cada fila se marca como Estimación hasta que alguien registre una comprobación real en tienda.</p>
 
             <div class="pt-stats" aria-label="Resumen del rastreador">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredientes</span></div>
@@ -198,7 +199,7 @@
             <noscript><p class="pt-foot">Esta mesa está construida a partir de <code>prices.json</code> con JavaScript. Actívalo para ver la lista de ingredientes, o abre <code>prices.json</code> directamente.</p></noscript>
 
             <div class="pt-foot">
-                <b>De dónde provienen estos números.</b> Cada costo por unidad se copia de la columna “precio por unidad” del libro de ingredientes de una receta. Nada aquí se promedia, redondea o estima. Cuando el mismo ingrediente tiene diferentes costos por unidad en distintas páginas de recetas, la fila muestra todos los valores en lugar de escoger uno; la línea de pasta seca es el ejemplo actual. Los indicadores de cambio aparecen solo después de que existan al menos dos entradas de historial fechadas para un ingrediente, por lo que una tabla vacía nunca parece una tendencia.
+                <b>De dónde salen estos números.</b> Cada coste por unidad se copia de la columna «precio por unidad» de la lista de ingredientes de una receta y se trata como una estimación, no como un precio actual de tienda. Cuando un mismo ingrediente tiene costes distintos en distintas páginas de recetas, la fila muestra todos los valores en vez de elegir uno. Los indicadores de cambio solo aparecen cuando existen al menos dos entradas con fecha para un ingrediente.
             </div>
         </div>
     </main>

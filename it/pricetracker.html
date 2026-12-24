@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<script src="/gfc-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W69QJRZX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -162,7 +163,7 @@
 
             <p class="pt-lead">I prezzi sono gli importi utilizzati nelle nostre verifiche della ricetta. I prezzi locali possono differire.</p>
             <p class="pt-lead">Questi sono i prezzi degli ingredienti utilizzati nelle nostre verifiche delle ricette — gli stessi numeri stampati nella tabella del registro su ogni pagina della ricetta, suddivisi per grammo, millilitro o unità.</p>
-            <p class="pt-lead">Si tratta di istantanee delle verifiche: un prezzo è ciò che è stato pagato o registrato al momento della scrittura della verifica, e varierà a seconda del negozio, della stagione e della regione in cui si fa la spesa. Quando una linea di prezzo non è ancora stata confermata, la tabella indica <b>Non ancora verificato</b> piuttosto che fare ipotesi. Gli ingredienti vengono contrassegnati come controllati solo una volta che una persona ha scritto il mese e il negozio.</p>
+            <p class="pt-lead">Questi valori sono stime ricavate dagli elenchi degli ingredienti nelle nostre pagine di ricette. Non sono prezzi verificati in negozio; i prezzi variano per negozio, stagione e regione. Ogni riga è indicata come Stima finché qualcuno non registra una verifica reale in negozio.</p>
 
             <div class="pt-stats" aria-label="Riepilogo del tracker">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredienti</span></div>
@@ -198,7 +199,7 @@
             <noscript><p class="pt-foot">Questa tabella è costruita da <code>prices.json</code> con JavaScript. Attivalo per vedere la lista degli ingredienti, o apri <code>prices.json</code> direttamente.</p></noscript>
 
             <div class="pt-foot">
-                <b>Da dove provengono questi numeri.</b> Ogni costo unitario viene copiato dalla colonna “prezzo per unità” del registro degli ingredienti di una ricetta. Nulla qui è mediato, arrotondato o stimato. Quando lo stesso ingrediente ha costi unitari diversi in pagine di ricette differenti, la riga mostra ogni valore invece di sceglierne uno — la linea della pasta secca è l'esempio attuale. Gli indicatori di variazione appaiono solo dopo che esistono almeno due voci storiche datate per un ingrediente, quindi una tabella vuota non appare mai come una tendenza.
+                <b>Da dove vengono questi numeri.</b> Ogni costo unitario è copiato dalla colonna «prezzo per unità» dell’elenco ingredienti di una ricetta ed è trattato come stima, non come prezzo attuale di negozio. Se lo stesso ingrediente ha costi diversi in pagine di ricette diverse, la riga mostra tutti i valori invece di sceglierne uno. Gli indicatori di variazione compaiono solo dopo almeno due voci datate per un ingrediente.
             </div>
         </div>
     </main>

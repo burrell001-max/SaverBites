@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="/gfc-consent.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W69QJRZX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -162,7 +163,7 @@
 
             <p class="pt-lead">Die Preise entsprechen den in unseren Rezeptüberprüfungen verwendeten Mengen. Ihre lokalen Preise können abweichen.</p>
             <p class="pt-lead">Dies sind die Zutatenpreise, die in unseren Rezeptprüfungen verwendet werden – dieselben Zahlen, die in der Kontotabelle auf jeder Rezeptseite gedruckt sind, aufgeschlüsselt nach Gramm, Milliliter oder Stück.</p>
-            <p class="pt-lead">Es handelt sich um Prüfungs-Schnappschüsse: Ein Preis ist das, was bezahlt oder aufgezeichnet wurde, als die Prüfung erstellt wurde, und er kann je nach Geschäft, Saison und Region, in der Sie einkaufen, schwanken. Wenn eine Preiszeile noch nicht bestätigt wurde, steht in der Tabelle <b>Noch nicht überprüft</b> anstatt zu raten. Zutaten werden erst dann als überprüft markiert, wenn eine Person den Monat und das Geschäft eingetragen hat.</p>
+            <p class="pt-lead">Diese Werte sind Schätzungen aus den Zutatenlisten unserer Rezeptseiten. Es sind keine im Geschäft geprüften Preise; Preise schwanken je nach Geschäft, Saison und Region. Jede Zeile ist als Schätzung gekennzeichnet, bis jemand eine echte Ladenprüfung einträgt.</p>
 
             <div class="pt-stats" aria-label="Tracker-Zusammenfassung">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Zutaten</span></div>
@@ -198,7 +199,7 @@
             <noscript><p class="pt-foot">Dieser Tisch ist gebaut aus <code>prices.json</code> mit JavaScript. Aktivieren Sie es, um die Zutatenliste zu sehen, oder öffnen Sie <code>prices.json</code> direkt.</p></noscript>
 
             <div class="pt-foot">
-                <b>Woher diese Zahlen stammen.</b> Jeder Stückpreis wird aus der Spalte „Preis pro Einheit“ des Zutatenbuchs eines Rezepts übernommen. Nichts hier wird gemittelt, gerundet oder geschätzt. Wenn dieselbe Zutat auf verschiedenen Rezeptseiten unterschiedliche Stückpreise hat, zeigt die Zeile jeden Wert an, anstatt einen auszuwählen — die Zeile mit der trockenen Pasta ist das aktuelle Beispiel. Änderungsindikatoren erscheinen nur, nachdem mindestens zwei datierte Einträge in der Historie für eine Zutat vorhanden sind, sodass eine leere Tabelle niemals wie ein Trend aussieht.
+                <b>Woher diese Zahlen kommen.</b> Jeder Einheitspreis wird aus der Spalte „Preis pro Einheit“ der Zutatenliste eines Rezepts übernommen und als Schätzung behandelt, nicht als aktuelles Angebot im Geschäft. Wenn dieselbe Zutat auf verschiedenen Rezeptseiten unterschiedliche Einheitspreise hat, zeigt die Zeile alle Werte statt einen auszuwählen. Änderungsanzeigen erscheinen erst, wenn mindestens zwei datierte Einträge für eine Zutat vorliegen.
             </div>
         </div>
     </main>

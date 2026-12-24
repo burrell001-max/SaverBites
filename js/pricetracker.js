@@ -10,6 +10,19 @@
   var root = new URL("../", script.src);           // site root, whatever the depth
   var dataUrl = new URL("../prices.json", script.src);
   var pageLang = (document.documentElement.lang || "en").toLowerCase().split("-")[0];
+  var L = {
+    en: { est: "Estimate", src: "from recipe ledger, not a store price", none: "estimates only — no store check date recorded" },
+    de: { est: "Schätzung", src: "aus dem Rezeptbuch, kein Ladenpreis", none: "nur Schätzungen – kein Datum der Ladenprüfung" },
+    es: { est: "Estimación", src: "del libro de recetas, no es precio de tienda", none: "solo estimaciones: sin fecha de comprobación en tienda" },
+    fr: { est: "Estimation", src: "du carnet de recettes, pas un prix en magasin", none: "estimations uniquement — aucune date de vérification en magasin" },
+    it: { est: "Stima", src: "dal ricettario, non è un prezzo di negozio", none: "solo stime — nessuna data di verifica in negozio" },
+    pt: { est: "Estimativa", src: "do livro de receitas, não é preço de loja", none: "apenas estimativas — sem data de verificação em loja" },
+    nl: { est: "Schatting", src: "uit het receptenboek, geen winkelprijs", none: "alleen schattingen — geen datum van winkelcontrole" },
+    ja: { est: "推定値", src: "レシピの台帳による推定で、店頭価格ではありません", none: "推定値のみ — 店頭確認日は未記録" },
+    ko: { est: "추정치", src: "레시피 원가표 기준이며 매장 가격이 아닙니다", none: "추정치만 제공 — 매장 확인 날짜 없음" },
+    ar: { est: "تقدير", src: "من سجل الوصفات وليس سعر متجر", none: "تقديرات فقط — لا يوجد تاريخ تحقق من المتجر" }
+  };
+  var TX = L[pageLang] || L.en;
 
   var state = { items: [], sort: "name", dir: "asc", query: "" };
 
@@ -70,9 +83,10 @@
     if (first) dates.push("first seen " + first);
     if (confirmed) dates.push("last checked " + confirmed);
     var seen = dates.length ? '<span class="pt-note">' + dates.join(" · ") + "</span>" : "";
-    if (!item.checked || item.checked === "TODO") {
-      return '<span class="pt-conflict">Not yet verified</span>' +
-        '<span class="pt-note">month and store not recorded</span>' + seen;
+    if (!item.checked || item.checked === "TODO" || item.checked === "Estimate") {
+      return '<span class="pt-conflict">' + TX.est + '</span>' +
+        '<span class="pt-note">' + TX.src + '</span>' +
+        (first ? '<span class="pt-note">first seen ' + first + "</span>" : "");
     }
     var store = (!item.store || item.store === "TODO") ? "store not yet recorded" : item.store;
     return item.checked + '<span class="pt-note">' + store + "</span>" + seen;
@@ -169,7 +183,7 @@
       return item.unitCost === null || item.unitCost === undefined ? -1 : item.unitCost;
     }
     if (key === "recipes") return (item.recipes || []).length;
-    if (key === "checked") return (item.checked || "TODO") === "TODO" ? "zzz" : item.checked;
+    if (key === "checked") return (!item.checked || item.checked === "TODO" || item.checked === "Estimate") ? "zzz" : item.checked;
     if (key === "trend") {
       var trend = trendOf(item);
       return trend ? trend.pct : -Infinity;
@@ -263,7 +277,7 @@
   function setUpdated(value) {
     var el = document.getElementById("pt-updated");
     if (!value || value === "TODO") {
-      el.textContent = "date not confirmed yet";
+      el.textContent = TX.none;
       return;
     }
     el.textContent = value;
