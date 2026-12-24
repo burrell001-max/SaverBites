@@ -134,8 +134,10 @@ def page_files():
     for path in pages:
         item = os.path.relpath(path, ROOT).replace(os.sep, "/")
         name = os.path.basename(item)
-        # stray duplicate uploads ("recipes x.html") and the recipes/recipes/ copies
-        if name.startswith("recipes ") or item.startswith("recipes/recipes/"):
+        # stray duplicate uploads ("recipes x.html"), the recipes/recipes/
+        # copies, and Google site verification tokens (plain text, not pages)
+        if (name.startswith("recipes ") or item.startswith("recipes/recipes/")
+                or re.match(r"google[0-9a-f]+\.html$", name)):
             continue
         rel.append(item)
     return sorted(rel)
