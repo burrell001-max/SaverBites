@@ -145,7 +145,9 @@
       "recipes": [
         "cacio-e-pepe-blueprint.html",
         "carbonara-hard-cheese-guanciale.html",
-        "lemon-pepper-chicken.html"
+        "chicken-noodle-soup.html",
+        "lemon-pepper-chicken.html",
+        "lentil-cottage-pie.html"
       ],
       "ledgerLabels": [
         "Whole Black Peppercorns",
@@ -164,7 +166,17 @@
         },
         {
           "label": "Coarsely Cracked Black Pepper",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-coarsely-cracked-black-pepper"
+        },
+        {
+          "label": "Coarsely Cracked Black Pepper",
           "page": "lemon-pepper-chicken.html",
+          "id": "ledger-coarsely-cracked-black-pepper"
+        },
+        {
+          "label": "Coarsely Cracked Black Pepper",
+          "page": "lentil-cottage-pie.html",
           "id": "ledger-coarsely-cracked-black-pepper"
         }
       ]
@@ -389,12 +401,18 @@
         }
       ],
       "recipes": [
+        "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
       ],
       "ledgerLabels": [
         "Dry Brown/Green Lentils"
       ],
       "provenance": [
+        {
+          "label": "Dry Brown/Green Lentils",
+          "page": "lentil-cottage-pie.html",
+          "id": "ledger-dry-brown-green-lentils"
+        },
         {
           "label": "Dry Brown/Green Lentils",
           "page": "loaded-lentil-stew.html",
@@ -414,6 +432,7 @@
         "baked-ziti-efficiency.html",
         "cacio-e-pepe-blueprint.html",
         "carbonara-hard-cheese-guanciale.html",
+        "chicken-noodle-soup.html",
         "creamy-tomato-pasta.html",
         "garlic-oil-pasta.html",
         "garlic-parmesan-noodles.html",
@@ -435,6 +454,11 @@
           "label": "Rigatoni or Spaghetti No. 5",
           "page": "carbonara-hard-cheese-guanciale.html",
           "id": "ledger-rigatoni-or-spaghetti-no-5"
+        },
+        {
+          "label": "Long pasta (spaghetti or fettuccine)",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-long-pasta-spaghetti-or-fettuccine"
         },
         {
           "label": "Dry Penne or Rigatoni Shapes",
@@ -491,6 +515,7 @@
           "recipes": [
             "cacio-e-pepe-blueprint.html",
             "carbonara-hard-cheese-guanciale.html",
+            "chicken-noodle-soup.html",
             "garlic-parmesan-noodles.html"
           ]
         }
@@ -539,14 +564,21 @@
         }
       ],
       "recipes": [
+        "chicken-noodle-soup.html",
         "garlic-oil-pasta.html",
-        "garlic-parmesan-noodles.html"
+        "garlic-parmesan-noodles.html",
+        "lentil-cottage-pie.html"
       ],
       "ledgerLabels": [
         "Fresh Garlic Bulbs (Slipped)",
         "Fresh garlic"
       ],
       "provenance": [
+        {
+          "label": "Fresh garlic",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-fresh-garlic"
+        },
         {
           "label": "Fresh Garlic Bulbs (Slipped)",
           "page": "garlic-oil-pasta.html",
@@ -555,6 +587,11 @@
         {
           "label": "Fresh garlic",
           "page": "garlic-parmesan-noodles.html",
+          "id": "ledger-fresh-garlic"
+        },
+        {
+          "label": "Fresh garlic",
+          "page": "lentil-cottage-pie.html",
           "id": "ledger-fresh-garlic"
         }
       ]
@@ -653,12 +690,18 @@
         }
       ],
       "recipes": [
+        "chicken-noodle-soup.html",
         "garlic-oil-pasta.html"
       ],
       "ledgerLabels": [
         "Fresh Parsley / Pantry Herb Stock"
       ],
       "provenance": [
+        {
+          "label": "Fresh Parsley / Pantry Herb Stock",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-fresh-parsley-pantry-herb-stock"
+        },
         {
           "label": "Fresh Parsley / Pantry Herb Stock",
           "page": "garlic-oil-pasta.html",
@@ -842,7 +885,9 @@
       "store": "recipe ledger estimate",
       "history": [],
       "recipes": [
-        "cacio-e-pepe-blueprint.html"
+        "cacio-e-pepe-blueprint.html",
+        "chicken-noodle-soup.html",
+        "lentil-cottage-pie.html"
       ],
       "ledgerLabels": [
         "Kosher Salt & Water asset"
@@ -851,6 +896,16 @@
         {
           "label": "Kosher Salt & Water asset",
           "page": "cacio-e-pepe-blueprint.html",
+          "id": "ledger-kosher-salt-water-asset"
+        },
+        {
+          "label": "Kosher Salt & Water asset",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-kosher-salt-water-asset"
+        },
+        {
+          "label": "Kosher Salt & Water asset",
+          "page": "lentil-cottage-pie.html",
           "id": "ledger-kosher-salt-water-asset"
         }
       ],
@@ -928,6 +983,8 @@
       ],
       "recipes": [
         "beef-and-barley-stew.html",
+        "chicken-noodle-soup.html",
+        "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
       ],
       "ledgerLabels": [
@@ -938,6 +995,16 @@
         {
           "label": "Mirepoix Base (Onions, Carrots, Celery)",
           "page": "beef-and-barley-stew.html",
+          "id": "ledger-mirepoix-base-onions-carrots-celery"
+        },
+        {
+          "label": "Mirepoix Base (Onions, Carrots, Celery)",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-mirepoix-base-onions-carrots-celery"
+        },
+        {
+          "label": "Mirepoix Base (Onions, Carrots, Celery)",
+          "page": "lentil-cottage-pie.html",
           "id": "ledger-mirepoix-base-onions-carrots-celery"
         },
         {
@@ -962,7 +1029,9 @@
         }
       ],
       "recipes": [
-        "garlic-oil-pasta.html"
+        "chicken-noodle-soup.html",
+        "garlic-oil-pasta.html",
+        "lentil-cottage-pie.html"
       ],
       "ledgerLabels": [
         "Pure Olive/Neutral Oil Lipid Matrix"
@@ -970,7 +1039,17 @@
       "provenance": [
         {
           "label": "Pure Olive/Neutral Oil Lipid Matrix",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-pure-olive-neutral-oil-lipid-matrix"
+        },
+        {
+          "label": "Pure Olive/Neutral Oil Lipid Matrix",
           "page": "garlic-oil-pasta.html",
+          "id": "ledger-pure-olive-neutral-oil-lipid-matrix"
+        },
+        {
+          "label": "Pure Olive/Neutral Oil Lipid Matrix",
+          "page": "lentil-cottage-pie.html",
           "id": "ledger-pure-olive-neutral-oil-lipid-matrix"
         }
       ]
@@ -1103,12 +1182,18 @@
         }
       ],
       "recipes": [
+        "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
       ],
       "ledgerLabels": [
         "Russet Potato (Starch Binder)"
       ],
       "provenance": [
+        {
+          "label": "Russet Potato (Starch Binder)",
+          "page": "lentil-cottage-pie.html",
+          "id": "ledger-russet-potato-starch-binder"
+        },
         {
           "label": "Russet Potato (Starch Binder)",
           "page": "loaded-lentil-stew.html",
@@ -1131,12 +1216,18 @@
         }
       ],
       "recipes": [
+        "chicken-noodle-soup.html",
         "lemon-pepper-chicken.html"
       ],
       "ledgerLabels": [
         "Skin-On, Bone-In Chicken Thighs"
       ],
       "provenance": [
+        {
+          "label": "Skin-On, Bone-In Chicken Thighs",
+          "page": "chicken-noodle-soup.html",
+          "id": "ledger-skin-on-bone-in-chicken-thighs"
+        },
         {
           "label": "Skin-On, Bone-In Chicken Thighs",
           "page": "lemon-pepper-chicken.html",
@@ -1250,12 +1341,18 @@
         }
       ],
       "recipes": [
+        "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
       ],
       "ledgerLabels": [
         "Tomato Paste Concentrate"
       ],
       "provenance": [
+        {
+          "label": "Tomato Paste Concentrate",
+          "page": "lentil-cottage-pie.html",
+          "id": "ledger-tomato-paste-concentrate"
+        },
         {
           "label": "Tomato Paste Concentrate",
           "page": "loaded-lentil-stew.html",
@@ -1330,7 +1427,8 @@
         }
       ],
       "recipes": [
-        "creamy-tomato-pasta.html"
+        "creamy-tomato-pasta.html",
+        "lentil-cottage-pie.html"
       ],
       "ledgerLabels": [
         "Whole Milk Liquefaction Asset"
@@ -1339,6 +1437,11 @@
         {
           "label": "Whole Milk Liquefaction Asset",
           "page": "creamy-tomato-pasta.html",
+          "id": "ledger-whole-milk-liquefaction-asset"
+        },
+        {
+          "label": "Whole Milk Liquefaction Asset",
+          "page": "lentil-cottage-pie.html",
           "id": "ledger-whole-milk-liquefaction-asset"
         }
       ]

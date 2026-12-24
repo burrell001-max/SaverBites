@@ -45,29 +45,51 @@ def ledger_row_id(label):
     return "ledger-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
 
+FIVE_COL = 'data-sb-audit="5col"'
+
+
 def ledger_rows(text):
-    """Rows of the audit table that carries the TOTAL COST column."""
-    start = text.find("TOTAL COST")
-    if start == -1:
+    """Rows of the audit table that carries the TOTAL COST column.
+
+    Newer recipe ledgers keep the five-column shape (Ingredient, US Measure,
+    Metric Measure, Unit Cost, Line Total) and mark the table with
+    data-sb-audit="5col", so their line total is the last cell, not the fourth.
+    """
+    five = False
+    if "TOTAL COST" in text:
+        start = text.find("TOTAL COST")
+        table_start = text.rfind("<table", 0, start)
+        table_end = text.find("</table>", start)
+    elif FIVE_COL in text:
+        five = True
+        anchor = text.find(FIVE_COL)
+        table_start = text.rfind("<table", 0, anchor)
+        table_end = text.find("</table>", anchor)
+    else:
         return []
-    table_start = text.rfind("<table", 0, start)
-    table_end = text.find("</table>", start)
     if table_start == -1 or table_end == -1:
         return []
     rows = []
     for row in re.findall(r"<tr\b.*?</tr>", text[table_start:table_end], re.S):
         cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
-        if len(cells) < 4:
+        if len(cells) < (5 if five else 4):
             continue
         cells = [re.sub(r"<[^>]+>", "", c).strip() for c in cells]
-        if not MONEY.search(cells[3]):
-            continue  # header row
-        rows.append(cells)
+        if five:
+            if not MONEY.search(cells[4]):
+                continue  # header row
+            # normalize to the four-cell shape the price tools sum over
+            rows.append([cells[0], cells[2], cells[3], cells[4]])
+        else:
+            if not MONEY.search(cells[3]):
+                continue  # header row
+            rows.append(cells)
     return rows
 
 
 def servings_of(text):
-    match = re.search(r"QTY:\s*(\d+)\s*SERVINGS", text)
+    plain = re.sub(r"<[^>]+>", "", text)
+    match = re.search(r"QTY:\s*(\d+)\s*SERVINGS", plain)
     return int(match.group(1)) if match else None
 
 

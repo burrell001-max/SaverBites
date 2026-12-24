@@ -22,7 +22,8 @@ function readText(file) {
 }
 
 function ledgerRows(html) {
-  const start = html.indexOf("TOTAL COST");
+  const five = html.includes('data-sb-audit="5col"');
+  const start = five ? html.indexOf('data-sb-audit="5col"') : html.indexOf("TOTAL COST");
   if (start === -1) return [];
   const tableStart = html.lastIndexOf("<table", start);
   const tableEnd = html.indexOf("</table>", start);
@@ -31,10 +32,10 @@ function ledgerRows(html) {
   return (html.slice(tableStart, tableEnd).match(/<tr\b[\s\S]*?<\/tr>/g) || [])
     .map((row) => (row.match(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g) || [])
       .map((cell) => cell.replace(/<[^>]+>/g, "").trim()))
-    .filter((cells) => cells.length >= 4 && cells[3].includes("$"))
+    .filter((cells) => (five ? cells.length >= 5 && cells[4].includes("$") : cells.length >= 4 && cells[3].includes("$")))
     .map((cells) => ({
       label: cells[0],
-      unitCost: parseUnitCost(cells[2]),
+      unitCost: parseUnitCost(five ? cells[3] : cells[2]),
     }))
     .filter((row) => row.label);
 }

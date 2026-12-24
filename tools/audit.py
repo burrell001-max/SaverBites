@@ -61,23 +61,36 @@ MONEY_UNIT = re.compile(r"\$\s*(\d+(?:\.\d+)?)\s*/\s*(g|ml|unit|each)", re.I)
 
 def ledger_unit_rows(text):
     """(label, cost per unit, unit, amount, total, row id) per ledger row."""
-    start = text.find("TOTAL COST")
-    if start == -1:
+    five = False
+    if "TOTAL COST" in text:
+        start = text.find("TOTAL COST")
+        table_start = text.rfind("<table", 0, start)
+        table_end = text.find("</table>", start)
+    elif 'data-sb-audit="5col"' in text:
+        five = True
+        anchor = text.find('data-sb-audit="5col"')
+        table_start = text.rfind("<table", 0, anchor)
+        table_end = text.find("</table>", anchor)
+    else:
         return []
-    table_start = text.rfind("<table", 0, start)
-    table_end = text.find("</table>", start)
     if table_start == -1 or table_end == -1:
         return []
     rows = []
     for attrs, row in re.findall(r"<tr\b([^>]*)>(.*?)</tr>",
                                  text[table_start:table_end], re.S):
         cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)
-        if len(cells) < 4:
+        if len(cells) < (5 if five else 4):
             continue
-        label = re.sub(r"<[^>]+>", "", cells[0]).strip()
-        amount = re.sub(r"<[^>]+>", "", cells[1]).strip()
-        unit_text = re.sub(r"<[^>]+>", "", cells[2])
-        total_text = re.sub(r"<[^>]+>", "", cells[3])
+        if five:
+            label = re.sub(r"<[^>]+>", "", cells[0]).strip()
+            amount = re.sub(r"<[^>]+>", "", cells[2]).strip()
+            unit_text = re.sub(r"<[^>]+>", "", cells[3])
+            total_text = re.sub(r"<[^>]+>", "", cells[4])
+        else:
+            label = re.sub(r"<[^>]+>", "", cells[0]).strip()
+            amount = re.sub(r"<[^>]+>", "", cells[1]).strip()
+            unit_text = re.sub(r"<[^>]+>", "", cells[2])
+            total_text = re.sub(r"<[^>]+>", "", cells[3])
         if "$" not in total_text:
             continue  # header row
         total_match = re.search(r"\$(\d+(?:\.\d+)?)", total_text)

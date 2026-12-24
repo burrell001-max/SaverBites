@@ -32,24 +32,31 @@ CELL_RE = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.S)
 ID_ATTR_RE = re.compile(r"\s+id\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
 
 
-def row_label(inner):
+def row_label(inner, money_cell=3):
     """The label of a priced data row, or None for a header or a short row."""
     cells = CELL_RE.findall(inner)
-    if len(cells) < 4:
+    if len(cells) <= money_cell:
         return None
     plain = [re.sub(r"<[^>]+>", "", cell).strip() for cell in cells]
-    if not MONEY.search(plain[3]):
+    if not MONEY.search(plain[money_cell]):
         return None
     return plain[0]
 
 
 def with_ids(text, page):
     """The page text with an id on every ledger row, plus the row count."""
-    start = text.find("TOTAL COST")
-    if start == -1:
+    five = False
+    if "TOTAL COST" in text:
+        start = text.find("TOTAL COST")
+        table_start = text.rfind("<table", 0, start)
+        table_end = text.find("</table>", start)
+    elif 'data-sb-audit="5col"' in text:
+        five = True
+        anchor = text.find('data-sb-audit="5col"')
+        table_start = text.rfind("<table", 0, anchor)
+        table_end = text.find("</table>", anchor)
+    else:
         return text, 0
-    table_start = text.rfind("<table", 0, start)
-    table_end = text.find("</table>", start)
     if table_start == -1 or table_end == -1:
         return text, 0
 
@@ -59,7 +66,7 @@ def with_ids(text, page):
     def add(match):
         nonlocal count
         attrs, inner = match.group(1), match.group(2)
-        label = row_label(inner)
+        label = row_label(inner, 4 if five else 3)
         if label is None:
             return match.group(0)
         anchor = ledger_row_id(label)

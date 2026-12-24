@@ -423,6 +423,8 @@ def main():
     # verified fields are human input, not generated data: keep them
     previous = {}
     last_updated = "TODO"
+    note = ("Unit costs are copied from the ingredient ledgers on the recipe pages. "
+            "Prices vary by store and region; a recipe audit is a snapshot, not a current quote.")
     out = os.path.join(ROOT, "prices.json")
     if os.path.exists(out):
         try:
@@ -430,7 +432,9 @@ def main():
                 old = json.load(handle)
         except ValueError:
             sys.exit("prices.json does not parse; fix or delete it before rebuilding")
-        last_updated = old.get("lastUpdated") or "TODO"
+        last_updated = old.get("lastUpdated", "TODO")
+        if old.get("note"):
+            note = old["note"]
         previous = {item.get("name"): item for item in old.get("ingredients", [])}
 
     confirm = parse_confirm(sys.argv[1:])
@@ -507,8 +511,7 @@ def main():
     ingredients.sort(key=lambda item: item["name"].lower())
     data = {
         "lastUpdated": last_updated,
-        "note": "Unit costs are copied from the ingredient ledgers on the recipe pages. "
-                "Prices vary by store and region; a recipe audit is a snapshot, not a current quote.",
+        "note": note,
         "ingredients": ingredients,
     }
     out = os.path.join(ROOT, "prices.json")
