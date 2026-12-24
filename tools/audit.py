@@ -26,7 +26,11 @@ problems = []
 def files():
     """Every page the build writes. The stray "recipes *.html" uploads are not
     part of the site, so tools/prerender.py skips them and so does this audit."""
-    out = [p for p in ROOT.glob("*.html") if not p.name.startswith("recipes ")]
+    # Google site verification files (google<hex>.html) are plain-text tokens,
+    # not site pages, so they carry no site chrome.
+    out = [p for p in ROOT.glob("*.html")
+           if not p.name.startswith("recipes ")
+           and not re.match(r"google[0-9a-f]+\.html$", p.name)]
     out += [p for p in (ROOT / "recipes").glob("*.html")
             if not p.name.startswith("recipes ")]
     for lang in LANGS:
@@ -391,6 +395,9 @@ def main():
             english_rel = rel.split("/", 1)[1] if page_lang in LANGS else rel
             # a /recipes/ duplicate advertises the root page as its English URL
             english_rel = canonical_path(english_rel)
+            # the English home page is served at the site root
+            if english_rel == "index.html":
+                english_rel = ""
             if alternates.get("x-default") != SITE + english_rel:
                 problems.append("%s: x-default is %r, expected %r"
                                 % (rel, alternates.get("x-default"), SITE + english_rel))
@@ -456,13 +463,13 @@ def main():
     if any(loc.endswith("/404.html") for loc in locs):
         problems.append("sitemap.xml: 404.html is listed")
     for lang in LANGS:
-        if "/SaverBites/%s/" % lang not in sitemap:
+        if "<loc>%s%s/" % (SITE, lang) not in sitemap:
             problems.append("sitemap.xml: no /%s/ URLs" % lang)
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     for lang in LANGS:
-        if "Disallow: /SaverBites/%s/" % lang in robots:
-            problems.append("robots.txt disallows /SaverBites/%s/, so search "
+        if "Disallow: /%s/" % lang in robots:
+            problems.append("robots.txt disallows /%s/, so search "
                             "engines cannot index its pages" % lang)
     if "Sitemap:" not in robots:
         problems.append("robots.txt: no Sitemap line")

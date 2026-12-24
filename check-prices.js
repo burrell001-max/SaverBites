@@ -35,7 +35,9 @@ function ledgerRows(html) {
     .filter((cells) => (five ? cells.length >= 5 && cells[4].includes("$") : cells.length >= 4 && cells[3].includes("$")))
     .map((cells) => ({
       label: cells[0],
+      amount: five ? cells[2] : cells[1],
       unitCost: parseUnitCost(five ? cells[3] : cells[2]),
+      total: parseTotal(five ? cells[4] : cells[3]),
     }))
     .filter((row) => row.label);
 }
@@ -46,6 +48,11 @@ function parseUnitCost(text) {
   // The ledgers write "per unit" for a single item; prices.json says "each".
   const unit = match[2].toLowerCase() === "unit" ? "each" : match[2].toLowerCase();
   return { value: Number(match[1]), unit };
+}
+
+function parseTotal(text) {
+  const match = /\$\s*([0-9]+(?:\.[0-9]+)?)/.exec(text);
+  return match ? Number(match[1]) : null;
 }
 
 function money(value) {
@@ -72,7 +79,7 @@ function main() {
         const conflict = item.conflicts.find((entry) => entry.labels.includes(label));
         value = conflict ? conflict.unitCost : null;
       }
-      expected.set(label, { name: item.name, unit: item.unit, value, recipes: item.recipes || [] });
+      expected.set(label, { name: item.name, unit: item.unit, value, recipes: item.recipes || [], derived: item.derived || null });
     }
   }
 
@@ -92,6 +99,32 @@ function main() {
         continue;
       }
       covered.add(row.label);
+
+      // Some pantry rows print no per-unit price; prices.json derives the figure
+      // from the line total divided by the quantity on that row (same rule as
+      // tools/audit.py). A printed price on another page still gets compared.
+      if (entry.derived && file === entry.derived.page && !row.unitCost) {
+        const derived = entry.derived;
+        rowsChecked += 1;
+        const norm = (value) => String(value).replace(/\s+/g, " ").trim();
+        if (norm(row.amount) !== norm(derived.amount)) {
+          problems.push(`${file}: "${row.label}" amount is "${row.amount}", the derived figure was taken from "${derived.amount}"`);
+          continue;
+        }
+        if (row.total === null || Math.abs(row.total - Number(derived.total)) > 1e-9) {
+          problems.push(`${file}: "${row.label}" line total is ${row.total}, the derived figure was taken from ${derived.total}`);
+          continue;
+        }
+        const quotient = row.total / Number(derived.quantity || 1);
+        if (Math.abs(quotient - entry.value) > 5e-7) {
+          problems.push(`${file}: "${row.label}" derived as ${money(derived.total)}/${derived.quantity} = ${money(quotient)}, prices.json says ${money(entry.value)}/${entry.unit}`);
+          continue;
+        }
+        if (VERBOSE) {
+          console.log(`ok   ${file}  ${row.label}  derived ${money(entry.value)}/${entry.unit}`);
+        }
+        continue;
+      }
 
       const actual = row.unitCost;
       if (entry.value === null || entry.value === undefined) {

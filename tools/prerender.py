@@ -146,6 +146,13 @@ def site_url(rel_path, lang="en"):
     return SITE_URL + prefix + rel_path
 
 
+def page_url(rel_path, lang="en"):
+    """Canonical URL of a page: the English home page lives at the site root."""
+    if rel_path == "index.html" and lang == "en":
+        return SITE_URL
+    return site_url(rel_path, lang)
+
+
 # The brand is a name: it stays as written in every language, including the two
 # halves of the logo, which the dictionary may have turned into words.
 BRAND_KEYS = ("SaverBites", "SAVER", "BITES")
@@ -414,11 +421,11 @@ def alternate_block(rel_path, newline):
     for code, _, _ in LANGS:
         lines.append(
             '    <link rel="alternate" hreflang="%s" href="%s">'
-            % (code, site_url(rel_path, code))
+            % (code, page_url(rel_path, code))
         )
     lines.append(
         '    <link rel="alternate" hreflang="x-default" href="%s">'
-        % site_url(rel_path, "en")
+        % page_url(rel_path, "en")
     )
     return newline.join(lines) + newline
 
@@ -427,7 +434,7 @@ def set_head(html, rel_path, lang):
     newline = "\r\n" if "\r\n" in html else "\n"
     # a duplicated /recipes/ page advertises its root page instead of itself
     rel_path = canonical_path(rel_path)
-    cdata = site_url(rel_path, lang)
+    cdata = page_url(rel_path, lang)
 
     def canonical_replace(match):
         return '<link rel="canonical" href="%s">' % cdata
@@ -646,12 +653,12 @@ def rebuild_sitemap(pages, changed):
         # the 404 page is served as an error, not as a search result
         if os.path.basename(rel_path) == "404.html":
             continue
-        url = site_url(rel_path)
+        url = page_url(rel_path)
         old_lastmod, priority = existing.get(url, (None, None))
         if priority is None:
             _old_path = previous_path.get(rel_path)
             if _old_path:
-                old_lastmod, priority = existing.get(site_url(_old_path), (None, "0.7"))
+                old_lastmod, priority = existing.get(page_url(_old_path), (None, "0.7"))
             priority = priority or "0.7"
         # a rewrite that leaves the HTML byte-identical is not a change: the page
         # keeps the date it was last published with instead of claiming to be new
