@@ -1,0 +1,15 @@
+{
+  "name": "saverbites-newsletter-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SaverBites email signup, confirmation, unsubscribe and announcement service.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir dist",
+    "db:migrate:local": "wrangler d1 migrations apply saverbites-newsletter --local",
+    "db:migrate:remote": "wrangler d1 migrations apply saverbites-newsletter --remote"
+  }
+}

@@ -25,6 +25,7 @@ ASSETS = [
     ("css/style.css", r"(?:\.\./|\./)*css/style\.css"),
     ("js/nav.js", r"(?:\.\./|\./)*js/nav\.js"),
     ("js/lang-switch.js", r"(?:\.\./|\./)*js/lang-switch\.js"),
+    ("js/signup.js", r"(?:\.\./|\./)*js/signup\.js"),
 ]
 
 TOKEN_LEN = 8

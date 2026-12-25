@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=8107bf25">
+    <link rel="stylesheet" href="../css/style.css?v=f36a5784">
     <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@graph": [
@@ -232,7 +232,37 @@
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. 無断転載を禁じます。</p>
-        <div style="margin-top: 15px; font-size: 0.9rem;">
+        <!-- sb-signup:footer:start -->
+        <div class="sb-signup-footer" role="region" aria-labelledby="signup-footer-title">
+            <h2 class="sb-signup-title sb-signup-title--footer" id="signup-footer-title">新着レシピをメールで受け取る</h2>
+            <form class="sb-signup-form" id="signup-footer-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-footer-email">メールアドレス</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-footer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-footer-consent signup-footer-status">
+                        <button class="sb-signup-btn" type="submit">通知を受け取る</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-footer-website">このフィールドは空のままにしてください</label>
+                    <input id="signup-footer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-footer-consent">SaverBites から新レシピに関するメールを受け取ることに同意します。いつでも配信停止できます。詳しくは <a href="privacy.html">プライバシーポリシー</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-footer-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">ありがとうございます。そのアドレスにメールを受信できる場合、確認リンクが記載されたメールが届きます。受信箱をご確認ください。</span>
+                    <span data-sb-msg="invalid">有効なメールアドレスを入力してください。</span>
+                    <span data-sb-msg="captcha">人間であることを確認できませんでした。ページを再読み込みして、もう一度お試しください。</span>
+                    <span data-sb-msg="rate">試行回数が多すぎます。しばらくしてからもう一度お試しください。</span>
+                    <span data-sb-msg="error">現在、登録はご利用いただけません。しばらくしてからもう一度お試しください。</span>
+                    <span data-sb-msg="sending">送信中…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">メール登録には JavaScript が必要です。</p></noscript>
+            </form>
+        </div>
+<!-- sb-signup:footer:end -->
+<div style="margin-top: 15px; font-size: 0.9rem;">
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">私たちについて</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">ブログ</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">お問い合わせ</a> |
@@ -243,6 +273,9 @@
     </footer>
 
     <script src="../js/nav.js?v=c32d0a2e" defer></script>
+    <script src="../js/signup-config.js?v=1" defer></script>
+    <script src="../js/signup.js?v=49ca99ae" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="../js/lang-switch.js?v=67ed50d8" defer></script>
 </body>
 </html>

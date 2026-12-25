@@ -24,11 +24,11 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/privacy.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/privacy.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/privacy.html">
-    <meta name="description" content="What SaverBites collects, the analytics it runs, the cookies Google Analytics sets, and the choices you have.">
+    <meta name="description" content="What SaverBites collects, the analytics and email alerts it runs, the cookies third parties set, and the choices you have.">
     <meta property="og:title" content="Privacy Policy — SaverBites">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="What SaverBites collects, the analytics it runs, the cookies Google Analytics sets, and the choices you have.">
+    <meta property="og:description" content="What SaverBites collects, the analytics and email alerts it runs, the cookies third parties set, and the choices you have.">
     <meta property="og:url" content="https://saverbites.xyz/privacy.html">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/style.css?v=8107bf25">
+    <link rel="stylesheet" href="./css/style.css?v=f36a5784">
 
     <style>
         :root {
@@ -72,7 +72,7 @@
           "@id": "https://saverbites.xyz/privacy.html#webpage",
           "url": "https://saverbites.xyz/privacy.html",
           "name": "Privacy Policy — SaverBites",
-          "description": "What SaverBites collects, the analytics it runs, the cookies Google Analytics sets, and the choices you have.",
+          "description": "What SaverBites collects, the analytics and email alerts it runs, the cookies third parties set, and the choices you have.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://saverbites.xyz/#website"
@@ -141,9 +141,10 @@
             <p>This Privacy Policy explains what information SaverBites ("we," "us," "our") collects when you visit the site, how that information is used, and the choices you have. By using this site, you agree to the practices described below.</p>
 
             <h2>Information We Collect</h2>
-            <p>We collect information in two ways:</p>
+            <p>We collect information in three ways:</p>
             <ul>
                 <li><strong>Information you provide directly.</strong> Our contact form opens a message in your own email app and sends it to us. We receive your email address and whatever you write, and we use it only to reply to you.</li>
+                <li><strong>Email recipe alerts.</strong> If you sign up, we collect your email address, the language of the page you used, the page address, the time and version of your consent, and whether you confirmed, unsubscribed, bounced or complained. We use this information only to send the alerts you requested and to honour your choices.</li>
                 <li><strong>Information collected automatically.</strong> Two analytics tools count visits. Google Analytics, which loads on our main pages, records the pages viewed, an approximate location derived from your IP address, browser and device type, the referring site, and session length. GoatCounter, which loads on every page, records page views and the basic details that come with each one. Neither tool gives us your name, and we do not combine what they collect with anything that identifies you.</li>
             </ul>
 
@@ -153,8 +154,9 @@
                 <li><strong>Google Analytics cookies.</strong> On our main pages, Google Analytics sets first-party cookies (named <code>_ga</code> and <code>_ga_&lt;id&gt;</code>) that hold a random visitor ID, so a returning visitor is counted once rather than as a new person each time. They are used only for aggregate traffic reports: which pages are read, roughly where readers are, and which site sent them.</li>
                 <li><strong>GoatCounter.</strong> On every page, a small script records one page view along with the page path, the referring site, an approximate country and basic browser details. It sets no cookies and stores no identifier in your browser, so its counts are per page rather than per visitor.</li>
                 <li><strong>Google AdSense cookies.</strong> This site displays ads served by Google AdSense. Google and other vendors use cookies to serve ads based on your visits to this site and other sites. These cookies record your ad views and clicks, and they help Google limit how often you see the same ad.</li>
+                <li><strong>Cloudflare Turnstile.</strong> The email signup form runs Turnstile, an anti-bot check. It may read browser signals and use strictly necessary browser storage to stop automated signups. It does not run for advertising or analytics.</li>
             </ul>
-            <p>Apart from those, the site sets no other cookies of its own. Google and other vendors use cookies to serve ads based on a visitor's prior visits to this site and other websites. You can opt out of personalized advertising through Google Ads Settings, as described under Your Choices below.</p>
+            <p>Apart from those, the site sets no other cookies of its own. The email signup form sets no advertising or analytics cookies. Google and other vendors use cookies to serve ads based on a visitor's prior visits to this site and other websites. You can opt out of personalized advertising through Google Ads Settings, as described under Your Choices below.</p>
             <p>You can block or delete cookies in your browser at any time. Blocking the Google Analytics cookies stops that measurement only; every page still works.</p>
 
             <h2>How We Use Information</h2>
@@ -162,6 +164,8 @@
                 <li>To reply to messages you send through the contact form.</li>
                 <li>To understand site traffic and improve content, layout, and recipe coverage.</li>
                 <li>To serve and measure the performance of advertising through Google AdSense.</li>
+                <li>To send the recipe-alert emails you confirm, and to honour unsubscribe, bounce and complaint requests.</li>
+                <li>To protect the signup form from spam and abuse.</li>
             </ul>
             <p>We do not sell or share your personal information. We do not use analytics data to target advertising; advertising cookies are set by Google and other vendors as described above.</p>
 
@@ -171,15 +175,24 @@
                 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Analytics</a> (traffic measurement)</li>
                 <li><a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> (cookie-free page-view counts)</li>
                 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google AdSense</a> (advertising)</li>
+                <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> (signup server, subscriber database and Turnstile anti-bot check)</li>
+                <li><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend</a> (email delivery)</li>
             </ul>
             <p>The typefaces come from Google Fonts, and much of the photography is loaded from Unsplash. Both are plain file requests that share your IP address and browser details with each provider.</p>
             <p>Our pages may also link to third-party sites, such as grocery retailers or ingredient sources. We are not responsible for the privacy practices of those external sites, and we encourage you to review their policies directly.</p>
+
+            <h2>Email Recipe Alerts</h2>
+            <p>You can sign up for email alerts about new recipes. The form asks only for your email address. We also record the language of the page you used, the page address, the time and version of your consent, and whether you confirmed, unsubscribed, bounced or complained. We use this information only to send the alerts you requested and to honour your choices.</p>
+            <p>We send a confirmation email first. We do not send recipe alerts until you confirm. Confirmation links expire after 24 hours. Every alert includes a way to unsubscribe, and an unsubscribe stops future alerts. If an email bounces or a mailbox provider records a spam complaint, we stop alerts to that address.</p>
+            <p>We use Cloudflare Workers and D1 to run the signup form and store the list, Cloudflare Turnstile to block automated signups, and Resend to deliver email. These providers process data on our behalf. We do not sell the list or use it for advertising.</p>
+            <p>We keep unconfirmed signups for 7 days. We keep confirmed subscribers until they unsubscribe or ask us to delete their data. We keep unsubscribed and blocked addresses only to honour the opt-out, unless you ask us to delete them. Short-lived anti-abuse records use keyed hashes, not your raw IP address, and are deleted after 2 days. You can ask for a copy of your subscriber record or ask us to delete it by emailing <a href="mailto:info@saverbites.xyz">info@saverbites.xyz</a> from the address you signed up with. You can also use the unsubscribe link in any alert.</p>
 
             <h2>Children's Privacy</h2>
             <p>SaverBites is not directed at children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided us information, contact us and we will remove it.</p>
 
             <h2>Your Choices</h2>
             <p>You can skip the contact form entirely, and you can block or delete the Google Analytics cookies in your browser. If you would rather not be counted even without cookies, your browser's tracking controls or an extension will stop both scripts; GoatCounter sets nothing you need to remove. If you would like us to delete a message you have sent us, email the address below and we will.</p>
+            <p>You can use the unsubscribe link in any recipe alert or the one-click unsubscribe control in supported email apps. To export or delete your subscriber data, email the address below from the address you signed up with.</p>
             <p>You can opt out of personalized advertising through Google Ads Settings at <a href="https://www.google.com/settings/ads." target="_blank" rel="noopener">https://www.google.com/settings/ads</a></p>
 
             
@@ -197,7 +210,37 @@
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>&copy; 2026 SaverBites. All rights reserved.</p>
-        <div style="margin-top: 15px; font-size: 0.9rem;">
+        <!-- sb-signup:footer:start -->
+        <div class="sb-signup-footer" role="region" aria-labelledby="signup-footer-title">
+            <h2 class="sb-signup-title sb-signup-title--footer" id="signup-footer-title">Get new recipes by email</h2>
+            <form class="sb-signup-form" id="signup-footer-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-footer-email">Email address</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-footer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-footer-consent signup-footer-status">
+                        <button class="sb-signup-btn" type="submit">Notify me</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-footer-website">Leave this field empty</label>
+                    <input id="signup-footer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-footer-consent">I agree to receive emails from SaverBites about new recipes. I can unsubscribe at any time. See the <a href="privacy.html">Privacy Policy</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-footer-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">Thanks. If that address can receive mail, check your inbox for a confirmation link.</span>
+                    <span data-sb-msg="invalid">Enter a valid email address.</span>
+                    <span data-sb-msg="captcha">We could not verify you are human. Please reload the page and try again.</span>
+                    <span data-sb-msg="rate">Too many attempts. Please try again later.</span>
+                    <span data-sb-msg="error">Signup is not available right now. Please try again later.</span>
+                    <span data-sb-msg="sending">Sending…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">JavaScript is required for email signup.</p></noscript>
+            </form>
+        </div>
+<!-- sb-signup:footer:end -->
+<div style="margin-top: 15px; font-size: 0.9rem;">
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">About</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
@@ -209,6 +252,9 @@
 
 
     <script src="js/nav.js?v=c32d0a2e" defer></script>
+    <script src="js/signup-config.js?v=1" defer></script>
+    <script src="js/signup.js?v=49ca99ae" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="js/lang-switch.js?v=67ed50d8" defer></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 
 Static recipe site served from GitHub Pages at
 <https://saverbites.xyz/>. Plain HTML, one shared
-`css/style.css`, two small scripts (`js/nav.js`, `js/lang-switch.js`) and no
-build framework. English pages live at the repository root; every translation
+`css/style.css`, small shared scripts (navigation, language switch and the
+email signup form) and no build framework. English pages live at the repository root; every translation
 is a real page under `/es/`, `/fr/`, `/de/`, `/pt/`, `/it/`, `/nl/`, `/ja/`,
 `/ko/` and `/ar/`.
 
@@ -27,9 +27,11 @@ python tools/build.py
 
 That one command runs, in order: `build_prices.py` (prices from the recipe
 ledgers), `nav_footer_pass.py` (header), `fix_tracker_paths.py` (footer row),
-`ledger_row_ids.py` (ids on ledger rows), `prerender.py` (every translated
-page, canonical, hreflang, sitemap), `enhance_site.py` (ad slot, GoatCounter,
-JSON-LD), then the read-only checks `price_audit.py` and `audit.py`.
+`signup_embed.py` (email signup forms on the home page, recipe pages and
+footer), `ledger_row_ids.py` (ids on ledger rows), `prerender.py` (every
+translated page, canonical, hreflang, sitemap), `enhance_site.py` (ad slot,
+GoatCounter, JSON-LD), `asset_versions.py`, then the read-only checks
+`price_audit.py` and `audit.py`.
 
 `python tools/build.py --check` runs the checks only and changes nothing.
 
@@ -62,5 +64,13 @@ python tools/build.py --check
 ```
 
 `audit.py` fails the build when a page has no canonical, an incomplete hreflang
-set, no language menu, a broken link, a missing GoatCounter tag, prices that
-disagree with `prices.json`, or an `html lang` that does not match its folder.
+set, no language menu, a broken link, a missing GoatCounter tag, a missing
+signup form or its Turnstile/privacy markup, prices that disagree with
+`prices.json`, or an `html lang` that does not match its folder.
+
+## Email recipe alerts
+
+The signup form, Cloudflare Worker, D1 database, Resend delivery and manual
+announcement workflow are documented in [`newsletter/README.md`](newsletter/README.md).
+The form endpoint and Turnstile site key are public settings in
+`js/signup-config.js`; server secrets stay in Cloudflare and GitHub secrets.

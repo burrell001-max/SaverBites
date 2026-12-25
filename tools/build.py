@@ -9,12 +9,13 @@ The steps run in this order and the run stops at the first one that fails:
     1 build_prices.py      prices.json derived from the recipe ledgers
     2 nav_footer_pass.py   header nav
     3 fix_tracker_paths.py footer link row
-    4 ledger_row_ids.py    id on every ledger row
-    5 prerender.py         language pages, canonicals, sitemap
-    6 enhance_site.py      shared chrome and JSON-LD
-    7 asset_versions.py    ?v= token on the style sheet and the two scripts
-    8 price_audit.py       every ticket and listing card vs its ledger
-    9 audit.py             metadata, chrome, links and prices on every page
+    4 signup_embed.py      email signup forms (homepage, recipes, footer)
+    5 ledger_row_ids.py    id on every ledger row
+    6 prerender.py         language pages, canonicals, sitemap
+    7 enhance_site.py      shared chrome and JSON-LD
+    8 asset_versions.py    ?v= token on the shared style sheet and scripts
+    9 price_audit.py       every ticket and listing card vs its ledger
+   10 audit.py             metadata, chrome, links and prices on every page
 
 Steps 8 and 9 are read-only checks, so a broken footer, canonical or price stops
 the run instead of shipping quietly. Verified fields in prices.json (checked,
@@ -38,6 +39,7 @@ BUILD_STEPS = [
     ("prices.json from the recipe ledgers", "build_prices.py"),
     ("header nav", "nav_footer_pass.py"),
     ("footer link row", "fix_tracker_paths.py"),
+    ("email signup forms", "signup_embed.py"),
     ("ledger row ids", "ledger_row_ids.py"),
     ("language pages, canonicals, sitemap", "prerender.py"),
     ("shared chrome and JSON-LD", "enhance_site.py"),

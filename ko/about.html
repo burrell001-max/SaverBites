@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=8107bf25">
+    <link rel="stylesheet" href="../css/style.css?v=f36a5784">
     <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@graph": [
@@ -114,6 +114,8 @@
 
             <p style="color: #444; line-height: 1.7; margin-top: 16px;">이 사이트의 모든 레시피는 현재 평균 식료품 가격을 기준으로 재료별로 가격이 책정되어 있으며, 정확한 1인 분량까지 세분화되어 있습니다. 우리는 이를 '감사(audit)'라고 부릅니다: 총 레시피 수량, 1인분당 비용, 실제 요리 시간 — 반올림 없이, 수학에서 제외된 숨은 팬트리 재료도 없습니다.</p>
 
+            <p style="color: #444; line-height: 1.7; margin-top: 16px;">SaverBites 편집팀이 모든 비용 감사를 작성합니다. 각 재료는 레시피 페이지의 재료 장부를 바탕으로 미국 식료품의 추정 평균 가격을 사용해 계산합니다. 가격 추적 페이지에도 같은 수치가 나와 있습니다. 이는 추정치이며 실제 매장 가격이 아닙니다.</p>
+
             <p style="color: #444; line-height: 1.7; margin-top: 16px;">우리는 당신에게 밀 키트나 구독 박스를 판매하려는 것이 아닙니다. 우리는 잘 조리된 렌틸콩 요리가 $14짜리 배달 음식을 능가할 수 있음을 증명하고, 그 수치가 어떻게 나오는지 정확히 보여주고자 합니다.</p>
 
             <p style="color: #444; line-height: 1.7; margin-top: 16px;"><a href="pricetracker.html" style="color: #0b7a2d;">가격 추적기: 우리 감사에서 사용된 모든 재료 가격, 확인한 달, 그리고 그것을 사용하는 레시피.</a></p>
@@ -132,7 +134,37 @@
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. 모든 권리 보유.</p>
-        <div style="margin-top: 15px; font-size: 0.9rem;">
+        <!-- sb-signup:footer:start -->
+        <div class="sb-signup-footer" role="region" aria-labelledby="signup-footer-title">
+            <h2 class="sb-signup-title sb-signup-title--footer" id="signup-footer-title">새 레시피를 이메일로 받아보세요</h2>
+            <form class="sb-signup-form" id="signup-footer-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-footer-email">이메일 주소</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-footer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-footer-consent signup-footer-status">
+                        <button class="sb-signup-btn" type="submit">알림 받기</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-footer-website">이 필드를 비워 두세요</label>
+                    <input id="signup-footer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-footer-consent">SaverBites에서 새 레시피에 관한 이메일을 받는 데 동의합니다. 언제든지 구독을 취소할 수 있습니다. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-footer-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">감사합니다. 해당 주소로 메일을 받을 수 있다면 받은편지함에서 확인 링크를 확인해 주세요.</span>
+                    <span data-sb-msg="invalid">올바른 이메일 주소를 입력해 주세요.</span>
+                    <span data-sb-msg="captcha">사람인지 확인할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요.</span>
+                    <span data-sb-msg="rate">시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.</span>
+                    <span data-sb-msg="error">지금은 가입할 수 없습니다. 잠시 후 다시 시도해 주세요.</span>
+                    <span data-sb-msg="sending">전송 중…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">이메일 가입에는 JavaScript가 필요합니다.</p></noscript>
+            </form>
+        </div>
+<!-- sb-signup:footer:end -->
+<div style="margin-top: 15px; font-size: 0.9rem;">
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">소개</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">블로그</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">문의하기</a> |
@@ -144,6 +176,9 @@
 
 
     <script src="../js/nav.js?v=c32d0a2e" defer></script>
+    <script src="../js/signup-config.js?v=1" defer></script>
+    <script src="../js/signup.js?v=49ca99ae" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="../js/lang-switch.js?v=67ed50d8" defer></script>
 </body>
 </html>

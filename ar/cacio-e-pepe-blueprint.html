@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=8107bf25">
+    <link rel="stylesheet" href="../css/style.css?v=f36a5784">
     <style>
         .recipe-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 40px; }
         @media (max-width: 768px) { .recipe-layout { grid-template-columns: 1fr; } }
@@ -262,11 +262,83 @@
 
             </div>
         </section>
-    </main>
+
+
+
+<!-- sb-signup:inline:start -->
+<section class="sb-signup-section" aria-labelledby="signup-recipe-title">
+    <div class="container">
+        <div class="sb-signup-card">
+            <div class="sb-signup-copy">
+                <span class="sb-signup-kicker font-mono">تنبيهات الوصفات الجديدة</span>
+                <h2 class="sb-signup-title" id="signup-recipe-title">احصل على وصفات SaverBites الجديدة عبر البريد الإلكتروني.</h2>
+                <p class="sb-signup-lead">نرسل رسالة بريد إلكتروني واحدة عند إضافة وصفات جديدة. بلا بريد مزعج. يمكنك إلغاء الاشتراك في أي وقت.</p>
+            </div>
+            <form class="sb-signup-form" id="signup-recipe-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-recipe-email">عنوان البريد الإلكتروني</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-recipe-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-recipe-consent signup-recipe-status">
+                        <button class="sb-signup-btn" type="submit">أبلغني</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-recipe-website">اترك هذا الحقل فارغًا</label>
+                    <input id="signup-recipe-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-recipe-consent">أوافق على تلقي رسائل بريد إلكتروني من SaverBites حول الوصفات الجديدة. يمكنني إلغاء الاشتراك في أي وقت. راجع <a href="privacy.html">سياسة الخصوصية</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-recipe-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">شكرًا. إذا كان هذا العنوان يستطيع استلام البريد، فتحقق من بريدك الوارد للعثور على رابط التأكيد.</span>
+                    <span data-sb-msg="invalid">أدخل عنوان بريد إلكتروني صالحًا.</span>
+                    <span data-sb-msg="captcha">تعذّر علينا التحقق من أنك إنسان. أعد تحميل الصفحة وحاول مرة أخرى.</span>
+                    <span data-sb-msg="rate">محاولات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا.</span>
+                    <span data-sb-msg="error">التسجيل غير متاح الآن. يرجى المحاولة مرة أخرى لاحقًا.</span>
+                    <span data-sb-msg="sending">جارٍ الإرسال…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">يلزم تشغيل JavaScript للتسجيل عبر البريد الإلكتروني.</p></noscript>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- sb-signup:inline:end -->
+
+</main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. جميع الحقوق محفوظة.</p>
-        <div style="margin-top: 15px; font-size: 0.9rem;">
+        <!-- sb-signup:footer:start -->
+        <div class="sb-signup-footer" role="region" aria-labelledby="signup-footer-title">
+            <h2 class="sb-signup-title sb-signup-title--footer" id="signup-footer-title">احصل على الوصفات الجديدة عبر البريد الإلكتروني</h2>
+            <form class="sb-signup-form" id="signup-footer-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-footer-email">عنوان البريد الإلكتروني</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-footer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-footer-consent signup-footer-status">
+                        <button class="sb-signup-btn" type="submit">أبلغني</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-footer-website">اترك هذا الحقل فارغًا</label>
+                    <input id="signup-footer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-footer-consent">أوافق على تلقي رسائل بريد إلكتروني من SaverBites حول الوصفات الجديدة. يمكنني إلغاء الاشتراك في أي وقت. راجع <a href="privacy.html">سياسة الخصوصية</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-footer-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">شكرًا. إذا كان هذا العنوان يستطيع استلام البريد، فتحقق من بريدك الوارد للعثور على رابط التأكيد.</span>
+                    <span data-sb-msg="invalid">أدخل عنوان بريد إلكتروني صالحًا.</span>
+                    <span data-sb-msg="captcha">تعذّر علينا التحقق من أنك إنسان. أعد تحميل الصفحة وحاول مرة أخرى.</span>
+                    <span data-sb-msg="rate">محاولات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا.</span>
+                    <span data-sb-msg="error">التسجيل غير متاح الآن. يرجى المحاولة مرة أخرى لاحقًا.</span>
+                    <span data-sb-msg="sending">جارٍ الإرسال…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">يلزم تشغيل JavaScript للتسجيل عبر البريد الإلكتروني.</p></noscript>
+            </form>
+        </div>
+<!-- sb-signup:footer:end -->
+<div style="margin-top: 15px; font-size: 0.9rem;">
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">من نحن</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">المدونة</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">اتصل بنا</a> |
@@ -277,6 +349,9 @@
     </footer>
 
     <script src="../js/nav.js?v=c32d0a2e" defer></script>
+    <script src="../js/signup-config.js?v=1" defer></script>
+    <script src="../js/signup.js?v=49ca99ae" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="../js/lang-switch.js?v=67ed50d8" defer></script>
 </body>
 </html>

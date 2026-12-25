@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=8107bf25">
+    <link rel="stylesheet" href="../css/style.css?v=f36a5784">
     <style>
         .recipe-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 40px; }
         @media (max-width: 768px) { .recipe-layout { grid-template-columns: 1fr; } .recipe-layout > * { min-width: 0; } .audit-table { display: block; overflow-x: auto; white-space: nowrap; } }
@@ -354,11 +354,83 @@
 
             </div>
         </section>
-    </main>
+
+
+
+<!-- sb-signup:inline:start -->
+<section class="sb-signup-section" aria-labelledby="signup-recipe-title">
+    <div class="container">
+        <div class="sb-signup-card">
+            <div class="sb-signup-copy">
+                <span class="sb-signup-kicker font-mono">AVISOS DE NOVAS RECEITAS</span>
+                <h2 class="sb-signup-title" id="signup-recipe-title">Receba as novas receitas do SaverBites por e-mail.</h2>
+                <p class="sb-signup-lead">Enviamos um e-mail quando novas receitas são adicionadas. Sem spam. Cancele a inscrição quando quiser.</p>
+            </div>
+            <form class="sb-signup-form" id="signup-recipe-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-recipe-email">Endereço de e-mail</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-recipe-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-recipe-consent signup-recipe-status">
+                        <button class="sb-signup-btn" type="submit">Avise-me</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-recipe-website">Deixe este campo vazio</label>
+                    <input id="signup-recipe-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-recipe-consent">Concordo em receber e-mails do SaverBites sobre novas receitas. Posso cancelar a inscrição a qualquer momento. Veja a <a href="privacy.html">Política de Privacidade</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-recipe-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">Obrigado. Se esse endereço puder receber e-mails, confira sua caixa de entrada para encontrar o link de confirmação.</span>
+                    <span data-sb-msg="invalid">Digite um endereço de e-mail válido.</span>
+                    <span data-sb-msg="captcha">Não foi possível verificar que você é uma pessoa. Recarregue a página e tente novamente.</span>
+                    <span data-sb-msg="rate">Muitas tentativas. Tente novamente mais tarde.</span>
+                    <span data-sb-msg="error">A inscrição não está disponível no momento. Tente novamente mais tarde.</span>
+                    <span data-sb-msg="sending">Enviando…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">O JavaScript é necessário para a inscrição por e-mail.</p></noscript>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- sb-signup:inline:end -->
+
+</main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. Todos os direitos reservados.</p>
-        <div style="margin-top: 15px; font-size: 0.9rem;">
+        <!-- sb-signup:footer:start -->
+        <div class="sb-signup-footer" role="region" aria-labelledby="signup-footer-title">
+            <h2 class="sb-signup-title sb-signup-title--footer" id="signup-footer-title">Receba novas receitas por e-mail</h2>
+            <form class="sb-signup-form" id="signup-footer-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-footer-email">Endereço de e-mail</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-footer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-footer-consent signup-footer-status">
+                        <button class="sb-signup-btn" type="submit">Avise-me</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-footer-website">Deixe este campo vazio</label>
+                    <input id="signup-footer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-footer-consent">Concordo em receber e-mails do SaverBites sobre novas receitas. Posso cancelar a inscrição a qualquer momento. Veja a <a href="privacy.html">Política de Privacidade</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-footer-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">Obrigado. Se esse endereço puder receber e-mails, confira sua caixa de entrada para encontrar o link de confirmação.</span>
+                    <span data-sb-msg="invalid">Digite um endereço de e-mail válido.</span>
+                    <span data-sb-msg="captcha">Não foi possível verificar que você é uma pessoa. Recarregue a página e tente novamente.</span>
+                    <span data-sb-msg="rate">Muitas tentativas. Tente novamente mais tarde.</span>
+                    <span data-sb-msg="error">A inscrição não está disponível no momento. Tente novamente mais tarde.</span>
+                    <span data-sb-msg="sending">Enviando…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">O JavaScript é necessário para a inscrição por e-mail.</p></noscript>
+            </form>
+        </div>
+<!-- sb-signup:footer:end -->
+<div style="margin-top: 15px; font-size: 0.9rem;">
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Sobre</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contato</a> |
@@ -369,6 +441,9 @@
     </footer>
 
     <script src="../js/nav.js?v=c32d0a2e" defer></script>
+    <script src="../js/signup-config.js?v=1" defer></script>
+    <script src="../js/signup.js?v=49ca99ae" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="../js/lang-switch.js?v=67ed50d8" defer></script>
 </body>
 </html>

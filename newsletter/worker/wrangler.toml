@@ -1,0 +1,24 @@
+name = "saverbites-signup"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Replace the zero ID with the ID from `wrangler d1 create saverbites-newsletter`.
+# The zero placeholder makes an accidental deploy fail instead of using a wrong database.
+[[d1_databases]]
+binding = "DB"
+database_name = "saverbites-newsletter"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+SITE_URL = "https://saverbites.xyz"
+FROM_EMAIL = "info@saverbites.xyz"
+FROM_NAME = "SaverBites"
+REPLY_TO = "info@saverbites.xyz"
+ALLOWED_ORIGINS = "https://saverbites.xyz"
+CONFIRM_TTL_HOURS = "24"
+
+# Secrets (set with `wrangler secret put NAME`; never put values here):
+#   RESEND_API_KEY, RESEND_WEBHOOK_SECRET, TURNSTILE_SECRET_KEY,
+#   ADMIN_TOKEN, IP_HASH_SECRET, POSTAL_ADDRESS

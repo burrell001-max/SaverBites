@@ -327,3 +327,188 @@ html[lang="ko"] .guide-wrap h2 { line-height:1.4; }
     .header-container > .navtog { order:3; }
     .header-container > .sb-lang-mount .sb-lang-select { flex:0 0 auto; }
 }
+
+/* --- Email recipe alerts (homepage, recipe pages and footer) ---------------
+   The form asks for an email address only. The extra field is a hidden
+   honeypot for bots. Layout uses logical properties so Arabic mirrors. */
+.sb-signup-section {
+    background: #F5F4F0;
+    border-top: 1px solid #E0E0E0;
+    border-bottom: 1px solid #E0E0E0;
+    padding: 36px 0;
+}
+.sb-signup-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: center;
+}
+.sb-signup-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #0A6B2A;
+    margin-bottom: 8px;
+}
+.sb-signup-title {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+    line-height: 1.2;
+    color: #141312;
+    margin: 0 0 12px;
+}
+.sb-signup-lead {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #4A4A4A;
+    margin: 0;
+    max-width: 46ch;
+}
+.sb-signup-form {
+    background: #FFFFFF;
+    border: 2px solid #141312;
+    border-radius: 4px;
+    box-shadow: 5px 5px 0 #141312;
+    padding: 20px;
+    text-align: start;
+    color: #141312;
+    font-family: var(--font-body);
+}
+.sb-signup-field { min-width: 0; }
+.sb-signup-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #3A3833;
+    margin-bottom: 6px;
+}
+.sb-signup-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+.sb-signup-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #A9A69E;
+    border-radius: 3px;
+    background: #FFFFFF;
+    color: #141312;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+.sb-signup-input:focus-visible {
+    outline: 3px solid #00A838;
+    outline-offset: 2px;
+    border-color: #141312;
+}
+.sb-signup-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 22px;
+    background: #141312;
+    color: #FFFFFF;
+    border: 2px solid #141312;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.sb-signup-btn:hover { background: #007A2A; border-color: #007A2A; color: #FFFFFF; }
+.sb-signup-btn:focus-visible { outline: 3px solid #00A838; outline-offset: 2px; }
+.sb-signup-btn:disabled { opacity: 0.6; cursor: wait; }
+.sb-signup-consent {
+    margin: 10px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: #55534E;
+}
+.sb-signup-consent a { color: #0A6B2A; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.sb-signup-turnstile { margin-top: 12px; min-height: 65px; max-width: 100%; overflow: hidden; }
+.sb-signup-status { min-height: 1.5em; margin: 10px 0 0; font-size: 0.9rem; line-height: 1.5; font-weight: 600; color: #55534E; }
+.sb-signup-status[data-state="ok"] { color: #006B24; }
+.sb-signup-status[data-state="error"] { color: #A11A1A; }
+.sb-signup-noscript { margin: 10px 0 0; font-size: 0.86rem; color: #7A2A00; }
+.sb-signup-msgs[hidden] { display: none !important; }
+.sb-signup-hp {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Footer form: sits between the copyright line and the footer links. */
+.sb-signup-footer {
+    max-width: 620px;
+    margin: 26px auto 24px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    text-align: start;
+}
+.sb-signup-title--footer {
+    font-size: 1.45rem;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin: 0 0 14px;
+}
+.sb-signup-footer .sb-signup-form {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    color: #FFFFFF;
+}
+.sb-signup-footer .sb-signup-label { color: #FFFFFF; }
+.sb-signup-footer .sb-signup-consent { color: #D6D3CB; }
+.sb-signup-footer .sb-signup-consent a { color: #6BE895; }
+.sb-signup-footer .sb-signup-btn { background: #00CC44; border-color: #00CC44; color: #141312; }
+.sb-signup-footer .sb-signup-btn:hover { background: #FFFFFF; border-color: #FFFFFF; color: #141312; }
+.sb-signup-footer .sb-signup-status { color: #D6D3CB; }
+.sb-signup-footer .sb-signup-status[data-state="ok"] { color: #7BF0A5; }
+.sb-signup-footer .sb-signup-status[data-state="error"] { color: #FFB4B4; }
+.sb-signup-footer .sb-signup-input { border-color: #FFFFFF; }
+
+@media (max-width: 860px) {
+    .sb-signup-card { grid-template-columns: 1fr; gap: 20px; }
+    .sb-signup-lead { max-width: none; }
+}
+@media (max-width: 560px) {
+    .sb-signup-section { padding: 26px 0; }
+    .sb-signup-title { font-size: 1.6rem; }
+    .sb-signup-form { padding: 16px; box-shadow: 3px 3px 0 #141312; }
+    .sb-signup-row { flex-direction: column; }
+    .sb-signup-btn { width: 100%; }
+    .sb-signup-footer { padding: 16px 14px; }
+}
+
+/* Right-to-left and CJK text inside the signup block. */
+html[dir="rtl"] .sb-signup-section,
+html[dir="rtl"] .sb-signup-footer { text-align: right; }
+html[dir="rtl"] .sb-signup-lead { margin-left: auto; margin-right: 0; }
+html[lang="ja"] .sb-signup-title,
+html[lang="ko"] .sb-signup-title,
+html[lang="ar"] .sb-signup-title {
+    font-family: var(--font-body);
+    line-height: 1.4;
+}

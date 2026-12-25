@@ -325,7 +325,7 @@ def check_claims(path, text):
 def main():
     pages = files()
     counts = {"pages": len(pages), "goat": 0, "menu": 0, "hreflang": 0,
-              "ld": 0, "canonical": 0}
+              "ld": 0, "canonical": 0, "signup": 0}
     notes = []
     langs_seen = {}
 
@@ -337,6 +337,26 @@ def main():
             counts["goat"] += 1
         else:
             problems.append(rel + ": no GoatCounter tag")
+
+        # Email signup: every served page carries the footer form; the home
+        # page and canonical recipe pages also carry a full inline form. The
+        # old recipes/ copies only carry the footer form.
+        form_count = text.count('class="sb-signup-form"')
+        counts["signup"] += form_count
+        legacy_copy = rel.startswith("recipes/") or "/recipes/" in rel
+        is_home = path.name == "index.html" and (is_english(path) or path.parent.name in LANGS)
+        is_recipe = bool(re.search(r'"@type"\s*:\s*"Recipe"', text))
+        expected_forms = 2 if (not legacy_copy and (is_home or is_recipe)) else 1
+        if form_count != expected_forms:
+            problems.append("%s: %d signup forms, expected %d" % (rel, form_count, expected_forms))
+        for tag in ('data-sb-turnstile', 'name="website"', 'js/signup.js', 'js/signup-config.js',
+                    'challenges.cloudflare.com/turnstile/v0/api.js'):
+            if tag not in text:
+                problems.append("%s: signup is missing %s" % (rel, tag))
+        for form_match in re.finditer(
+                r'<form class="sb-signup-form".*?</form>', text, re.S):
+            if not re.search(r'href="(?:\.\./)?privacy\.html"', form_match.group(0)):
+                problems.append("%s: signup form has no privacy.html link" % rel)
 
         # every page carries the language menu and the script behind it
         if 'id="langSelect"' not in text:
@@ -495,7 +515,8 @@ def main():
 
     print("pages:", counts["pages"], "| ld blocks:", counts["ld"])
     print("goatcounter:", counts["goat"], "| language menu:", counts["menu"],
-          "| hreflang set:", counts["hreflang"], "| canonical:", counts["canonical"])
+          "| hreflang set:", counts["hreflang"], "| canonical:", counts["canonical"],
+          "| signup forms:", counts["signup"])
     print("html lang:", dict(sorted(langs_seen.items())))
     print("prices: %d ingredient labels, %d priced ledger rows agree, %d derived figures agree"
           % (priced_entries, priced_rows, derived_rows))

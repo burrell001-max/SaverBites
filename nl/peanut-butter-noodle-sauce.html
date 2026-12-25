@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css?v=8107bf25">
+    <link rel="stylesheet" href="../css/style.css?v=f36a5784">
     <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@type": "Recipe",
@@ -240,11 +240,83 @@
                 </div>
             </div>
         </article>
-    </main>
+
+
+
+<!-- sb-signup:inline:start -->
+<section class="sb-signup-section" aria-labelledby="signup-recipe-title">
+    <div class="container">
+        <div class="sb-signup-card">
+            <div class="sb-signup-copy">
+                <span class="sb-signup-kicker font-mono">NIEUWE RECEPTEN PER E-MAIL</span>
+                <h2 class="sb-signup-title" id="signup-recipe-title">Ontvang nieuwe SaverBites-recepten per e-mail.</h2>
+                <p class="sb-signup-lead">We sturen één e-mail wanneer er nieuwe recepten worden toegevoegd. Geen spam. Altijd afmeldbaar.</p>
+            </div>
+            <form class="sb-signup-form" id="signup-recipe-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-recipe-email">E-mailadres</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-recipe-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-recipe-consent signup-recipe-status">
+                        <button class="sb-signup-btn" type="submit">Houd me op de hoogte</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-recipe-website">Laat dit veld leeg</label>
+                    <input id="signup-recipe-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-recipe-consent">Ik ga akkoord met e-mails van SaverBites over nieuwe recepten. Ik kan me op elk moment afmelden. Zie het <a href="privacy.html">Privacybeleid</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-recipe-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">Bedankt. Als dit adres e-mail kan ontvangen, zoekt u in uw inbox naar de bevestigingslink.</span>
+                    <span data-sb-msg="invalid">Voer een geldig e-mailadres in.</span>
+                    <span data-sb-msg="captcha">We konden niet verifiëren dat u een mens bent. Laad de pagina opnieuw en probeer het nog eens.</span>
+                    <span data-sb-msg="rate">Te veel pogingen. Probeer het later opnieuw.</span>
+                    <span data-sb-msg="error">Aanmelden is nu niet beschikbaar. Probeer het later opnieuw.</span>
+                    <span data-sb-msg="sending">Verzenden…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">JavaScript is nodig voor aanmelden per e-mail.</p></noscript>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- sb-signup:inline:end -->
+
+</main>
 
     <footer class="footer" style="background-color: #141312; color: #fff; padding: 40px 20px; text-align: center;">
         <p>© 2026 SaverBites. Alle rechten voorbehouden.</p>
-        <div style="margin-top: 15px; font-size: 0.9rem;">
+        <!-- sb-signup:footer:start -->
+        <div class="sb-signup-footer" role="region" aria-labelledby="signup-footer-title">
+            <h2 class="sb-signup-title sb-signup-title--footer" id="signup-footer-title">Ontvang nieuwe recepten per e-mail</h2>
+            <form class="sb-signup-form" id="signup-footer-form" data-sb-signup novalidate>
+                <div class="sb-signup-field">
+                    <label class="sb-signup-label" for="signup-footer-email">E-mailadres</label>
+                    <div class="sb-signup-row">
+                        <input class="sb-signup-input" id="signup-footer-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="signup-footer-consent signup-footer-status">
+                        <button class="sb-signup-btn" type="submit">Houd me op de hoogte</button>
+                    </div>
+                </div>
+                <div class="sb-signup-hp" aria-hidden="true">
+                    <label for="signup-footer-website">Laat dit veld leeg</label>
+                    <input id="signup-footer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <p class="sb-signup-consent" id="signup-footer-consent">Ik ga akkoord met e-mails van SaverBites over nieuwe recepten. Ik kan me op elk moment afmelden. Zie het <a href="privacy.html">Privacybeleid</a>.</p>
+                <div class="sb-signup-turnstile" data-sb-turnstile></div>
+                <p class="sb-signup-status" id="signup-footer-status" role="status" aria-live="polite"></p>
+                <div class="sb-signup-msgs" hidden>
+                    <span data-sb-msg="success">Bedankt. Als dit adres e-mail kan ontvangen, zoekt u in uw inbox naar de bevestigingslink.</span>
+                    <span data-sb-msg="invalid">Voer een geldig e-mailadres in.</span>
+                    <span data-sb-msg="captcha">We konden niet verifiëren dat u een mens bent. Laad de pagina opnieuw en probeer het nog eens.</span>
+                    <span data-sb-msg="rate">Te veel pogingen. Probeer het later opnieuw.</span>
+                    <span data-sb-msg="error">Aanmelden is nu niet beschikbaar. Probeer het later opnieuw.</span>
+                    <span data-sb-msg="sending">Verzenden…</span>
+                </div>
+                <noscript><p class="sb-signup-noscript">JavaScript is nodig voor aanmelden per e-mail.</p></noscript>
+            </form>
+        </div>
+<!-- sb-signup:footer:end -->
+<div style="margin-top: 15px; font-size: 0.9rem;">
             <a href="about.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Over ons</a> |
             <a href="blog.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Blog</a> |
             <a href="contact.html" style="color: var(--accent-color); margin: 0 10px; text-decoration: none;">Contact</a> |
@@ -305,6 +377,9 @@
         minusBtn.addEventListener('click', () => { if (currentServings > 1) { currentServings -= 1; updateLedger(); } });
     </script>
     <script src="../js/nav.js?v=c32d0a2e" defer></script>
+    <script src="../js/signup-config.js?v=1" defer></script>
+    <script src="../js/signup.js?v=49ca99ae" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="../js/lang-switch.js?v=67ed50d8" defer></script>
 </body>
 </html>

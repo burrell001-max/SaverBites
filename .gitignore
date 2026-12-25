@@ -8,3 +8,12 @@ tools/__pycache__/
 __pycache__/
 i18n/_cache_*.json
 i18n/_bing_*.log
+
+# Email signup service: local secrets, build output and previews
+newsletter/worker/node_modules/
+newsletter/worker/.wrangler/
+newsletter/worker/.dev.vars
+newsletter/worker/dist/
+newsletter-preview/
+.dev.vars
+node_modules/
