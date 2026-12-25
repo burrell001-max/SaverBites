@@ -5,6 +5,6 @@
  * The Worker URL and Turnstile site key are safe to show in page source.
  */
 window.SB_SIGNUP_CONFIG = {
-  endpoint: "https://REPLACE-WITH-YOUR-WORKER.workers.dev",
-  turnstileSiteKey: "REPLACE_WITH_TURNSTILE_SITE_KEY"
+  endpoint: "https://saverbites-signup.saverbites.workers.dev",
+  turnstileSiteKey: "0x4AAAAAAHBts4fVxSivoQiE"
 };
