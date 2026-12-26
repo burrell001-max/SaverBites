@@ -9,6 +9,7 @@
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaverBites Price Tracker</title>
     <link rel="canonical" href="https://saverbites.xyz/pricetracker.html">
@@ -23,16 +24,16 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked. Prices vary by store and region.">
+    <meta name="description" content="The unit prices behind every SaverBites recipe estimate: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last updated. Prices vary by store and region.">
     <meta property="og:title" content="SaverBites Price Tracker">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="The unit prices behind every SaverBites recipe audit: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last checked.">
+    <meta property="og:description" content="The unit prices behind every SaverBites recipe estimate: cost per gram, millilitre or item, which recipes use each ingredient, and when the price was last updated.">
     <meta property="og:url" content="https://saverbites.xyz/pricetracker.html">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="SaverBites Price Tracker">
-    <meta name="twitter:description" content="The unit prices behind every SaverBites recipe audit, ingredient by ingredient.">
+    <meta name="twitter:description" content="The unit prices behind every SaverBites recipe estimate, ingredient by ingredient.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +45,7 @@
     "@id": "https://saverbites.xyz/pricetracker.html#webpage",
     "url": "https://saverbites.xyz/pricetracker.html",
     "name": "SaverBites Price Tracker",
-    "description": "The unit prices behind every SaverBites recipe audit, ingredient by ingredient.",
+    "description": "The unit prices behind every SaverBites recipe estimate, ingredient by ingredient.",
     "inLanguage": "en",
     "isPartOf": { "@id": "https://saverbites.xyz/#website" }
 }
@@ -126,7 +127,7 @@
                                 <a role="menuitem" href="pasta.html">Pasta Dishes</a>
                                 <a role="menuitem" href="onepot.html">One Pot Meals</a>
                                 <a role="menuitem" href="vegetarian.html">Vegetarian</a>
-                                <a role="menuitem" href="index.html#full-recipe-grid">Under $10</a>
+                                <a role="menuitem" href="index.html?filter=under-10#full-recipe-grid">Under $10</a>
                                 <a role="menuitem" href="index.html">All Recipes</a>
                             </div>
                         </div>
@@ -161,9 +162,9 @@
             <h1 class="pt-title">SaverBites Price Tracker</h1>
             <p class="pt-updated">Last updated: <span id="pt-updated">Loading&hellip;</span></p>
 
-            <p class="pt-lead">Prices are the amounts used in our recipe audits. Your local prices may differ.</p>
-            <p class="pt-lead">These are the ingredient prices used in our recipe audits &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
-            <p class="pt-lead">These figures are estimates taken from the ingredient ledgers on our recipe pages. They are not store-checked prices; prices vary by store, season and region. Each row is labelled Estimate until someone records a real store check.</p>
+            <p class="pt-lead">Prices are the amounts used in our recipe estimates. Your local prices may differ.</p>
+            <p class="pt-lead">These are the ingredient prices used in our recipe estimates &mdash; the same numbers printed in the ledger table on each recipe page, broken down by the gram, the millilitre or the item.</p>
+            <p class="pt-lead">These figures are estimates taken from the ingredient ledgers on our recipe pages. They are not store-checked prices; prices vary by store, season and region. No store, city, date or package size is recorded for these figures.</p>
 
             <div class="pt-stats" aria-label="Tracker summary">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredients</span></div>
@@ -186,7 +187,7 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Ingredient</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Unit cost</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">Common unit</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Last checked</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Last updated</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Used in</button></th>
                             <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Change</button></th>
                         </tr>

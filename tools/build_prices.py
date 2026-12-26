@@ -410,7 +410,7 @@ def main():
         if page in LIST_PAGES:
             continue
         pages.append(page)
-        rows = ledger_rows(open(path, encoding="utf-8").read())
+        rows = ledger_rows(open(path, encoding="utf-8").read(), detect_5col=False)
         for row in rows:
             label = row[0]
             if label not in label_map:

@@ -9,6 +9,7 @@
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaverBites 価格トラッカー</title>
     <link rel="canonical" href="https://saverbites.xyz/ja/pricetracker.html">
@@ -23,16 +24,16 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="SaverBitesの各レシピ監査の単価:グラム、ミリリットル、またはアイテムあたりのコスト、どのレシピが各材料を使用しているか、そして価格が最後に確認された日時。価格は店舗や地域によって異なります。">
+    <meta name="description" content="SaverBites の各レシピ推定の背後にある単価: グラム、ミリリットル、または品目あたりのコスト、どのレシピで各材料が使用されているか、価格が最後に更新された時期。価格は店舗や地域によって異なります。">
     <meta property="og:title" content="SaverBites 価格トラッカー">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="すべてのSaverBitesレシピ監査の背後にある単価：グラム、ミリリットル、またはアイテムごとのコスト、どのレシピが各材料を使用しているか、そして価格が最後に確認された日時。">
+    <meta property="og:description" content="SaverBites の各レシピ推定の背後にある単価: グラム、ミリリットル、または品目あたりのコスト、どのレシピで各材料が使用されているか、価格が最後に更新された時期。">
     <meta property="og:url" content="https://saverbites.xyz/ja/pricetracker.html">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="SaverBites 価格トラッカー">
-    <meta name="twitter:description" content="すべてのSaverBitesレシピ監査の背後にある、材料ごとの単価です。">
+    <meta name="twitter:description" content="SaverBites の各レシピの見積もりの​​裏にある単価は、材料ごとに算出されます。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,7 +44,7 @@
     "@id": "https://saverbites.xyz/ja/pricetracker.html#webpage",
     "url": "https://saverbites.xyz/ja/pricetracker.html",
     "name": "SaverBites 価格トラッカー",
-    "description": "すべてのSaverBitesレシピ監査の背後にある、材料ごとの単価です。",
+    "description": "SaverBites の各レシピの見積もりの​​裏にある単価は、材料ごとに算出されます。",
     "inLanguage": "ja",
     "isPartOf": {
         "@id": "https://saverbites.xyz/#website"
@@ -126,7 +127,7 @@
                                 <a role="menuitem" href="pasta.html">パスタ料理</a>
                                 <a role="menuitem" href="onepot.html">ワンポット料理</a>
                                 <a role="menuitem" href="vegetarian.html">ベジタリアン</a>
-                                <a role="menuitem" href="index.html#full-recipe-grid">10ドル以下</a>
+                                <a role="menuitem" href="index.html?filter=under-10#full-recipe-grid">10ドル以下</a>
                                 <a role="menuitem" href="index.html">すべてのレシピ</a>
                             </div>
                         </div>
@@ -161,9 +162,9 @@
             <h1 class="pt-title">SaverBites 価格トラッカー</h1>
             <p class="pt-updated">最終更新日： <span id="pt-updated">読み込み中…</span></p>
 
-            <p class="pt-lead">価格は当レシピ監査で使用された金額です。お住まいの地域の価格は異なる場合があります。</p>
-            <p class="pt-lead">これらは私たちのレシピ監査で使用される材料の価格です — 各レシピページの台帳表に印刷されているのと同じ数字で、グラム、ミリリットル、またはアイテムごとに分けられています。</p>
-            <p class="pt-lead">These figures are estimates taken from the ingredient ledgers on our recipe pages. They are not store-checked prices; prices vary by store, season and region. Each row is labelled Estimate until someone records a real store check.</p>
+            <p class="pt-lead">価格はレシピの見積もりに使用される金額です。現地の価格は異なる場合があります。</p>
+            <p class="pt-lead">これらは、レシピの見積もりに使用される材料の価格です。各レシピ ページの元帳表に印刷されているのと同じ数値で、グラム、ミリリットル、または品目ごとに分類されます。</p>
+            <p class="pt-lead">これらの数値は、レシピページの成分台帳から取得した推定値です。これらは店舗で確認された価格ではありません。価格は店舗、季節、地域によって異なります。これらの数字には、店舗、都市、日付、または荷物のサイズは記録されません。</p>
 
             <div class="pt-stats" aria-label="トラッカー概要">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>成分</span></div>
@@ -186,7 +187,7 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">材料</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">単価</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">一般的な単位</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">最終確認日</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">最終更新日</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">使用されている場所</button></th>
                             <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">変更</button></th>
                         </tr>
@@ -199,7 +200,7 @@
             <noscript><p class="pt-foot">このテーブルは次から作られています <code>prices.json</code> JavaScriptを使用します。成分リストを見るには有効にするか、開いてください <code>prices.json</code> 直接に。</p></noscript>
 
             <div class="pt-foot">
-                <b>これらの数字の出所。</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger and treated as an estimate, not a current store quote. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one. Change indicators appear only after at least two dated history entries exist for an ingredient.
+                <b>これらの数字の出所。</b> 各単位コストは、レシピの材料台帳の「単位あたりの価格」列からコピーされ、現在の店舗の見積もりではなく推定値として扱われます。同じ材料が異なるレシピ ページで異なる単価を持っている場合、行には 1 つを選択するのではなく、すべての値が表示されます。変更インジケーターは、成分に対して少なくとも 2 つの日付付き履歴エントリが存在した後にのみ表示されます。
             </div>
         </div>
     </main>

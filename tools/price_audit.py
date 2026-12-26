@@ -48,7 +48,7 @@ def ledger_row_id(label):
 FIVE_COL = 'data-sb-audit="5col"'
 
 
-def ledger_rows(text):
+def ledger_rows(text, detect_5col=True):
     """Rows of the audit table that carries the TOTAL COST column.
 
     Newer recipe ledgers keep the five-column shape (Ingredient, US Measure,
@@ -56,15 +56,23 @@ def ledger_rows(text):
     data-sb-audit="5col", so their line total is the last cell, not the fourth.
     """
     five = False
-    if "TOTAL COST" in text:
-        start = text.find("TOTAL COST")
-        table_start = text.rfind("<table", 0, start)
-        table_end = text.find("</table>", start)
-    elif FIVE_COL in text:
+    if FIVE_COL in text:
         five = True
         anchor = text.find(FIVE_COL)
         table_start = text.rfind("<table", 0, anchor)
         table_end = text.find("</table>", anchor)
+    elif detect_5col and "Metric Measure" in text and "Line Total" in text:
+        # five-column ledger tables carry the US and metric measures in two
+        # columns; the header is the reliable marker even when the table has
+        # no data attribute and the ticket also prints the words TOTAL COST
+        five = True
+        anchor = text.find("Line Total")
+        table_start = text.rfind("<table", 0, anchor)
+        table_end = text.find("</table>", anchor)
+    elif "TOTAL COST" in text:
+        start = text.find("TOTAL COST")
+        table_start = text.rfind("<table", 0, start)
+        table_end = text.find("</table>", start)
     else:
         return []
     if table_start == -1 or table_end == -1:
@@ -174,7 +182,7 @@ def main():
         new_text = text
         if ticket_total(text) != want_total:
             changes.append((name, "audit ticket total", ticket_total(text), want_total))
-            new_text = re.sub(r"(TOTAL YIELD CAP</span>\s*<span[^>]*>)[^<]*(</span>)",
+            new_text = re.sub(r"(TOTAL (?:YIELD CAP|COST)</span>\s*<span[^>]*>)[^<]*(</span>)",
                               lambda m: m.group(1) + want_total + m.group(2), new_text)
 
         label, per = ticket_per(text)

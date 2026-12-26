@@ -81,7 +81,7 @@
     var first = firstSeen(item);
     var confirmed = lastChecked(item);
     if (first) dates.push("first seen " + first);
-    if (confirmed) dates.push("last checked " + confirmed);
+    if (confirmed) dates.push("last updated " + confirmed);
     var seen = dates.length ? '<span class="pt-note">' + dates.join(" · ") + "</span>" : "";
     if (!item.checked || item.checked === "TODO" || item.checked === "Estimate") {
       return '<span class="pt-conflict">' + TX.est + '</span>' +

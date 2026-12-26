@@ -1280,5 +1280,82 @@
     "ko": "SaverBites 편집팀이 모든 비용 감사를 작성합니다. 각 재료는 레시피 페이지의 재료 장부를 바탕으로 미국 식료품의 추정 평균 가격을 사용해 계산합니다. 가격 추적 페이지에도 같은 수치가 나와 있습니다. 이는 추정치이며 실제 매장 가격이 아닙니다.",
     "nl": "Het redactieteam van SaverBites maakt elke kostencontrole. We prijzen elk ingrediënt op basis van het ingrediëntenoverzicht op de receptpagina, met geschatte gemiddelde Amerikaanse boodschappenprijzen. Onze Prijstracker toont dezelfde cijfers. Dit zijn schattingen, geen actuele winkelprijzen.",
     "pt": "A equipe editorial do SaverBites monta cada auditoria de custos. Calculamos o preço de cada ingrediente a partir do registro de ingredientes da página da receita, usando preços médios estimados de supermercado nos EUA. Nosso Acompanhador de preços mostra os mesmos números. São estimativas, não preços reais de loja."
+  },
+  "Kent Williams": {
+    "es": "Kent Williams",
+    "fr": "Kent Williams",
+    "de": "Kent Williams",
+    "pt": "Kent Williams",
+    "it": "Kent Williams",
+    "nl": "Kent Williams",
+    "ja": "Kent Williams",
+    "ko": "Kent Williams",
+    "ar": "Kent Williams"
+  },
+  "By Kent Williams · Founder, SaverBites": {
+    "es": "Por Kent Williams · Fundador de SaverBites",
+    "fr": "Par Kent Williams · Fondateur de SaverBites",
+    "de": "Von Kent Williams · Gründer von SaverBites",
+    "pt": "Por Kent Williams · Fundador da SaverBites",
+    "it": "Di Kent Williams · Fondatore di SaverBites",
+    "nl": "Door Kent Williams · Oprichter van SaverBites",
+    "ja": "Kent Williams 著 · SaverBites 創業者",
+    "ko": "Kent Williams 지음 · SaverBites 설립자",
+    "ar": "بقلم Kent Williams · مؤسس SaverBites"
+  },
+  "Estimated costs only, not store prices. Prices vary by store, city, date and package size.": {
+    "es": "Solo costes estimados, no precios de tienda. Los precios varían según tienda, ciudad, fecha y tamaño del paquete.",
+    "fr": "Coûts estimés uniquement, pas des prix en magasin. Les prix varient selon le magasin, la ville, la date et la taille du paquet.",
+    "de": "Nur geschätzte Kosten, keine Ladenpreise. Preise variieren je nach Laden, Stadt, Datum und Packungsgröße.",
+    "pt": "Apenas custos estimados, não preços de loja. Os preços variam conforme loja, cidade, data e tamanho da embalagem.",
+    "it": "Solo costi stimati, non prezzi di negozio. I prezzi variano per negozio, città, data e formato della confezione.",
+    "nl": "Alleen geschatte kosten, geen winkelprijzen. Prijzen verschillen per winkel, stad, datum en verpakkingsgrootte.",
+    "ja": "推定コストのみで、店頭価格ではありません。価格は店舗、都市、日付、パッケージサイズにより異なります。",
+    "ko": "예상 비용일 뿐 매장 가격이 아닙니다. 가격은 매장, 도시, 날짜, 포장 크기에 따라 달라집니다.",
+    "ar": "تكاليف تقديرية فقط وليست أسعار المتاجر. تختلف الأسعار حسب المتجر والمدينة والتاريخ وحجم العبوة."
+  },
+  "About the author": {
+    "es": "Sobre el autor",
+    "fr": "À propos de l'auteur",
+    "de": "Über den Autor",
+    "pt": "Sobre o autor",
+    "it": "Informazioni sull'autore",
+    "nl": "Over de auteur",
+    "ja": "著者について",
+    "ko": "저자 소개",
+    "ar": "عن المؤلف"
+  },
+  "See the ingredient prices behind every estimate: Price Tracker": {
+    "es": "Vea los precios de los ingredientes detrás de cada estimación: Price Tracker",
+    "fr": "Consultez les prix des ingrédients derrière chaque estimation : Price Tracker",
+    "de": "Sehen Sie sich die Zutatenpreise hinter jeder Schätzung an: Price Tracker",
+    "pt": "Veja os preços dos ingredientes por trás de cada estimativa: Price Tracker",
+    "it": "Visualizza i prezzi degli ingredienti dietro ogni preventivo: Price Tracker",
+    "nl": "Bekijk de ingrediëntenprijzen achter elke schatting: Price Tracker",
+    "ja": "すべての見積もりの​​背後にある原材料の価格を確認します: 価格トラッカー",
+    "ko": "모든 견적에 포함된 재료 가격을 확인하세요: 가격 추적기",
+    "ar": "اطلع على أسعار المكونات وراء كل تقدير: متتبع الأسعار"
+  },
+  "This is where the Frozen vs. Fresh comparison pays for itself.": {
+    "es": "Aquí es donde la comparación entre congelados y frescos se amortiza.",
+    "fr": "C’est là que la comparaison Frozen vs Fresh s’avère payante.",
+    "de": "Hier macht sich der Vergleich Frozen vs. Fresh bezahlt.",
+    "pt": "É aqui que a comparação Congelado vs. Fresco se compensa.",
+    "it": "È qui che il confronto Frozen vs. Fresh si ripaga da solo.",
+    "nl": "Dit is waar de vergelijking Frozen versus Fresh zichzelf terugbetaalt.",
+    "ja": "ここで、冷凍と生の比較が役に立ちます。",
+    "ko": "냉동 대 신선 비교가 그 자체로 가치가 있는 곳입니다.",
+    "ar": "هذا هو المكان الذي تدفع فيه المقارنة المجمدة مقابل الطازجة نفسها."
+  },
+  "Here is the system we use for every estimate on this site, compressed into something you can run in twenty minutes with a phone calculator and a receipt.": {
+    "es": "Este es el sistema que utilizamos para cada presupuesto en este sitio, comprimido en algo que puede ejecutar en veinte minutos con una calculadora telefónica y un recibo.",
+    "fr": "Voici le système que nous utilisons pour chaque estimation sur ce site, compressé en quelque chose que vous pouvez exécuter en vingt minutes avec une calculatrice téléphonique et un reçu.",
+    "de": "Hier ist das System, das wir für jeden Kostenvoranschlag auf dieser Website verwenden, komprimiert in etwas, das Sie mit einem Telefonrechner und einer Quittung in zwanzig Minuten ausführen können.",
+    "pt": "Aqui está o sistema que usamos para cada orçamento neste site, compactado em algo que você pode executar em vinte minutos com uma calculadora de telefone e um recibo.",
+    "it": "Ecco il sistema che utilizziamo per ogni preventivo su questo sito, compresso in qualcosa che puoi eseguire in venti minuti con un calcolatore telefonico e una ricevuta.",
+    "nl": "Hier is het systeem dat we gebruiken voor elke schatting op deze site, gecomprimeerd tot iets dat je in twintig minuten kunt uitvoeren met een telefooncalculator en een kwitantie.",
+    "ja": "このサイトですべての見積もりに使用しているシステムは次のとおりです。電話の計算機と領収書を使用して 20 分で実行できるものに圧縮されています。",
+    "ko": "다음은 이 사이트의 모든 견적에 사용하는 시스템으로, 전화 계산기와 영수증을 사용하여 20분 안에 실행할 수 있는 것으로 압축되어 있습니다.",
+    "ar": "هذا هو النظام الذي نستخدمه لكل تقدير على هذا الموقع، مضغوطًا في شيء يمكنك تشغيله خلال عشرين دقيقة باستخدام حاسبة الهاتف وإيصال."
   }
 }

@@ -9,6 +9,7 @@
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaverBites Prijsvolger</title>
     <link rel="canonical" href="https://saverbites.xyz/nl/pricetracker.html">
@@ -23,16 +24,16 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="De eenheidsprijzen achter elk SaverBites-receptenonderzoek: kosten per gram, milliliter of stuk, welke recepten elk ingrediënt gebruiken, en wanneer de prijs voor het laatst werd gecontroleerd. Prijzen variëren per winkel en regio.">
+    <meta name="description" content="De eenheidsprijzen achter elk SaverBites-recept worden geschat: kosten per gram, milliliter of item, in welke recepten elk ingrediënt wordt gebruikt en wanneer de prijs voor het laatst is bijgewerkt. Prijzen variëren per winkel en regio.">
     <meta property="og:title" content="SaverBites Prijsvolger">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="De eenheidsprijzen achter elk SaverBites-receptenonderzoek: kosten per gram, milliliter of stuk, welke recepten elk ingrediënt gebruiken, en wanneer de prijs voor het laatst werd gecontroleerd.">
+    <meta property="og:description" content="De eenheidsprijzen achter elk SaverBites-recept worden geschat: kosten per gram, milliliter of item, in welke recepten elk ingrediënt wordt gebruikt en wanneer de prijs voor het laatst is bijgewerkt.">
     <meta property="og:url" content="https://saverbites.xyz/nl/pricetracker.html">
     <meta property="og:locale" content="nl_NL">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="SaverBites Prijsvolger">
-    <meta name="twitter:description" content="De eenheidsprijzen achter elke SaverBites-receptcontrole, ingrediënt voor ingrediënt.">
+    <meta name="twitter:description" content="De eenheidsprijzen achter elk SaverBites-recept worden geschat, ingrediënt per ingrediënt.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,7 +44,7 @@
     "@id": "https://saverbites.xyz/nl/pricetracker.html#webpage",
     "url": "https://saverbites.xyz/nl/pricetracker.html",
     "name": "SaverBites Prijsvolger",
-    "description": "De eenheidsprijzen achter elke SaverBites-receptcontrole, ingrediënt voor ingrediënt.",
+    "description": "De eenheidsprijzen achter elk SaverBites-recept worden geschat, ingrediënt per ingrediënt.",
     "inLanguage": "nl",
     "isPartOf": {
         "@id": "https://saverbites.xyz/#website"
@@ -126,7 +127,7 @@
                                 <a role="menuitem" href="pasta.html">Pastagerechten</a>
                                 <a role="menuitem" href="onepot.html">Eenpansgerechten</a>
                                 <a role="menuitem" href="vegetarian.html">Vegetarisch</a>
-                                <a role="menuitem" href="index.html#full-recipe-grid">Onder $10</a>
+                                <a role="menuitem" href="index.html?filter=under-10#full-recipe-grid">Onder $10</a>
                                 <a role="menuitem" href="index.html">Alle recepten</a>
                             </div>
                         </div>
@@ -161,9 +162,9 @@
             <h1 class="pt-title">SaverBites Prijsvolger</h1>
             <p class="pt-updated">Laatst bijgewerkt: <span id="pt-updated">Bezig met laden…</span></p>
 
-            <p class="pt-lead">Prijzen zijn de hoeveelheden die in onze receptcontroles zijn gebruikt. De lokale prijzen kunnen verschillen.</p>
-            <p class="pt-lead">Dit zijn de ingrediëntprijzen die worden gebruikt in onze receptcontroles — dezelfde cijfers die in de grootboektafel op elke receptpagina staan afgedrukt, uitgesplitst per gram, milliliter of stuk.</p>
-            <p class="pt-lead">These figures are estimates taken from the ingredient ledgers on our recipe pages. They are not store-checked prices; prices vary by store, season and region. Each row is labelled Estimate until someone records a real store check.</p>
+            <p class="pt-lead">Prijzen zijn de bedragen die worden gebruikt in onze receptschattingen. Uw lokale prijzen kunnen verschillen.</p>
+            <p class="pt-lead">Dit zijn de ingrediëntenprijzen die worden gebruikt in onze receptschattingen – dezelfde cijfers die zijn afgedrukt in de grootboektabel op elke receptpagina, opgesplitst per gram, milliliter of artikel.</p>
+            <p class="pt-lead">Deze cijfers zijn schattingen uit de ingrediëntenlijsten op onze receptpagina's. Het zijn geen door de winkel gecontroleerde prijzen; prijzen variëren per winkel, seizoen en regio. Voor deze cijfers is geen winkel, stad, datum of pakketgrootte vastgelegd.</p>
 
             <div class="pt-stats" aria-label="Samenvatting van de tracker">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingrediënten</span></div>
@@ -186,7 +187,7 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Ingrediënt</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Eenheidsprijs</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">Gebruikelijke eenheid</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Laatst gecontroleerd</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Laatst bijgewerkt</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Gebruikt in</button></th>
                             <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Wijziging</button></th>
                         </tr>
@@ -199,7 +200,7 @@
             <noscript><p class="pt-foot">Deze tafel is gemaakt van <code>prices.json</code> met JavaScript. Schakel het in om de ingrediëntenlijst te zien, of open <code>prices.json</code> direct.</p></noscript>
 
             <div class="pt-foot">
-                <b>Waar deze cijfers vandaan komen.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger and treated as an estimate, not a current store quote. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one. Change indicators appear only after at least two dated history entries exist for an ingredient.
+                <b>Waar deze cijfers vandaan komen.</b> Elke eenheidsprijs wordt gekopieerd uit de kolom ‘prijs per eenheid’ van het ingrediëntenboek van een recept en behandeld als een schatting, niet als een huidige winkelofferte. Wanneer hetzelfde ingrediënt verschillende eenheidskosten heeft op verschillende receptpagina's, toont de rij elke waarde in plaats van er één te kiezen. Wijzigingsindicatoren verschijnen alleen nadat er voor een ingrediënt ten minste twee gedateerde geschiedenisvermeldingen bestaan.
             </div>
         </div>
     </main>

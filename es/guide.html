@@ -9,6 +9,7 @@
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guía del usuario — SaverBites</title>
     <link rel="canonical" href="https://saverbites.xyz/es/guide.html">
@@ -23,16 +24,16 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/guide.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/guide.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/guide.html">
-    <meta name="description" content="SaverBites calcula los precios de la cocina casera hasta el gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.">
+    <meta name="description" content="SaverBites estima los costos de la cocina casera al gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.">
     <meta property="og:title" content="Guía del usuario — SaverBites">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="SaverBites calcula los precios de la cocina casera hasta el gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.">
+    <meta property="og:description" content="SaverBites estima los costos de la cocina casera al gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.">
     <meta property="og:url" content="https://saverbites.xyz/es/guide.html">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Guía del usuario — SaverBites">
-    <meta name="twitter:description" content="SaverBites calcula los precios de la cocina casera hasta el gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.">
+    <meta name="twitter:description" content="SaverBites estima los costos de la cocina casera al gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +46,7 @@
             "@id": "https://saverbites.xyz/es/guide.html#webpage",
             "url": "https://saverbites.xyz/es/guide.html",
             "name": "Cómo usar SaverBites — SaverBites",
-            "description": "SaverBites calcula los precios de la cocina casera hasta el gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.",
+            "description": "SaverBites estima los costos de la cocina casera al gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.",
             "inLanguage": "es",
             "isPartOf": {
                 "@id": "https://saverbites.xyz/#website"
@@ -124,7 +125,7 @@
                                 <a role="menuitem" href="pasta.html">Platos de pasta</a>
                                 <a role="menuitem" href="onepot.html">Comidas en una olla</a>
                                 <a role="menuitem" href="vegetarian.html">Vegetariano</a>
-                                <a role="menuitem" href="index.html#full-recipe-grid">Menos de $10</a>
+                                <a role="menuitem" href="index.html?filter=under-10#full-recipe-grid">Menos de $10</a>
                                 <a role="menuitem" href="index.html">Todas las recetas</a>
                             </div>
                         </div>
@@ -157,14 +158,14 @@
         <div class="guide-wrap">
             <span class="guide-tag">Guía del usuario</span>
             <h1>Cómo Usar SaverBites</h1>
-            <p class="guide-lead">SaverBites calcula los precios de la cocina casera hasta el gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.</p>
+            <p class="guide-lead">SaverBites estima los costos de la cocina casera al gramo. Esta página muestra dónde está cada receta, herramienta y guía, y cómo leer los costos.</p>
 
             <nav class="guide-toc" aria-labelledby="guide-toc-title">
                 <h2 id="guide-toc-title">En esta página</h2>
                 <ul>
                     <li><a href="#what">Qué hace SaverBites</a></li>
                     <li><a href="#home">Comenzar en la página principal</a></li>
-                    <li><a href="#recipe">Leer una auditoría de recetas</a></li>
+                    <li><a href="#recipe">Leer una estimación de receta</a></li>
                     <li><a href="#find">Encontrar recetas y guías</a></li>
                     <li><a href="#language">Cambiar el idioma</a></li>
                     <li><a href="#contact">Contacto y correcciones</a></li>
@@ -182,10 +183,10 @@
                 <p>En Selecciones de Hoy se muestran tres recetas para el día actual. El conjunto cambia a medianoche UTC, así que mañana aparecerán tres diferentes, mientras que recargar en el mismo día mantiene las mismas.</p>
             </section>
             <section id="recipe">
-                <h2>Leer una auditoría de recetas</h2>
-                <p>Cada receta se abre con el costo total, el costo por porción, y los tiempos de preparación, cocción y total.</p>
+                <h2>Leer una estimación de receta</h2>
+                <p>Cada receta comienza con el costo total estimado, el costo estimado por porción y los tiempos de preparación, cocción y total.</p>
                 <p>El Libro de Componentes por Unidad lista cada ingrediente con una medida estadounidense, una medida métrica, el costo por unidad y el total de la línea. Las dos últimas filas muestran el rendimiento total de la receta y el costo por porción.</p>
-                <p>Los Pasos de Optimización son el método. Las Notas del Campo de Cocina, llamadas Notas del Auditor en páginas anteriores, contienen los consejos que mantienen los costos bajos, y Auditorías Relacionadas enlazan a recetas con un precio o técnica similar.</p>
+                <p>Los Pasos de Optimización son el método. Las Notas de campo de cocina, llamadas Notas de campo de cocina en páginas anteriores, contienen consejos que mantienen el costo bajo y Recetas relacionadas enlazan a recetas con un precio o técnica similar.</p>
             </section>
             <section id="find">
                 <h2>Encontrar recetas y guías</h2>

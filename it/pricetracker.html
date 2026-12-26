@@ -9,6 +9,7 @@
       gtag('js', new Date());
     </script>
     <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tracker dei Prezzi SaverBites</title>
     <link rel="canonical" href="https://saverbites.xyz/it/pricetracker.html">
@@ -23,16 +24,16 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="I prezzi unitari dietro ogni verifica delle ricette di SaverBites: costo per grammo, millilitro o unità, quali ricette utilizzano ciascun ingrediente e quando il prezzo è stato controllato l'ultima volta. I prezzi variano a seconda del negozio e della regione.">
+    <meta name="description" content="I prezzi unitari dietro ogni stima di ricetta SaverBites: costo per grammo, millilitro o articolo, quali ricette utilizzano ciascun ingrediente e quando il prezzo è stato aggiornato l'ultima volta. I prezzi variano in base al negozio e alla regione.">
     <meta property="og:title" content="Tracker dei Prezzi SaverBites">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="I prezzi unitari dietro ogni verifica delle ricette di SaverBites: costo per grammo, millilitro o unità, quali ricette utilizzano ciascun ingrediente e quando il prezzo è stato controllato l'ultima volta.">
+    <meta property="og:description" content="I prezzi unitari dietro ogni stima di ricetta SaverBites: costo per grammo, millilitro o articolo, quali ricette utilizzano ciascun ingrediente e quando il prezzo è stato aggiornato l'ultima volta.">
     <meta property="og:url" content="https://saverbites.xyz/it/pricetracker.html">
     <meta property="og:locale" content="it_IT">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Tracker dei Prezzi SaverBites">
-    <meta name="twitter:description" content="I prezzi unitari dietro ogni audit di ricetta di SaverBites, ingrediente per ingrediente.">
+    <meta name="twitter:description" content="I prezzi unitari dietro ogni stima di ricetta SaverBites, ingrediente per ingrediente.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,7 +44,7 @@
     "@id": "https://saverbites.xyz/it/pricetracker.html#webpage",
     "url": "https://saverbites.xyz/it/pricetracker.html",
     "name": "Tracker dei Prezzi SaverBites",
-    "description": "I prezzi unitari dietro ogni audit di ricetta di SaverBites, ingrediente per ingrediente.",
+    "description": "I prezzi unitari dietro ogni stima di ricetta SaverBites, ingrediente per ingrediente.",
     "inLanguage": "it",
     "isPartOf": {
         "@id": "https://saverbites.xyz/#website"
@@ -126,7 +127,7 @@
                                 <a role="menuitem" href="pasta.html">Piatti di pasta</a>
                                 <a role="menuitem" href="onepot.html">Piatti in una pentola</a>
                                 <a role="menuitem" href="vegetarian.html">Vegetariano</a>
-                                <a role="menuitem" href="index.html#full-recipe-grid">Meno di $10</a>
+                                <a role="menuitem" href="index.html?filter=under-10#full-recipe-grid">Meno di $10</a>
                                 <a role="menuitem" href="index.html">Tutte le ricette</a>
                             </div>
                         </div>
@@ -161,9 +162,9 @@
             <h1 class="pt-title">Tracker dei Prezzi SaverBites</h1>
             <p class="pt-updated">Ultimo aggiornamento: <span id="pt-updated">Caricamento…</span></p>
 
-            <p class="pt-lead">I prezzi sono gli importi utilizzati nelle nostre verifiche della ricetta. I prezzi locali possono differire.</p>
-            <p class="pt-lead">Questi sono i prezzi degli ingredienti utilizzati nelle nostre verifiche delle ricette — gli stessi numeri stampati nella tabella del registro su ogni pagina della ricetta, suddivisi per grammo, millilitro o unità.</p>
-            <p class="pt-lead">These figures are estimates taken from the ingredient ledgers on our recipe pages. They are not store-checked prices; prices vary by store, season and region. Each row is labelled Estimate until someone records a real store check.</p>
+            <p class="pt-lead">I prezzi sono gli importi utilizzati nelle nostre stime delle ricette. I prezzi locali potrebbero variare.</p>
+            <p class="pt-lead">Questi sono i prezzi degli ingredienti utilizzati nelle nostre stime delle ricette: gli stessi numeri stampati nella tabella del registro su ciascuna pagina di ricetta, suddivisi per grammo, millilitro o articolo.</p>
+            <p class="pt-lead">Queste cifre sono stime prese dai registri degli ingredienti nelle nostre pagine di ricette. Non sono prezzi controllati dal negozio; i prezzi variano in base al negozio, alla stagione e alla regione. Per queste cifre non viene registrato alcun negozio, città, data o dimensione del pacco.</p>
 
             <div class="pt-stats" aria-label="Riepilogo del tracker">
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredienti</span></div>
@@ -186,7 +187,7 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Ingrediente</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Costo unitario</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">Unità comune</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Ultimo controllo</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Ultimo aggiornamento</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Usato in</button></th>
                             <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Modifica</button></th>
                         </tr>
@@ -199,7 +200,7 @@
             <noscript><p class="pt-foot">Questa tabella è costruita da <code>prices.json</code> con JavaScript. Attivalo per vedere la lista degli ingredienti, o apri <code>prices.json</code> direttamente.</p></noscript>
 
             <div class="pt-foot">
-                <b>Da dove provengono questi numeri.</b> Each unit cost is copied from the &ldquo;price per unit&rdquo; column of a recipe&rsquo;s ingredient ledger and treated as an estimate, not a current store quote. When the same ingredient carries different unit costs on different recipe pages, the row shows every value instead of picking one. Change indicators appear only after at least two dated history entries exist for an ingredient.
+                <b>Da dove provengono questi numeri.</b> Ogni costo unitario viene copiato dalla colonna "prezzo per unità" del registro degli ingredienti di una ricetta e trattato come una stima, non come un preventivo attuale del negozio. Quando lo stesso ingrediente ha costi unitari diversi su pagine di ricette diverse, la riga mostra tutti i valori invece di sceglierne uno. Gli indicatori di modifica vengono visualizzati solo dopo che esistono almeno due voci della cronologia con data per un ingrediente.
             </div>
         </div>
     </main>

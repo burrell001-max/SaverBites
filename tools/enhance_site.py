@@ -209,6 +209,21 @@ def add_footer_terms(text, lang):
     return text[:start] + footer + text[end:], True
 
 
+def ensure_adsense_meta(text):
+    """Add the AdSense account meta tag once, right after the charset tag."""
+    if 'name="google-adsense-account"' in text:
+        return text, False
+    meta = '<meta name="google-adsense-account" content="ca-pub-5783852883880667">'
+    eol = eol_of(text)
+    if '<meta charset="UTF-8">' in text:
+        text = text.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + eol + '    ' + meta, 1)
+    elif "</head>" in text:
+        text = text.replace("</head>", "    " + meta + eol + "</head>", 1)
+    else:
+        return text, False
+    return text, True
+
+
 def add_goatcounter(text):
     """Keep one SaverBites GoatCounter tag, on its own line before </head>."""
     eol = eol_of(text)
@@ -352,6 +367,8 @@ def run():
         changed["ld"] += did
         text, did = drop_duplicate_blog_ld(text)
         changed["dedupe"] += did
+        text, did = ensure_adsense_meta(text)
+        changed["goat"] += did
         text, did = add_goatcounter(text)
         changed["goat"] += did
         if path.name == "404.html" and 'name="robots"' not in text:

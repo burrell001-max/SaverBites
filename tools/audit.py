@@ -333,6 +333,9 @@ def main():
         text = open(path, encoding="utf-8").read()
         rel = str(path.relative_to(ROOT)).replace(os.sep, "/")
 
+        if 'name="google-adsense-account"' not in text:
+            problems.append(rel + ": no google-adsense-account meta tag")
+
         if "data-goatcounter" in text:
             counts["goat"] += 1
         else:

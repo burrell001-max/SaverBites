@@ -1,6 +1,6 @@
 {
   "lastUpdated": null,
-  "note": "All unit costs are estimates based on the ingredient ledgers on the recipe pages. They are not store-checked prices; prices vary by store, region and season.",
+  "note": "All unit costs are estimates based on the ingredient ledgers on the recipe pages. They are not store-checked prices; no store, city, date or package size is recorded. Prices vary by store, region and season.",
   "ingredients": [
     {
       "name": "All-purpose flour",
@@ -8,7 +8,7 @@
       "unit": "g",
       "unitCost": 0.001,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -36,7 +36,7 @@
       "unit": "g",
       "unitCost": 0.006667,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -71,7 +71,7 @@
       "unit": "g",
       "unitCost": 0.002,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -106,7 +106,7 @@
       "unit": "g",
       "unitCost": 0.014,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -134,7 +134,7 @@
       "unit": "g",
       "unitCost": 0.015,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -187,7 +187,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "beef-and-barley-stew.html",
@@ -224,7 +224,7 @@
       "unit": "g",
       "unitCost": 0.0015,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -273,7 +273,7 @@
       "unit": "g",
       "unitCost": 0.005,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -301,7 +301,7 @@
       "unit": "g",
       "unitCost": 0.016667,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -336,7 +336,7 @@
       "unit": "ml",
       "unitCost": 0.008,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -364,7 +364,7 @@
       "unit": "g",
       "unitCost": 0.002,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -392,7 +392,7 @@
       "unit": "g",
       "unitCost": 0.003,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -426,7 +426,7 @@
       "unit": "g",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "baked-ziti-efficiency.html",
@@ -527,7 +527,7 @@
       "unit": "g",
       "unitCost": 0.004,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -555,7 +555,7 @@
       "unit": "g",
       "unitCost": 0.006,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -602,7 +602,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "homemade-hummus.html"
@@ -625,7 +625,7 @@
       "unit": "each",
       "unitCost": 0.45,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -653,7 +653,7 @@
       "unit": "each",
       "unitCost": 0.4,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -681,7 +681,7 @@
       "unit": "g",
       "unitCost": 0.01,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -722,7 +722,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "baked-ziti-efficiency.html"
@@ -745,7 +745,7 @@
       "unit": "g",
       "unitCost": 0.01,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -780,7 +780,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "one-pan-pasta.html"
@@ -803,7 +803,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "crispy-tofu.html"
@@ -826,7 +826,7 @@
       "unit": "g",
       "unitCost": 0.018,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -854,7 +854,7 @@
       "unit": "g",
       "unitCost": 0.028,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -882,7 +882,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "cacio-e-pepe-blueprint.html",
@@ -917,7 +917,7 @@
       "unit": "g",
       "unitCost": 0.011,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -945,7 +945,7 @@
       "unit": "g",
       "unitCost": 0.0095,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -973,7 +973,7 @@
       "unit": "g",
       "unitCost": 0.002,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1020,7 +1020,7 @@
       "unit": "ml",
       "unitCost": 0.008,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1060,7 +1060,7 @@
       "unit": "g",
       "unitCost": 0.002,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1088,7 +1088,7 @@
       "unit": "g",
       "unitCost": 0.021,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1116,7 +1116,7 @@
       "unit": "g",
       "unitCost": 0.02,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1145,7 +1145,7 @@
       "unit": "g",
       "unitCost": 0.0016,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1173,7 +1173,7 @@
       "unit": "g",
       "unitCost": 0.0016,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1207,7 +1207,7 @@
       "unit": "g",
       "unitCost": 0.005,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1241,7 +1241,7 @@
       "unit": "g",
       "unitCost": 0.014,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1276,7 +1276,7 @@
       "unit": "g",
       "unitCost": 0.014,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1304,7 +1304,7 @@
       "unit": "ml",
       "unitCost": 0.024,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1332,7 +1332,7 @@
       "unit": "g",
       "unitCost": 0.011,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1366,7 +1366,7 @@
       "unit": "each",
       "unitCost": null,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "history": [],
       "recipes": [
         "beef-and-barley-stew.html"
@@ -1389,7 +1389,7 @@
       "unit": "each",
       "unitCost": 0.008,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1418,7 +1418,7 @@
       "unit": "ml",
       "unitCost": 0.0012,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1452,7 +1452,7 @@
       "unit": "g",
       "unitCost": 0.0014,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1487,7 +1487,7 @@
       "unit": "g",
       "unitCost": 0.002258,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {
@@ -1522,7 +1522,7 @@
       "unit": "each",
       "unitCost": 0.003,
       "checked": "Estimate",
-      "store": "recipe ledger estimate",
+      "store": "estimate only, not store-checked",
       "lastConfirmed": "2026-12-06",
       "history": [
         {

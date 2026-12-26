@@ -475,7 +475,7 @@ def render():
                                 <a role="menuitem" href="pasta.html">Pasta Dishes</a>
                                 <a role="menuitem" href="onepot.html">One Pot Meals</a>
                                 <a role="menuitem" href="vegetarian.html">Vegetarian</a>
-                                <a role="menuitem" href="index.html#full-recipe-grid">Under $10</a>
+                                <a role="menuitem" href="index.html?filter=under-10#full-recipe-grid">Under $10</a>
                                 <a role="menuitem" href="index.html">All Recipes</a>
                             </div>
                         </div>
