@@ -1426,5 +1426,26 @@
   },
   "Kent Williams builds every cost estimate and writes every recipe. Prices are estimated average U.S. grocery prices taken from the ingredient ledger on each recipe page. The Price Tracker lists the same figures. These are estimates, not live store quotes. Actual prices vary by store, city, date and package size.": {
     "ja": "Kent Williams がすべてのコスト推定を作成し、すべてのレシピを書いています。価格は、各レシピページの材料台帳に基づく米国の食料品の推定平均価格です。Price Tracker にも同じ数値が掲載されています。これらは推定値であり、実際の店舗価格ではありません。実際の価格は、店舗、都市、日付、パッケージのサイズによって異なります。"
+  },
+  "SaverBites is a budget recipe site run by Kent Williams, with clear ingredient cost estimates, per-serving math and honest cooking times.": {
+    "ja": "SaverBites は Kent Williams が運営する節約レシピサイトです。材料コストの明確な見積もり、1食分あたりの計算、正直な調理時間を掲載しています。"
+  },
+  "SaverBites is a budget recipe site run by Kent Williams. It exists because most \"budget recipe\" articles online are guesswork — a vague nod to \"cheap ingredients\" with no clear math behind it. We wanted clear numbers, not guesswork.": {
+    "ja": "SaverBites は Kent Williams が運営する節約レシピサイトです。インターネット上の「節約レシピ」記事の多くは推測にすぎず、「安い材料」と漠然と触れるだけで、その根拠となる計算がありません。私たちは推測ではなく、明確な数字を求めていました。"
+  },
+  "Every recipe on this site includes an ingredient cost estimate: an estimated total for the recipe, an estimated cost per serving, and the active cooking time. Each estimate adds up the ingredient lines on the recipe page, including pantry staples.": {
+    "ja": "このサイトのすべてのレシピには、材料コストの見積もりが含まれています。つまり、レシピの合計見積もり、1食分あたりの見積もりコスト、実際の調理時間です。見積もりは、常備食材も含め、レシピページの材料の各行を合計して算出します。"
+  },
+  "We're not trying to sell you a meal kit or a subscription box. We're trying to show that a well-built pot of lentils can cost less than a delivery order, and show you how the estimate is calculated.": {
+    "ja": "私たちはミールキットや定期購入ボックスを販売しようとしているわけではありません。しっかり作ったレンズ豆の一鍋が配送の注文より安く済むことを示し、その見積もりがどのように計算されるのかを紹介したいのです。"
+  },
+  "Price Tracker: every ingredient estimate used in our recipes and the recipes that use it.": {
+    "ja": "価格トラッカー：当サイトのレシピで使われているすべての材料の見積もりと、それを使用しているレシピ。"
+  },
+  "Kent Williams is the founder, writer and recipe tester behind SaverBites. He writes and tests each recipe in a home kitchen and adds up the estimated ingredient costs line by line.": {
+    "ja": "Kent Williams は SaverBites の創設者であり、ライター、そしてレシピの試作担当者です。自宅のキッチンで一つ一つレシピを書き、試作し、材料コストの見積もりを一行ずつ合計しています。"
+  },
+  "About — SaverBites": {
+    "ja": "SaverBitesについて"
   }
 }
