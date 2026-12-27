@@ -2,8 +2,8 @@
 """Checks every recipe page's prices against its ingredient ledger.
 
 The ledger table on each recipe page is the source of truth: the TOTAL COST
-column is summed and compared with the audit ticket, then divided by the
-servings in the ticket and compared with the mini-receipt on every listing
+column is summed and compared with the cost estimate ticket, then divided by
+the servings in the ticket and compared with the mini-receipt on every listing
 page (index, pasta, onepot, vegetarian).
 
     python tools/price_audit.py          # report mismatches, exit 1 if any
@@ -49,7 +49,7 @@ FIVE_COL = 'data-sb-audit="5col"'
 
 
 def ledger_rows(text, detect_5col=True):
-    """Rows of the audit table that carries the TOTAL COST column.
+    """Rows of the ledger table that carries the TOTAL COST column.
 
     Newer recipe ledgers keep the five-column shape (Ingredient, US Measure,
     Metric Measure, Unit Cost, Line Total) and mark the table with
@@ -108,14 +108,11 @@ def ticket_total(text):
 
 def ticket_per(text):
     """The value next to the ticket's per-unit line, plus its label."""
-    match = re.search(
-        r"(\d\d/ [A-Z0-9 /]+)</span>\s*<span[^>]*>(.*?)</span>", text, re.S)
-    while match:
+    pattern = r"(\d\d/ [A-Z0-9 /]+)</span>\s*<span[^>]*>(.*?)</span>"
+    for match in re.finditer(pattern, text, re.S):
         label = match.group(1).strip()
         if "TOTAL" not in label and "TIME" not in label:
             return label, match.group(2).strip()
-        match = re.search(
-            r"(\d\d/ [A-Z0-9 /]+)</span>\s*<span[^>]*>(.*?)</span>", text[match.end():], re.S)
     return "", ""
 
 
@@ -181,7 +178,7 @@ def main():
 
         new_text = text
         if ticket_total(text) != want_total:
-            changes.append((name, "audit ticket total", ticket_total(text), want_total))
+            changes.append((name, "ticket total", ticket_total(text), want_total))
             new_text = re.sub(r"(TOTAL (?:YIELD CAP|COST)</span>\s*<span[^>]*>)[^<]*(</span>)",
                               lambda m: m.group(1) + want_total + m.group(2), new_text)
 

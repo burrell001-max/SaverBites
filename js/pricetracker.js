@@ -99,11 +99,10 @@
      English recipe prints the row exactly as quoted; a translated one renames
      it, so there the note points at the English page where the label can be read. */
   function provenanceNote(item) {
-    var english = pageLang === "en";
     var parts = (item.provenance || []).map(function (pair) {
       var href = new URL(pair.page, root).href + (pair.id ? "#" + pair.id : "");
       return "“" + pair.label + "” on <a href='" + href + "'>" +
-        pageLabel(pair.page) + "</a>" + (english ? "" : " (English recipe)");
+        pageLabel(pair.page) + "</a>" + (pageLang === "en" ? "" : " (English recipe)");
     });
     return parts.length ? '<span class="pt-note">ledger: ' + parts.join(" · ") + "</span>" : "";
   }

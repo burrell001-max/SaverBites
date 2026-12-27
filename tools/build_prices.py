@@ -2,30 +2,13 @@
 """Builds prices.json from the unit costs printed in the recipe ledgers.
 
 Every ledger row on a recipe page must map to exactly one entry below; the
-script fails loudly if a recipe gains a row that is not mapped, so the tracker
-cannot quietly drift out of date. Unit costs are copied verbatim -- nothing is
-averaged, rounded or guessed. `checked`, `store` and `lastUpdated` are carried
-over from the prices.json already on disk once a human has filled them in, so a
-rebuild never wipes verified data; they stay "TODO" until then. `history`
-records the ledger price the first time it is seen and again only when it
-moves, so the first-seen date is never overwritten; `lastConfirmed` holds the
-date of the most recent check of that row, separately from the history, so a
-routine rebuild leaves prices.json byte-for-byte unchanged. `provenance` names
-the recipe page and the ledger row label each price was read from, so a reader
-can open that audit and check the figure.
-
-Sightings are seeded from the ledgers' own git history: a price first appears
-on the day the commit that carried it was made, not on the day this script
-happened to run. Only values already committed are read back, so an old price
-is never reconstructed; if git cannot read the history (a source zip has no
-`.git`) the history already on disk is left exactly as it is. The scan runs
-only for rows whose current price has no dated observation yet, or when
-`--seed` asks for every row, so a routine rebuild does not depend on git.
+script stops with an error if a recipe has a row that is not mapped, so the
+tracker cannot quietly drift out of date. Unit costs are copied verbatim:
+nothing is averaged, rounded or guessed. Every price is an estimate, not a store
+check, and no store, city, date or package size is recorded. `provenance` names
+the recipe page and the ledger row label each price was read from.
 
     python tools/build_prices.py
-    python tools/build_prices.py --confirm             # checked today
-    python tools/build_prices.py --confirm 2026-12-04  # checked that day
-    python tools/build_prices.py --seed                # re-derive first-seen dates
 """
 
 import glob
@@ -81,10 +64,7 @@ ENTRIES = [
     {"name": "Low-moisture mozzarella", "unit": "g", "unitCost": 0.0095,
      "ledgerLabels": ["Low-Moisture Block Mozzarella (Shredded)"]},
     {"name": "Grated Parmesan", "unit": "g", "unitCost": 0.018,
-     "ledgerLabels": ["Grated Parmesan"],
-     # the 2026-12-06 wording cleanup renamed these rows without repricing them,
-     # so the sighting dates include the name the ledger used before
-     "previousLabels": ["Grated Parmesan Asset"]},
+     "ledgerLabels": ["Grated Parmesan"]},
     {"name": "Pecorino Romano", "unit": "g", "unitCost": 0.021,
      "ledgerLabels": ["Pecorino Romano (Finely Grated)"]},
     {"name": "Pecorino Romano / Parmesan blend", "unit": "g", "unitCost": 0.020,
@@ -94,7 +74,6 @@ ENTRIES = [
      "ledgerLabels": ["Whole Milk Liquefaction Asset"]},
     {"name": "Unsalted butter + vegetable oil", "unit": "each", "unitCost": 0.008,
      "ledgerLabels": ["Unsalted butter + vegetable oil"],
-     "previousLabels": ["Unsalted Butter / Vegetable Oil Blend"],
      "note": "The ledger prices the 30 g butter + 15 ml oil line at $0.008 per unit, so the unit is the combined portion."},
     # --- meat / protein ----------------------------------------------------
     {"name": "Beef chuck / stew meat", "unit": "g", "unitCost": 0.014,
@@ -249,12 +228,10 @@ def main():
 
     sources = {}  # entry -> [(ledger row label, page printing it)]
     missing = []
-    pages = []
     for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         page = os.path.basename(path)
         if page in LIST_PAGES:
             continue
-        pages.append(page)
         rows = ledger_rows(open(path, encoding="utf-8").read(), detect_5col=False)
         for row in rows:
             label = row[0]
@@ -265,36 +242,22 @@ def main():
     if missing:
         sys.exit("unmapped ledger rows:\n  " + "\n  ".join(missing))
 
-    # verified fields are human input, not generated data: keep them
-    previous = {}
     note = ("All unit costs are estimates based on the ingredient ledgers on the recipe pages. "
             "They are not store-checked prices; no store, city, date or package size is recorded. "
             "Prices vary by store, region and season.")
-    out = os.path.join(ROOT, "prices.json")
-    if os.path.exists(out):
-        try:
-            with open(out, encoding="utf-8") as handle:
-                old = json.load(handle)
-        except ValueError:
-            sys.exit("prices.json does not parse; fix or delete it before rebuilding")
-        if old.get("note"):
-            note = old["note"]
-        previous = {item.get("name"): item for item in old.get("ingredients", [])}
-
     ingredients = []
     for entry in ENTRIES:
         pairs = sources.get(id(entry), [])
         recipes = sorted({page for _label, page in pairs})
         if not recipes:
             sys.exit("entry matches no ledger row: %s" % entry["name"])
-        verified = previous.get(entry["name"]) or {}
         item = {
             "name": entry["name"],
             "slug": slugify(entry["name"]),
             "unit": entry["unit"],
             "unitCost": entry["unitCost"],
-            "checked": verified.get("checked") or "Estimate",
-            "store": verified.get("store") or "estimate only, not store-checked",
+            "checked": "Estimate",
+            "store": "estimate only, not store-checked",
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
         }

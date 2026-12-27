@@ -17,10 +17,9 @@ The steps run in this order and the run stops at the first one that fails:
     9 price_audit.py       every ticket and listing card vs its ledger
    10 audit.py             metadata, chrome, links and prices on every page
 
-Steps 8 and 9 are read-only checks, so a broken footer, canonical or price stops
-the run instead of shipping quietly. The estimate fields in prices.json
-(checked, store, note) survive step 1. No store-check dates are stored because
-no store checks were made.
+Steps 9 and 10 are read-only checks, so a broken footer, canonical or price
+stops the run instead of shipping quietly. prices.json carries estimate wording
+and no store-check dates, because no store checks were made.
 
 Run it from anywhere:  python tools/build.py
 """
@@ -45,7 +44,7 @@ BUILD_STEPS = [
 ]
 
 CHECK_STEPS = [
-    ("audit tickets and listing cards", "price_audit.py"),
+    ("cost estimate tickets and listing cards", "price_audit.py"),
     ("pages, chrome, links and prices", "audit.py"),
 ]
 

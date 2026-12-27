@@ -119,10 +119,11 @@ def check_estimates():
     data = json.loads((ROOT / "prices.json").read_text(encoding="utf-8"))
     if "lastUpdated" in data:
         problems.append("prices.json: top-level lastUpdated must not be present")
-    for key in ("lastConfirmed", "history"):
-        if any(key in item for item in data.get("ingredients", [])):
-            problems.append("prices.json: %s must not be present (no store checks were made)" % key)
     for item in data.get("ingredients", []):
+        for key in ("lastConfirmed", "history"):
+            if key in item:
+                problems.append("prices.json: %s must not be present (no store checks were made)"
+                                % key)
         name = item.get("name")
         if item.get("checked") != "Estimate":
             problems.append("prices.json: %r checked is %r, expected 'Estimate'"
@@ -302,7 +303,6 @@ def main():
     pages = files()
     counts = {"pages": len(pages), "goat": 0, "menu": 0, "hreflang": 0,
               "ld": 0, "canonical": 0, "signup": 0}
-    notes = []
     langs_seen = {}
 
     for path in pages:
@@ -503,11 +503,6 @@ def main():
     print("ledger ids: %d priced rows carry the id their note links to" % id_rows)
     print("estimates: %d rows carry estimate wording and no store-check dates" % estimate_rows)
     print("sitemap urls:", len(locs))
-
-    if notes:
-        print()
-        for note in notes:
-            print("  NOTE: " + note)
 
     if problems:
         print("\n%d problem(s):" % len(problems))
