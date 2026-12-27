@@ -77,7 +77,7 @@
   }
 
   /* The id of the row that prices this ingredient on that page, when the
-     provenance names one, so the audit opens at the row rather than its top. */
+     provenance names one, so the link opens at the row rather than its top. */
   function rowAnchor(item, slug) {
     var match = (item.provenance || []).filter(function (pair) {
       return pair.page === slug;
@@ -95,7 +95,7 @@
   }
 
   /* Which ledger row the figure came from, and the page printing it, linked to
-     that row's own id so the audit opens at the row rather than its top. An
+     that row's own id so the link opens at the row rather than its top. An
      English recipe prints the row exactly as quoted; a translated one renames
      it, so there the note points at the English page where the label can be read. */
   function provenanceNote(item) {
@@ -103,7 +103,7 @@
     var parts = (item.provenance || []).map(function (pair) {
       var href = new URL(pair.page, root).href + (pair.id ? "#" + pair.id : "");
       return "“" + pair.label + "” on <a href='" + href + "'>" +
-        pageLabel(pair.page) + "</a>" + (english ? "" : " (English audit)");
+        pageLabel(pair.page) + "</a>" + (english ? "" : " (English recipe)");
     });
     return parts.length ? '<span class="pt-note">ledger: ' + parts.join(" · ") + "</span>" : "";
   }
