@@ -1447,5 +1447,35 @@
   },
   "About — SaverBites": {
     "ja": "SaverBitesについて"
+  },
+  "Frozen vs. Fresh: Cost and Nutrient Comparison": {
+    "ja": "冷凍と新鮮: コストと栄養素の比較"
+  },
+  "Plant-Based on a Dime: Meatless Mondays": {
+    "ja": "低予算の植物性料理：肉なし月曜日"
+  },
+  "Most people find out what a home-cooked meal cost them after the fact, if ever. A twenty-minute pantry estimate puts a real number on every dish before you…": {
+    "ja": "ほとんどの人は、自宅で作った食事にいくらかかったかを、後から知るだけです。20分の常備食材の見積もりで、コンロに火をつける前にどの料理にも実際の金額がつき…"
+  },
+  "A single ring of andouille sausage, diced small, gives every bite of rice a hit of smoke. Bulk long-grain rice beats pre-seasoned boxed mixes on this estimate — the markup on the box isn't worth it.": {
+    "ja": "小さく刻んだアンドゥイユソーセージのリングをひとつ入れると、ご飯の一口ごとに煙の香りが漂います。この推定値では、バルクの長粒米は、あらかじめ味付けされた箱入りミックスを上回ります——箱の値上げは割に合いません。"
+  },
+  "ESTIMATE ID: PASTA_CACIO_01": {
+    "ja": "推定ID: PASTA_CACIO_01"
+  },
+  "ESTIMATE ID: SB_BEEF_CABBAGE_R": {
+    "ja": "推定ID: SB_BEEF_CABBAGE_R"
+  },
+  "ESTIMATE ID: SB_BUDGET_SHAKSHU": {
+    "ja": "推定ID: SB_BUDGET_SHAKSHU"
+  },
+  "ESTIMATE ID: SB_CABBAGE_EGG_NO": {
+    "ja": "推定ID: SB_CABBAGE_EGG_NO"
+  },
+  "AUDIT ID: PASTA_GARPARM_02": {
+    "ja": "監査ID: PASTA_GARPARM_02"
+  },
+  "ITEM: PST_AOLIO_01": {
+    "ja": "アイテム: PST_AOLIO_01"
   }
 }
