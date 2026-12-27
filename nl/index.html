@@ -159,6 +159,21 @@
      crossorigin="anonymous"></script>
 <script data-goatcounter="https://saverbites.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<style>
+.sb-signup-section .sb-feature{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;align-items:stretch;}
+.sb-dish{position:relative;display:block;min-height:280px;border:2px solid #141414;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none;}
+.sb-dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.sb-dish span{position:absolute;left:0;right:0;bottom:0;padding:32px 16px 12px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));}
+.sb-signup-section .sb-feature .sb-signup-card{display:block;margin:0;padding:22px;min-width:0;}
+.sb-signup-section .sb-feature .sb-signup-title{font-size:1.5rem;line-height:1.2;margin:6px 0 8px;}
+.sb-signup-section .sb-feature .sb-signup-lead{font-size:.95rem;margin:0 0 14px;}
+.sb-signup-section .sb-feature .sb-signup-row{display:flex;flex-wrap:wrap;gap:8px;}
+.sb-signup-section .sb-feature .sb-signup-input{flex:1 1 200px;min-width:0;}
+@media (max-width:860px){
+  .sb-signup-section .sb-feature{grid-template-columns:minmax(0,1fr);}
+  .sb-dish{order:2;min-height:200px;}
+}
+</style>
 </head>
 <body>
 
@@ -241,7 +256,11 @@
 
 <!-- sb-signup:inline:start -->
 <section class="sb-signup-section" aria-labelledby="signup-home-title">
-    <div class="container">
+    <div class="container sb-feature">
+    <a id="sbDish" class="sb-dish" href="../zero-waste-pesto.html">
+        <img src="../images/zero-waste-pesto.webp" alt="De Zero Waste Pesto">
+        <span>De Zero Waste Pesto</span>
+    </a>
         <div class="sb-signup-card">
             <div class="sb-signup-copy">
                 <span class="sb-signup-kicker font-mono">NIEUWE RECEPTEN PER E-MAIL</span>
@@ -1259,6 +1278,16 @@
             }
 
             picksGrid.appendChild(clone);
+          }
+          const top = pool[startOffset];
+          const dish = document.getElementById('sbDish');
+          const title = top.querySelector('h3 a');
+          const photo = top.querySelector('img');
+          if (dish && title && photo) {
+            dish.href = title.getAttribute('href');
+            dish.querySelector('img').src = photo.getAttribute('src');
+            dish.querySelector('img').alt = photo.alt;
+            dish.querySelector('span').textContent = title.textContent;
           }
         }
       }
