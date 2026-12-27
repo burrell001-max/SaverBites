@@ -28,12 +28,10 @@ only for rows whose current price has no dated observation yet, or when
     python tools/build_prices.py --seed                # re-derive first-seen dates
 """
 
-import datetime
 import glob
 import json
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -238,159 +236,6 @@ def derived_unit_cost(entry, page, cells):
     return round(float(total.group(1)) / quantity, 6)
 
 
-def git_ledger_observations(pages, label_map):
-    """The price every mapped ledger row was committed at, by commit date.
-
-    `label_map` maps a ledger row label to its entry, so callers pass only the
-    rows they still need a date for. Returns
-    {entry name: [(date, unitCost), ...]} oldest first, with a run of unchanged
-    values collapsed onto the day it started, and nothing at all when git cannot
-    read the history.
-
-    A row contributes the per-unit cost its ledger printed, or, for a figure
-    this script derives from a line total, that same quotient -- so the seeded
-    value always matches the value the entry carries, never a guess.
-    """
-    try:
-        log = subprocess.run(
-            ["git", "log", "--reverse", "--format=%H %cI", "--name-only",
-             "--", "*.html"],
-            cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8", "replace")
-    except (OSError, subprocess.CalledProcessError):
-        return {}  # no repository (or no git): keep the history on disk
-
-    events = []
-    sha = date = None
-    for line in log.splitlines():
-        if re.match(r"^[0-9a-f]{40} \d{4}-\d{2}-\d{2}T", line):
-            sha, stamp = line.split()
-            date = stamp[:10]
-        elif date and line.endswith(".html") and "/" not in line and line in pages:
-            events.append(("%s:%s" % (sha, line), date, line))
-    if not events:
-        return {}
-
-    try:
-        batch = subprocess.run(
-            ["git", "cat-file", "--batch"], cwd=ROOT, check=True,
-            input="\n".join(request for request, _date, _page in events).encode("utf-8"),
-            capture_output=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return {}
-
-    blobs = []
-    pos = 0
-    for _event in events:
-        end = batch.find(b"\n", pos)
-        if end == -1:
-            break
-        header = batch[pos:end].decode("utf-8", "replace").split()
-        pos = end + 1
-        if len(header) < 3:
-            blobs.append("")  # missing object
-            continue
-        size = int(header[2])
-        blobs.append(batch[pos:pos + size].decode("utf-8", "replace"))
-        pos += size + 1
-
-    seen = {}
-    for (_request, date, page), text in zip(events, blobs):
-        if not text:
-            continue
-        for cells in ledger_rows(text):
-            entry = label_map.get(cells[0])
-            if entry is None or entry.get("unitCost") is None:
-                continue
-            printed = printed_unit_cost(cells)
-            if printed is not None:
-                value, unit = printed
-                if unit != entry["unit"]:
-                    continue  # the row priced a different unit then
-            else:
-                value = derived_unit_cost(entry, page, cells)
-                if value is None:
-                    continue
-            seen.setdefault(entry["name"], {})[date] = value
-
-    history = {}
-    for name, by_date in seen.items():
-        timeline = []
-        for date in sorted(by_date):
-            value = by_date[date]
-            if timeline and abs(timeline[-1][1] - value) <= 1e-12:
-                continue
-            timeline.append((date, value))
-        history[name] = timeline
-    return history
-
-
-def record_history(item, today=None, confirm=None, ledger=None):
-    """Record this pass's observation of the ledger price without rewriting it.
-
-    History is append-only: the first pass that sees a price seeds one entry
-    dated the day it was first seen, and a later pass appends an entry only
-    when the ledger price has moved. Re-checking an unchanged price touches no
-    history entry, so a first-seen date stays a first-seen date and a routine
-    rebuild leaves prices.json alone.
-
-    `ledger` is the committed sighting list for this row (see
-    git_ledger_observations), so a first-seen date is the date the price was
-    committed rather than the date this pass ran. A date git does not cover is
-    kept from the history already on disk.
-
-    The date of the latest check is kept apart from the history in
-    `lastConfirmed`, so a confirmation is never mistaken for a new price. It is
-    set when an observation is recorded, or from the `--confirm` date when a
-    human re-checked the ledgers and found the same price. Rows with no
-    per-unit price (the conflicted dry pasta line) record no observation.
-    """
-    today = today or datetime.date.today().isoformat()
-    price = item.get("unitCost")
-    observed = [dict(entry) for entry in item.get("history") or []
-                if entry.get("unitCost") is not None]
-    merged = {date: value for date, value in ledger or []}
-    for entry in observed:
-        merged.setdefault(str(entry.get("date")), float(entry["unitCost"]))
-    history = []
-    for date in sorted(merged):
-        value = merged[date]
-        if history and abs(history[-1][1] - value) <= 1e-12:
-            continue  # unchanged price: one entry, dated when the run began
-        history.append((date, value))
-    confirmed = item.get("lastConfirmed")
-    if price is not None:
-        if not history or abs(history[-1][1] - price) > 1e-12:
-            history.append((today, price))
-            confirmed = today
-        elif not confirmed:
-            # seeded before confirmations were tracked: the seed date is when
-            # that price was last seen
-            confirmed = history[-1][0]
-    if confirm:
-        if history and confirm < history[-1][0]:
-            sys.exit("--confirm %s is before the last recorded price date %s"
-                     % (confirm, history[-1][0]))
-        confirmed = confirm
-    item["history"] = [{"date": date, "unitCost": value} for date, value in history]
-    if confirmed:
-        item["lastConfirmed"] = confirmed
-    else:
-        item.pop("lastConfirmed", None)
-
-
-def parse_confirm(argv):
-    """`--confirm [YYYY-MM-DD]` marks a manual re-check; no date means today."""
-    if "--confirm" not in argv:
-        return None
-    index = argv.index("--confirm")
-    value = argv[index + 1] if index + 1 < len(argv) else ""
-    if not value or value.startswith("-"):
-        return datetime.date.today().isoformat()
-    if not re.match(r"\d{4}-\d{2}-\d{2}$", value):
-        sys.exit("--confirm wants a YYYY-MM-DD date, got %r" % value)
-    return value
-
-
 def main():
     label_map = {}
     for entry in ENTRIES:
@@ -422,9 +267,9 @@ def main():
 
     # verified fields are human input, not generated data: keep them
     previous = {}
-    last_updated = "TODO"
-    note = ("Unit costs are copied from the ingredient ledgers on the recipe pages. "
-            "Prices vary by store and region; a recipe audit is a snapshot, not a current quote.")
+    note = ("All unit costs are estimates based on the ingredient ledgers on the recipe pages. "
+            "They are not store-checked prices; no store, city, date or package size is recorded. "
+            "Prices vary by store, region and season.")
     out = os.path.join(ROOT, "prices.json")
     if os.path.exists(out):
         try:
@@ -432,37 +277,9 @@ def main():
                 old = json.load(handle)
         except ValueError:
             sys.exit("prices.json does not parse; fix or delete it before rebuilding")
-        last_updated = old.get("lastUpdated", "TODO")
         if old.get("note"):
             note = old["note"]
         previous = {item.get("name"): item for item in old.get("ingredients", [])}
-
-    confirm = parse_confirm(sys.argv[1:])
-    seed_all = "--seed" in sys.argv[1:]
-
-    # where each ledger row lived over the repository's history, including the
-    # names a wording cleanup has since replaced
-    history_labels = {}
-    for entry in ENTRIES:
-        for label in list(entry.get("ledgerLabels", [])) + list(entry.get("previousLabels", [])):
-            history_labels.setdefault(label, entry)
-
-    def needs_seed(entry):
-        """True when the row's current price has no dated observation yet."""
-        if entry["unitCost"] is None:
-            return False
-        history = (previous.get(entry["name"]) or {}).get("history") or []
-        return not any(
-            item.get("unitCost") is not None
-            and abs(float(item["unitCost"]) - entry["unitCost"]) <= 1e-12
-            for item in history)
-
-    # a settled history cannot change from the ledger scan, so only ask git
-    # about rows that have no date for their current price (or every row when
-    # --seed is given); an ordinary rebuild therefore never runs git at all
-    labels = {label: entry for label, entry in history_labels.items()
-              if seed_all or needs_seed(entry)}
-    observations = git_ledger_observations(set(pages), labels) if labels else {}
 
     ingredients = []
     for entry in ENTRIES:
@@ -476,10 +293,8 @@ def main():
             "slug": slugify(entry["name"]),
             "unit": entry["unit"],
             "unitCost": entry["unitCost"],
-            "checked": verified.get("checked") or "TODO",
-            "store": verified.get("store") or "TODO",
-            "lastConfirmed": verified.get("lastConfirmed"),
-            "history": verified.get("history") or [],
+            "checked": verified.get("checked") or "Estimate",
+            "store": verified.get("store") or "estimate only, not store-checked",
             "recipes": recipes,
             "ledgerLabels": entry.get("ledgerLabels", []),
         }
@@ -504,13 +319,10 @@ def main():
                 }
                 for conflict in entry["conflicts"]
             ]
-        record_history(item, confirm=confirm,
-                       ledger=observations.get(entry["name"]))
         ingredients.append(item)
 
     ingredients.sort(key=lambda item: item["name"].lower())
     data = {
-        "lastUpdated": last_updated,
         "note": note,
         "ingredients": ingredients,
     }
@@ -520,19 +332,6 @@ def main():
         handle.write("\n")
     print("wrote prices.json: %d ingredients covering %d recipe pages"
           % (len(ingredients), len({p for item in ingredients for p in item["recipes"]})))
-    dated = sum(1 for item in ingredients if item.get("history"))
-    changes = sum(len(item.get("history") or []) - 1
-                  for item in ingredients if item.get("history"))
-    confirmed = sum(1 for item in ingredients if item.get("lastConfirmed"))
-    earliest = min((item["history"][0]["date"] for item in ingredients
-                    if item.get("history")), default=None)
-    print("history: %d rows carry a first-seen date (earliest %s), %d recorded price changes"
-          % (dated, earliest or "-", changes))
-    print("seed: %s" % ("git history scanned for %d row%s"
-                        % (len(labels), "" if len(labels) == 1 else "s") if labels
-                        else "no row needs a first-seen date, git not consulted"))
-    print("last confirmed: %d rows carry the date of their latest check%s"
-          % (confirmed, " (set to %s by --confirm)" % confirm if confirm else ""))
 
 
 if __name__ == "__main__":

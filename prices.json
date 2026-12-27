@@ -1,5 +1,4 @@
 {
-  "lastUpdated": null,
   "note": "All unit costs are estimates based on the ingredient ledgers on the recipe pages. They are not store-checked prices; no store, city, date or package size is recorded. Prices vary by store, region and season.",
   "ingredients": [
     {
@@ -9,13 +8,6 @@
       "unitCost": 0.001,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.001
-        }
-      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -37,13 +29,6 @@
       "unitCost": 0.006667,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.006667
-        }
-      ],
       "recipes": [
         "creamy-tomato-pasta.html"
       ],
@@ -72,13 +57,6 @@
       "unitCost": 0.002,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.002
-        }
-      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -107,13 +85,6 @@
       "unitCost": 0.014,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.014
-        }
-      ],
       "recipes": [
         "beef-and-barley-stew.html"
       ],
@@ -135,13 +106,6 @@
       "unitCost": 0.015,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.015
-        }
-      ],
       "recipes": [
         "cacio-e-pepe-blueprint.html",
         "carbonara-hard-cheese-guanciale.html",
@@ -188,7 +152,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "beef-and-barley-stew.html",
         "loaded-lentil-stew.html",
@@ -225,13 +188,6 @@
       "unitCost": 0.0015,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.0015
-        }
-      ],
       "recipes": [
         "baked-ziti-efficiency.html",
         "chili-con-carne-bean-ratio.html",
@@ -274,13 +230,6 @@
       "unitCost": 0.005,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.005
-        }
-      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -302,13 +251,6 @@
       "unitCost": 0.016667,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.016667
-        }
-      ],
       "recipes": [
         "garlic-oil-pasta.html"
       ],
@@ -337,13 +279,6 @@
       "unitCost": 0.008,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.008
-        }
-      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -365,13 +300,6 @@
       "unitCost": 0.002,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.002
-        }
-      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -393,13 +321,6 @@
       "unitCost": 0.003,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-08-05",
-          "unitCost": 0.003
-        }
-      ],
       "recipes": [
         "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
@@ -427,7 +348,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "baked-ziti-efficiency.html",
         "cacio-e-pepe-blueprint.html",
@@ -528,13 +448,6 @@
       "unitCost": 0.004,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.004
-        }
-      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -556,13 +469,6 @@
       "unitCost": 0.006,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.006
-        }
-      ],
       "recipes": [
         "chicken-noodle-soup.html",
         "garlic-oil-pasta.html",
@@ -603,7 +509,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -626,13 +531,6 @@
       "unitCost": 0.45,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.45
-        }
-      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -654,13 +552,6 @@
       "unitCost": 0.4,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.4
-        }
-      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -682,13 +573,6 @@
       "unitCost": 0.01,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.01
-        }
-      ],
       "recipes": [
         "chicken-noodle-soup.html",
         "garlic-oil-pasta.html"
@@ -723,7 +607,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "baked-ziti-efficiency.html"
       ],
@@ -746,13 +629,6 @@
       "unitCost": 0.01,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.01
-        }
-      ],
       "recipes": [
         "lemon-pepper-chicken.html"
       ],
@@ -781,7 +657,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "one-pan-pasta.html"
       ],
@@ -804,7 +679,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -827,13 +701,6 @@
       "unitCost": 0.018,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.018
-        }
-      ],
       "recipes": [
         "garlic-parmesan-noodles.html"
       ],
@@ -855,13 +722,6 @@
       "unitCost": 0.028,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.028
-        }
-      ],
       "recipes": [
         "carbonara-hard-cheese-guanciale.html"
       ],
@@ -883,7 +743,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "cacio-e-pepe-blueprint.html",
         "chicken-noodle-soup.html",
@@ -918,13 +777,6 @@
       "unitCost": 0.011,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.011
-        }
-      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],
@@ -946,13 +798,6 @@
       "unitCost": 0.0095,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.0095
-        }
-      ],
       "recipes": [
         "baked-ziti-efficiency.html"
       ],
@@ -974,13 +819,6 @@
       "unitCost": 0.002,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.002
-        }
-      ],
       "recipes": [
         "beef-and-barley-stew.html",
         "chicken-noodle-soup.html",
@@ -1021,13 +859,6 @@
       "unitCost": 0.008,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.008
-        }
-      ],
       "recipes": [
         "chicken-noodle-soup.html",
         "garlic-oil-pasta.html",
@@ -1061,13 +892,6 @@
       "unitCost": 0.002,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.002
-        }
-      ],
       "recipes": [
         "beef-and-barley-stew.html"
       ],
@@ -1089,13 +913,6 @@
       "unitCost": 0.021,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.021
-        }
-      ],
       "recipes": [
         "cacio-e-pepe-blueprint.html"
       ],
@@ -1117,13 +934,6 @@
       "unitCost": 0.02,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.02
-        }
-      ],
       "recipes": [
         "carbonara-hard-cheese-guanciale.html"
       ],
@@ -1146,13 +956,6 @@
       "unitCost": 0.0016,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.0016
-        }
-      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],
@@ -1174,13 +977,6 @@
       "unitCost": 0.0016,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-08-05",
-          "unitCost": 0.0016
-        }
-      ],
       "recipes": [
         "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
@@ -1208,13 +1004,6 @@
       "unitCost": 0.005,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.005
-        }
-      ],
       "recipes": [
         "chicken-noodle-soup.html",
         "lemon-pepper-chicken.html"
@@ -1242,13 +1031,6 @@
       "unitCost": 0.014,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.014
-        }
-      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],
@@ -1277,13 +1059,6 @@
       "unitCost": 0.014,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.014
-        }
-      ],
       "recipes": [
         "homemade-hummus.html"
       ],
@@ -1305,13 +1080,6 @@
       "unitCost": 0.024,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.024
-        }
-      ],
       "recipes": [
         "crispy-tofu.html"
       ],
@@ -1333,13 +1101,6 @@
       "unitCost": 0.011,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-08-05",
-          "unitCost": 0.011
-        }
-      ],
       "recipes": [
         "lentil-cottage-pie.html",
         "loaded-lentil-stew.html"
@@ -1367,7 +1128,6 @@
       "unitCost": null,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "history": [],
       "recipes": [
         "beef-and-barley-stew.html"
       ],
@@ -1390,13 +1150,6 @@
       "unitCost": 0.008,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.008
-        }
-      ],
       "recipes": [
         "garlic-parmesan-noodles.html"
       ],
@@ -1419,13 +1172,6 @@
       "unitCost": 0.0012,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.0012
-        }
-      ],
       "recipes": [
         "creamy-tomato-pasta.html",
         "lentil-cottage-pie.html"
@@ -1453,13 +1199,6 @@
       "unitCost": 0.0014,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.0014
-        }
-      ],
       "recipes": [
         "creamy-tomato-pasta.html",
         "one-pan-pasta.html"
@@ -1488,13 +1227,6 @@
       "unitCost": 0.002258,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.002258
-        }
-      ],
       "recipes": [
         "baked-ziti-efficiency.html"
       ],
@@ -1523,13 +1255,6 @@
       "unitCost": 0.003,
       "checked": "Estimate",
       "store": "estimate only, not store-checked",
-      "lastConfirmed": "2026-12-06",
-      "history": [
-        {
-          "date": "2026-07-28",
-          "unitCost": 0.003
-        }
-      ],
       "recipes": [
         "chili-con-carne-bean-ratio.html"
       ],

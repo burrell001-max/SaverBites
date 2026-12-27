@@ -18,11 +18,9 @@ The steps run in this order and the run stops at the first one that fails:
    10 audit.py             metadata, chrome, links and prices on every page
 
 Steps 8 and 9 are read-only checks, so a broken footer, canonical or price stops
-the run instead of shipping quietly. Verified fields in prices.json (checked,
-store, history, lastConfirmed, lastUpdated) survive step 1. A rebuild records a
-price only when the ledger price differs from the last one seen, so an unchanged
-site leaves prices.json untouched; pass --confirm to build_prices.py for a
-manual re-check at the same price.
+the run instead of shipping quietly. The estimate fields in prices.json
+(checked, store, note) survive step 1. No store-check dates are stored because
+no store checks were made.
 
 Run it from anywhere:  python tools/build.py
 """

@@ -109,52 +109,28 @@ def ledger_unit_rows(text):
     return rows
 
 
-def check_history():
-    """The dated history has to be dated, ordered, and end at the ledger price.
+def check_estimates():
+    """No store-check dates may be present; every row must stay an estimate.
 
-    A history entry is a first sighting of a price, so it is append-only; the
-    date of the latest check belongs in `lastConfirmed` and may not predate any
-    entry, which keeps a confirmation from being read as a new price.
+    No store checks were made, so lastConfirmed, history and lastUpdated are not
+    allowed in prices.json. The checked and store fields must carry the estimate
+    wording.
     """
     data = json.loads((ROOT / "prices.json").read_text(encoding="utf-8"))
-    dated = changes = confirmed = 0
+    if "lastUpdated" in data:
+        problems.append("prices.json: top-level lastUpdated must not be present")
+    for key in ("lastConfirmed", "history"):
+        if any(key in item for item in data.get("ingredients", [])):
+            problems.append("prices.json: %s must not be present (no store checks were made)" % key)
     for item in data.get("ingredients", []):
-        history = item.get("history") or []
-        if not history:
-            continue
-        dated += 1
-        changes += len(history) - 1
         name = item.get("name")
-        dates = [str(entry.get("date")) for entry in history]
-        if dates != sorted(dates):
-            problems.append("prices.json: %r history is not in date order" % name)
-        for value in dates:
-            if not re.match(r"\d{4}-\d{2}-\d{2}$", value):
-                problems.append("prices.json: %r history entry is not a YYYY-MM-DD date (%r)"
-                                % (name, value))
-        for earlier, later in zip(history, history[1:]):
-            before, after = earlier.get("unitCost"), later.get("unitCost")
-            if before is None or after is None:
-                problems.append("prices.json: %r has a history entry without a unitCost" % name)
-            elif abs(float(before) - float(after)) <= 1e-12:
-                problems.append("prices.json: %r dates an unchanged price twice (%s and %s)"
-                                % (name, earlier.get("date"), later.get("date")))
-        price = item.get("unitCost")
-        if price is not None and abs(float(history[-1].get("unitCost")) - price) > 1e-12:
-            problems.append("prices.json: %r history ends at %s but the ledger says %s"
-                            % (name, history[-1].get("unitCost"), price))
-        last_confirmed = item.get("lastConfirmed")
-        if not last_confirmed:
-            problems.append("prices.json: %r has a history but no lastConfirmed date" % name)
-            continue
-        confirmed += 1
-        if not re.match(r"\d{4}-\d{2}-\d{2}$", str(last_confirmed)):
-            problems.append("prices.json: %r lastConfirmed is not a YYYY-MM-DD date (%r)"
-                            % (name, last_confirmed))
-        elif str(last_confirmed) < dates[-1]:
-            problems.append("prices.json: %r was last confirmed %s, before its newest "
-                            "history entry %s" % (name, last_confirmed, dates[-1]))
-    return dated, changes, confirmed
+        if item.get("checked") != "Estimate":
+            problems.append("prices.json: %r checked is %r, expected 'Estimate'"
+                            % (name, item.get("checked")))
+        if item.get("store") != "estimate only, not store-checked":
+            problems.append("prices.json: %r store is %r, expected 'estimate only, not store-checked'"
+                            % (name, item.get("store")))
+    return len(data.get("ingredients", []))
 
 
 def check_prices(pages):
@@ -479,7 +455,7 @@ def main():
 
     (priced_entries, priced_rows, derived_rows, provenance_rows,
      id_rows) = check_prices([p for p in pages if is_english(p)])
-    dated_rows, recorded_changes, confirmed_rows = check_history()
+    estimate_rows = check_estimates()
 
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
@@ -525,8 +501,7 @@ def main():
           % (priced_entries, priced_rows, derived_rows))
     print("provenance: %d notes link to the ledger row they cite" % provenance_rows)
     print("ledger ids: %d priced rows carry the id their note links to" % id_rows)
-    print("history: %d rows carry a first-seen date, %d recorded price changes, "
-          "%d with a lastConfirmed date" % (dated_rows, recorded_changes, confirmed_rows))
+    print("estimates: %d rows carry estimate wording and no store-check dates" % estimate_rows)
     print("sitemap urls:", len(locs))
 
     if notes:

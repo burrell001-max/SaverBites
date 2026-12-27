@@ -24,11 +24,11 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="SaverBites の各レシピ推定の背後にある単価: グラム、ミリリットル、または品目あたりのコスト、どのレシピで各材料が使用されているか、価格が最後に更新された時期。価格は店舗や地域によって異なります。">
+    <meta name="description" content="すべての SaverBites レシピの背後にある推定単価: グラム、ミリリットル、または品目あたりのコスト、どのレシピが各材料を使用するか、および各数値の背後にある元帳行。価格は店舗や地域によって異なります。">
     <meta property="og:title" content="SaverBites 価格トラッカー">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="SaverBites の各レシピ推定の背後にある単価: グラム、ミリリットル、または品目あたりのコスト、どのレシピで各材料が使用されているか、価格が最後に更新された時期。">
+    <meta property="og:description" content="すべての SaverBites レシピの背後にある推定単価: グラム、ミリリットル、アイテムあたりのコスト、および各材料を使用するレシピ。">
     <meta property="og:url" content="https://saverbites.xyz/ja/pricetracker.html">
     <meta property="og:locale" content="ja_JP">
     <meta name="twitter:card" content="summary">
@@ -57,11 +57,9 @@
                   letter-spacing: 0.08em; text-transform: uppercase; }
         .pt-title { font-family: 'Fraunces', serif; font-size: 2.6rem; line-height: 1.15;
                     color: #141312; margin: 14px 0 10px; }
-        .pt-updated { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: #555;
-                      letter-spacing: 0.04em; margin-bottom: 22px; }
         .pt-lead { color: #3d3b37; line-height: 1.75; font-size: 1.05rem; max-width: 720px; }
         .pt-lead + .pt-lead { margin-top: 14px; }
-        .pt-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0 34px; }
+        .pt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0 34px; }
         .pt-stat { background: #FFFFFF; border: 2px solid #141312; box-shadow: 4px 4px 0 #141312;
                    padding: 14px 16px; }
         .pt-stat b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; color: #141312; }
@@ -89,11 +87,6 @@
         .pt-recipes a { color: #0b7a2d; text-decoration: none; border-bottom: 1px dotted #0b7a2d; }
         .pt-recipes a:hover { border-bottom-style: solid; }
         .pt-recipes span { color: #6a6862; }
-        .pt-trend { display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; white-space: nowrap; }
-        .pt-up { color: #b3261e; }
-        .pt-down { color: #0b7a2d; }
-        .pt-flat { color: #6a6862; }
-        .pt-spark { width: 64px; height: 22px; flex: 0 0 auto; }
         .pt-conflict { color: #8a4b00; }
         .pt-foot { margin-top: 28px; padding: 18px 20px; border-left: 4px solid #FFC820; background: #FBF7E9;
                    color: #4a4740; font-size: 0.86rem; line-height: 1.65; }
@@ -160,8 +153,6 @@
         <div class="pt-wrap">
             <span class="pt-tag">材料価格台帳</span>
             <h1 class="pt-title">SaverBites 価格トラッカー</h1>
-            <p class="pt-updated">最終更新日： <span id="pt-updated">読み込み中…</span></p>
-
             <p class="pt-lead">価格はレシピの見積もりに使用される金額です。現地の価格は異なる場合があります。</p>
             <p class="pt-lead">これらは、レシピの見積もりに使用される材料の価格です。各レシピ ページの元帳表に印刷されているのと同じ数値で、グラム、ミリリットル、または品目ごとに分類されます。</p>
             <p class="pt-lead">これらの数値は、レシピページの成分台帳から取得した推定値です。これらは店舗で確認された価格ではありません。価格は店舗、季節、地域によって異なります。これらの数字には、店舗、都市、日付、または荷物のサイズは記録されません。</p>
@@ -170,7 +161,6 @@
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>成分</span></div>
                 <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>カバーされたレシピ</span></div>
                 <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>単位あたりの価格</span></div>
-                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>記録された変更</span></div>
             </div>
 
             <div class="pt-controls">
@@ -187,20 +177,19 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">材料</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">単価</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">一般的な単位</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">最終更新日</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">価格状況</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">使用されている場所</button></th>
-                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">変更</button></th>
                         </tr>
                     </thead>
                     <tbody id="pt-rows">
-                        <tr><td colspan="6" class="pt-empty">材料価格を読み込み中…</td></tr>
+                        <tr><td colspan="5" class="pt-empty">材料価格を読み込み中…</td></tr>
                     </tbody>
                 </table>
             </div>
             <noscript><p class="pt-foot">このテーブルは次から作られています <code>prices.json</code> JavaScriptを使用します。成分リストを見るには有効にするか、開いてください <code>prices.json</code> 直接に。</p></noscript>
 
             <div class="pt-foot">
-                <b>これらの数字の出所。</b> 各単位コストは、レシピの材料台帳の「単位あたりの価格」列からコピーされ、現在の店舗の見積もりではなく推定値として扱われます。同じ材料が異なるレシピ ページで異なる単価を持っている場合、行には 1 つを選択するのではなく、すべての値が表示されます。変更インジケーターは、成分に対して少なくとも 2 つの日付付き履歴エントリが存在した後にのみ表示されます。
+                <b>これらの数字の出所。</b> 各単位コストは、レシピの材料台帳の「単位あたりの価格」列からコピーされ、現在の店舗の見積もりではなく推定値として扱われます。同じ材料が異なるレシピ ページで異なる単価を持っている場合、行には 1 つを選択するのではなく、すべての値が表示されます。店舗でのチェックが行われていないため、店舗、都市、日付、荷物のサイズは記録されません。
             </div>
         </div>
     </main>

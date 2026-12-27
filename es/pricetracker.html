@@ -24,11 +24,11 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="Los precios unitarios detrás de cada estimación de recetas de SaverBites: costo por gramo, mililitro o artículo, qué recetas usan cada ingrediente y cuándo se actualizó el precio por última vez. Los precios varían según la tienda y la región.">
+    <meta name="description" content="Los precios unitarios estimados detrás de cada receta de SaverBites: costo por gramo, mililitro o artículo, qué recetas usan cada ingrediente y la fila del libro mayor detrás de cada cifra. Los precios varían según la tienda y la región.">
     <meta property="og:title" content="Rastreador de precios SaverBites">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="Los precios unitarios detrás de cada estimación de recetas de SaverBites: costo por gramo, mililitro o artículo, qué recetas usan cada ingrediente y cuándo se actualizó el precio por última vez.">
+    <meta property="og:description" content="Los precios unitarios estimados detrás de cada receta de SaverBites: costo por gramo, mililitro o artículo, y qué recetas utilizan cada ingrediente.">
     <meta property="og:url" content="https://saverbites.xyz/es/pricetracker.html">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary">
@@ -57,11 +57,9 @@
                   letter-spacing: 0.08em; text-transform: uppercase; }
         .pt-title { font-family: 'Fraunces', serif; font-size: 2.6rem; line-height: 1.15;
                     color: #141312; margin: 14px 0 10px; }
-        .pt-updated { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: #555;
-                      letter-spacing: 0.04em; margin-bottom: 22px; }
         .pt-lead { color: #3d3b37; line-height: 1.75; font-size: 1.05rem; max-width: 720px; }
         .pt-lead + .pt-lead { margin-top: 14px; }
-        .pt-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0 34px; }
+        .pt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0 34px; }
         .pt-stat { background: #FFFFFF; border: 2px solid #141312; box-shadow: 4px 4px 0 #141312;
                    padding: 14px 16px; }
         .pt-stat b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; color: #141312; }
@@ -89,11 +87,6 @@
         .pt-recipes a { color: #0b7a2d; text-decoration: none; border-bottom: 1px dotted #0b7a2d; }
         .pt-recipes a:hover { border-bottom-style: solid; }
         .pt-recipes span { color: #6a6862; }
-        .pt-trend { display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; white-space: nowrap; }
-        .pt-up { color: #b3261e; }
-        .pt-down { color: #0b7a2d; }
-        .pt-flat { color: #6a6862; }
-        .pt-spark { width: 64px; height: 22px; flex: 0 0 auto; }
         .pt-conflict { color: #8a4b00; }
         .pt-foot { margin-top: 28px; padding: 18px 20px; border-left: 4px solid #FFC820; background: #FBF7E9;
                    color: #4a4740; font-size: 0.86rem; line-height: 1.65; }
@@ -160,8 +153,6 @@
         <div class="pt-wrap">
             <span class="pt-tag">Libro de precios de ingredientes</span>
             <h1 class="pt-title">Rastreador de precios SaverBites</h1>
-            <p class="pt-updated">Última actualización: <span id="pt-updated">Cargando…</span></p>
-
             <p class="pt-lead">Los precios son las cantidades utilizadas en nuestras estimaciones de recetas. Sus precios locales pueden diferir.</p>
             <p class="pt-lead">Estos son los precios de los ingredientes utilizados en nuestras estimaciones de recetas: los mismos números impresos en la tabla del libro mayor en cada página de recetas, desglosados ​​por gramo, mililitro o artículo.</p>
             <p class="pt-lead">Estas cifras son estimaciones tomadas de los libros de ingredientes de nuestras páginas de recetas. No son precios comprobados en tienda; Los precios varían según la tienda, la temporada y la región. Para estas cifras no se registra tienda, ciudad, fecha o tamaño de paquete.</p>
@@ -170,7 +161,6 @@
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingredientes</span></div>
                 <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Recetas cubiertas</span></div>
                 <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Precios por unidad</span></div>
-                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Cambios registrados</span></div>
             </div>
 
             <div class="pt-controls">
@@ -187,20 +177,19 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Ingrediente</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Costo por unidad</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">Unidad común</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Última actualización</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Estado del precio</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Utilizado en</button></th>
-                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Cambio</button></th>
                         </tr>
                     </thead>
                     <tbody id="pt-rows">
-                        <tr><td colspan="6" class="pt-empty">Cargando precios de los ingredientes…</td></tr>
+                        <tr><td colspan="5" class="pt-empty">Cargando precios de los ingredientes…</td></tr>
                     </tbody>
                 </table>
             </div>
             <noscript><p class="pt-foot">Esta mesa está construida a partir de <code>prices.json</code> con JavaScript. Actívalo para ver la lista de ingredientes, o abre <code>prices.json</code> directamente.</p></noscript>
 
             <div class="pt-foot">
-                <b>De dónde provienen estos números.</b> Cada costo unitario se copia de la columna "precio por unidad" del libro mayor de ingredientes de una receta y se trata como una estimación, no como una cotización actual de la tienda. Cuando el mismo ingrediente tiene diferentes costos unitarios en diferentes páginas de recetas, la fila muestra cada valor en lugar de seleccionar uno. Los indicadores de cambio aparecen sólo después de que existan al menos dos entradas del historial con fecha para un ingrediente.
+                <b>De dónde provienen estos números.</b> Cada costo unitario se copia de la columna "precio por unidad" del libro mayor de ingredientes de una receta y se trata como una estimación, no como una cotización actual de la tienda. Cuando el mismo ingrediente tiene diferentes costos unitarios en diferentes páginas de recetas, la fila muestra cada valor en lugar de seleccionar uno. No se registra ninguna tienda, ciudad, fecha o tamaño del paquete porque no se realizaron comprobaciones de las tiendas.
             </div>
         </div>
     </main>

@@ -24,11 +24,11 @@
     <link rel="alternate" hreflang="ko" href="https://saverbites.xyz/ko/pricetracker.html">
     <link rel="alternate" hreflang="ar" href="https://saverbites.xyz/ar/pricetracker.html">
     <link rel="alternate" hreflang="x-default" href="https://saverbites.xyz/pricetracker.html">
-    <meta name="description" content="De eenheidsprijzen achter elk SaverBites-recept worden geschat: kosten per gram, milliliter of item, in welke recepten elk ingrediënt wordt gebruikt en wanneer de prijs voor het laatst is bijgewerkt. Prijzen variëren per winkel en regio.">
+    <meta name="description" content="De geschatte eenheidsprijzen achter elk SaverBites-recept: kosten per gram, milliliter of item, welke recepten elk ingrediënt gebruiken en de grootboekrij achter elk cijfer. Prijzen variëren per winkel en regio.">
     <meta property="og:title" content="SaverBites Prijsvolger">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SaverBites">
-    <meta property="og:description" content="De eenheidsprijzen achter elk SaverBites-recept worden geschat: kosten per gram, milliliter of item, in welke recepten elk ingrediënt wordt gebruikt en wanneer de prijs voor het laatst is bijgewerkt.">
+    <meta property="og:description" content="De geschatte eenheidsprijzen achter elk SaverBites-recept: kosten per gram, milliliter of item, en welke recepten elk ingrediënt gebruiken.">
     <meta property="og:url" content="https://saverbites.xyz/nl/pricetracker.html">
     <meta property="og:locale" content="nl_NL">
     <meta name="twitter:card" content="summary">
@@ -57,11 +57,9 @@
                   letter-spacing: 0.08em; text-transform: uppercase; }
         .pt-title { font-family: 'Fraunces', serif; font-size: 2.6rem; line-height: 1.15;
                     color: #141312; margin: 14px 0 10px; }
-        .pt-updated { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: #555;
-                      letter-spacing: 0.04em; margin-bottom: 22px; }
         .pt-lead { color: #3d3b37; line-height: 1.75; font-size: 1.05rem; max-width: 720px; }
         .pt-lead + .pt-lead { margin-top: 14px; }
-        .pt-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0 34px; }
+        .pt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 30px 0 34px; }
         .pt-stat { background: #FFFFFF; border: 2px solid #141312; box-shadow: 4px 4px 0 #141312;
                    padding: 14px 16px; }
         .pt-stat b { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; color: #141312; }
@@ -89,11 +87,6 @@
         .pt-recipes a { color: #0b7a2d; text-decoration: none; border-bottom: 1px dotted #0b7a2d; }
         .pt-recipes a:hover { border-bottom-style: solid; }
         .pt-recipes span { color: #6a6862; }
-        .pt-trend { display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; white-space: nowrap; }
-        .pt-up { color: #b3261e; }
-        .pt-down { color: #0b7a2d; }
-        .pt-flat { color: #6a6862; }
-        .pt-spark { width: 64px; height: 22px; flex: 0 0 auto; }
         .pt-conflict { color: #8a4b00; }
         .pt-foot { margin-top: 28px; padding: 18px 20px; border-left: 4px solid #FFC820; background: #FBF7E9;
                    color: #4a4740; font-size: 0.86rem; line-height: 1.65; }
@@ -160,8 +153,6 @@
         <div class="pt-wrap">
             <span class="pt-tag">Ingrediënt Prijsboek</span>
             <h1 class="pt-title">SaverBites Prijsvolger</h1>
-            <p class="pt-updated">Laatst bijgewerkt: <span id="pt-updated">Bezig met laden…</span></p>
-
             <p class="pt-lead">Prijzen zijn de bedragen die worden gebruikt in onze receptschattingen. Uw lokale prijzen kunnen verschillen.</p>
             <p class="pt-lead">Dit zijn de ingrediëntenprijzen die worden gebruikt in onze receptschattingen – dezelfde cijfers die zijn afgedrukt in de grootboektabel op elke receptpagina, opgesplitst per gram, milliliter of artikel.</p>
             <p class="pt-lead">Deze cijfers zijn schattingen uit de ingrediëntenlijsten op onze receptpagina's. Het zijn geen door de winkel gecontroleerde prijzen; prijzen variëren per winkel, seizoen en regio. Voor deze cijfers is geen winkel, stad, datum of pakketgrootte vastgelegd.</p>
@@ -170,7 +161,6 @@
                 <div class="pt-stat"><b id="pt-count-ingredients">&mdash;</b><span>Ingrediënten</span></div>
                 <div class="pt-stat"><b id="pt-count-recipes">&mdash;</b><span>Gedekte recepten</span></div>
                 <div class="pt-stat"><b id="pt-count-priced">&mdash;</b><span>Prijs per eenheid</span></div>
-                <div class="pt-stat"><b id="pt-count-changes">&mdash;</b><span>Geregistreerde wijzigingen</span></div>
             </div>
 
             <div class="pt-controls">
@@ -187,20 +177,19 @@
                             <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Ingrediënt</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="unitCost">Eenheidsprijs</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="common">Gebruikelijke eenheid</button></th>
-                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Laatst bijgewerkt</button></th>
+                            <th scope="col" aria-sort="none"><button type="button" data-sort="checked">Prijsstatus</button></th>
                             <th scope="col" aria-sort="none"><button type="button" data-sort="recipes">Gebruikt in</button></th>
-                            <th scope="col" id="pt-trend-col" aria-sort="none" hidden><button type="button" data-sort="trend">Wijziging</button></th>
                         </tr>
                     </thead>
                     <tbody id="pt-rows">
-                        <tr><td colspan="6" class="pt-empty">Ingrediëntprijzen laden…</td></tr>
+                        <tr><td colspan="5" class="pt-empty">Ingrediëntprijzen laden…</td></tr>
                     </tbody>
                 </table>
             </div>
             <noscript><p class="pt-foot">Deze tafel is gemaakt van <code>prices.json</code> met JavaScript. Schakel het in om de ingrediëntenlijst te zien, of open <code>prices.json</code> direct.</p></noscript>
 
             <div class="pt-foot">
-                <b>Waar deze cijfers vandaan komen.</b> Elke eenheidsprijs wordt gekopieerd uit de kolom ‘prijs per eenheid’ van het ingrediëntenboek van een recept en behandeld als een schatting, niet als een huidige winkelofferte. Wanneer hetzelfde ingrediënt verschillende eenheidskosten heeft op verschillende receptpagina's, toont de rij elke waarde in plaats van er één te kiezen. Wijzigingsindicatoren verschijnen alleen nadat er voor een ingrediënt ten minste twee gedateerde geschiedenisvermeldingen bestaan.
+                <b>Waar deze cijfers vandaan komen.</b> Elke eenheidsprijs wordt gekopieerd uit de kolom ‘prijs per eenheid’ van het ingrediëntenboek van een recept en behandeld als een schatting, niet als een huidige winkelofferte. Wanneer hetzelfde ingrediënt verschillende eenheidskosten heeft op verschillende receptpagina's, toont de rij elke waarde in plaats van er één te kiezen. Er is geen winkel, plaats, datum of pakketgrootte geregistreerd omdat er geen winkelcontroles zijn uitgevoerd.
             </div>
         </div>
     </main>
